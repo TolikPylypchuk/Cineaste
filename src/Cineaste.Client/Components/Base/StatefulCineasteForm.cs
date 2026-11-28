@@ -7,5 +7,4 @@ public abstract class StatefulCineasteForm<TFormModel, TRequest, TModel, TState>
 {
     [Inject]
     public required IState<TState> State { get; init; }
-
 }

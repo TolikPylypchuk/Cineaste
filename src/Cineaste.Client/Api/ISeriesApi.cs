@@ -1,3 +1,7 @@
+using System.Text.Json.Serialization;
+
+using Cineaste.Shared.Json;
+
 namespace Cineaste.Client.Api;
 
 public interface ISeriesApi
@@ -47,3 +51,34 @@ public interface ISeriesApi
     [Delete("/series/{seriesId}/special-episodes/{episodeId}/poster")]
     public Task<IApiResponse> RemoveSpecialEpisodePoster(Guid seriesId, Guid episodeId);
 }
+
+[JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]
+[JsonSerializable(typeof(IEnumerable<TitleModel>))]
+[JsonSerializable(typeof(IEnumerable<TitleRequest>))]
+[JsonSerializable(typeof(ImmutableList<SeasonPartModel>))]
+[JsonSerializable(typeof(ImmutableList<SeasonRequest>))]
+[JsonSerializable(typeof(ImmutableList<SpecialEpisodeRequest>))]
+[JsonSerializable(typeof(ImmutableList<TitleModel>))]
+[JsonSerializable(typeof(ImmutableValueList<SeasonPartRequest>))]
+[JsonSerializable(typeof(ImmutableValueList<SeasonRequest>))]
+[JsonSerializable(typeof(ImmutableValueList<SpecialEpisodeRequest>))]
+[JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
+[JsonSerializable(typeof(PosterRequestBase))]
+[JsonSerializable(typeof(ReleasePeriodModel))]
+[JsonSerializable(typeof(ReleasePeriodRequest))]
+[JsonSerializable(typeof(SeasonModel))]
+[JsonSerializable(typeof(SeasonPartModel))]
+[JsonSerializable(typeof(SeasonPartRequest))]
+[JsonSerializable(typeof(SeasonReleaseStatus))]
+[JsonSerializable(typeof(SeasonRequest))]
+[JsonSerializable(typeof(SeasonWatchStatus))]
+[JsonSerializable(typeof(SeriesModel))]
+[JsonSerializable(typeof(SeriesReleaseStatus))]
+[JsonSerializable(typeof(SeriesRequest))]
+[JsonSerializable(typeof(SeriesWatchStatus))]
+[JsonSerializable(typeof(SimpleCultureModel))]
+[JsonSerializable(typeof(SpecialEpisodeModel))]
+[JsonSerializable(typeof(SpecialEpisodeRequest))]
+[JsonSerializable(typeof(TitleModel))]
+[JsonSerializable(typeof(TitleRequest))]
+public sealed partial class SeriesApiContext : JsonSerializerContext;

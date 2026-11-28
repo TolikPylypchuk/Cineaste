@@ -1,4 +1,4 @@
-namespace Cineaste.Client.Store.Forms;
+namespace Cineaste.Client.Store;
 
 public sealed class ApiCall
 {

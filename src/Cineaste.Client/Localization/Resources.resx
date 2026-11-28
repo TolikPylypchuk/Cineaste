@@ -1179,4 +1179,49 @@
   <data name="ListActionsPanel.AddLimitedSeries" xml:space="preserve">
     <value>Add new limited series</value>
   </data>
+  <data name="ListSettingsPage.Title" xml:space="preserve">
+    <value>List Settings</value>
+  </data>
+  <data name="ListConfigurationForm.Title" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="ListSettingsPage.Section.MovieKinds" xml:space="preserve">
+    <value>Movie Kinds</value>
+  </data>
+  <data name="ListSettingsPage.Section.SeriesKinds" xml:space="preserve">
+    <value>Series Kinds</value>
+  </data>
+  <data name="ListConfigurationForm.Field.DefaultSeasonTitle" xml:space="preserve">
+    <value>Default season title</value>
+  </data>
+  <data name="ListConfigurationForm.Field.DefaultSeasonOriginalTitle" xml:space="preserve">
+    <value>Default season original title</value>
+  </data>
+  <data name="ListConfigurationForm.Field.Culture" xml:space="preserve">
+    <value>Culture for sorting titles</value>
+  </data>
+  <data name="Validation.ListConfiguration.DefaultSeasonTitle.Empty" xml:space="preserve">
+    <value>Default season title is empty</value>
+  </data>
+  <data name="Validation.ListConfiguration.DefaultSeasonTitle.TooLong" xml:space="preserve">
+    <value>Default season title is too long</value>
+  </data>
+  <data name="Validation.ListConfiguration.DefaultSeasonOriginalTitle.Empty" xml:space="preserve">
+    <value>Default season original title is empty</value>
+  </data>
+  <data name="Validation.ListConfiguration.DefaultSeasonOriginalTitle.TooLong" xml:space="preserve">
+    <value>Default season original title is too long</value>
+  </data>
+  <data name="Validation.ListConfiguration.Culture.Invalid" xml:space="preserve">
+    <value>Culture for sorting titles is invalid</value>
+  </data>
+  <data name="Validation.ListConfiguration.FirstSortOrder.Invalid" xml:space="preserve">
+    <value>The first sort order is invalid</value>
+  </data>
+  <data name="Validation.ListConfiguration.SecondSortOrder.Invalid" xml:space="preserve">
+    <value>The second sort order is invalid</value>
+  </data>
+  <data name="Validation.ListConfiguration.SortDirection.Invalid" xml:space="preserve">
+    <value>Sort direction is invalid</value>
+  </data>
 </root>

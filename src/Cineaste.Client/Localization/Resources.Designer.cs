@@ -1168,6 +1168,42 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Culture for sorting titles.
+        /// </summary>
+        public static string ListConfigurationForm_Field_Culture {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Field.Culture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default season original title.
+        /// </summary>
+        public static string ListConfigurationForm_Field_DefaultSeasonOriginalTitle {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Field.DefaultSeasonOriginalTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default season title.
+        /// </summary>
+        public static string ListConfigurationForm_Field_DefaultSeasonTitle {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Field.DefaultSeasonTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configuration.
+        /// </summary>
+        public static string ListConfigurationForm_Title {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Franchise.
         /// </summary>
         public static string ListItemType_Franchise {
@@ -1254,6 +1290,33 @@ namespace Cineaste.Client.Localization {
         public static string ListNavMenu_Title {
             get {
                 return ResourceManager.GetString("ListNavMenu.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Movie Kinds.
+        /// </summary>
+        public static string ListSettingsPage_Section_MovieKinds {
+            get {
+                return ResourceManager.GetString("ListSettingsPage.Section.MovieKinds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Series Kinds.
+        /// </summary>
+        public static string ListSettingsPage_Section_SeriesKinds {
+            get {
+                return ResourceManager.GetString("ListSettingsPage.Section.SeriesKinds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to List Settings.
+        /// </summary>
+        public static string ListSettingsPage_Title {
+            get {
+                return ResourceManager.GetString("ListSettingsPage.Title", resourceCulture);
             }
         }
         
@@ -2784,6 +2847,78 @@ namespace Cineaste.Client.Localization {
         public static string Validation_CreateList_Name_TooLong {
             get {
                 return ResourceManager.GetString("Validation.CreateList.Name.TooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Culture for sorting titles is invalid.
+        /// </summary>
+        public static string Validation_ListConfiguration_Culture_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.ListConfiguration.Culture.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default season original title is empty.
+        /// </summary>
+        public static string Validation_ListConfiguration_DefaultSeasonOriginalTitle_Empty {
+            get {
+                return ResourceManager.GetString("Validation.ListConfiguration.DefaultSeasonOriginalTitle.Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default season original title is too long.
+        /// </summary>
+        public static string Validation_ListConfiguration_DefaultSeasonOriginalTitle_TooLong {
+            get {
+                return ResourceManager.GetString("Validation.ListConfiguration.DefaultSeasonOriginalTitle.TooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default season title is empty.
+        /// </summary>
+        public static string Validation_ListConfiguration_DefaultSeasonTitle_Empty {
+            get {
+                return ResourceManager.GetString("Validation.ListConfiguration.DefaultSeasonTitle.Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default season title is too long.
+        /// </summary>
+        public static string Validation_ListConfiguration_DefaultSeasonTitle_TooLong {
+            get {
+                return ResourceManager.GetString("Validation.ListConfiguration.DefaultSeasonTitle.TooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The first sort order is invalid.
+        /// </summary>
+        public static string Validation_ListConfiguration_FirstSortOrder_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.ListConfiguration.FirstSortOrder.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The second sort order is invalid.
+        /// </summary>
+        public static string Validation_ListConfiguration_SecondSortOrder_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.ListConfiguration.SecondSortOrder.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sort direction is invalid.
+        /// </summary>
+        public static string Validation_ListConfiguration_SortDirection_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.ListConfiguration.SortDirection.Invalid", resourceCulture);
             }
         }
         

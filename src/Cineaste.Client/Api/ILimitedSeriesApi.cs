@@ -1,3 +1,7 @@
+using System.Text.Json.Serialization;
+
+using Cineaste.Shared.Json;
+
 namespace Cineaste.Client.Api;
 
 public interface ILimitedSeriesApi
@@ -27,3 +31,20 @@ public interface ILimitedSeriesApi
     [Delete("/limited-series/{id}/poster")]
     public Task<IApiResponse> RemoveLimitedSeriesPoster(Guid id);
 }
+
+[JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]
+[JsonSerializable(typeof(IEnumerable<TitleModel>))]
+[JsonSerializable(typeof(IEnumerable<TitleRequest>))]
+[JsonSerializable(typeof(ImmutableList<TitleModel>))]
+[JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
+[JsonSerializable(typeof(LimitedSeriesModel))]
+[JsonSerializable(typeof(LimitedSeriesRequest))]
+[JsonSerializable(typeof(PosterRequestBase))]
+[JsonSerializable(typeof(ReleasePeriodModel))]
+[JsonSerializable(typeof(ReleasePeriodRequest))]
+[JsonSerializable(typeof(SeriesReleaseStatus))]
+[JsonSerializable(typeof(SeriesRequest))]
+[JsonSerializable(typeof(SeriesWatchStatus))]
+[JsonSerializable(typeof(TitleModel))]
+[JsonSerializable(typeof(TitleRequest))]
+public sealed partial class LimitedSeriesApiContext : JsonSerializerContext;

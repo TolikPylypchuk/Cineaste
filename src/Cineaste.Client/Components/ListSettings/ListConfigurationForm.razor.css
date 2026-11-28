@@ -1,0 +1,14 @@
+.title {
+  font: var(--font-header-medium);
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: row;
+  padding-block: var(--s2);
+  gap: var(--s2);
+}
+
+.form-actions.hidden {
+  display: none;
+}

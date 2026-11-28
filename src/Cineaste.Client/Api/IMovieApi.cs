@@ -1,3 +1,7 @@
+using System.Text.Json.Serialization;
+
+using Cineaste.Shared.Json;
+
 namespace Cineaste.Client.Api;
 
 public interface IMovieApi
@@ -24,3 +28,15 @@ public interface IMovieApi
     [Delete("/movies/{id}/poster")]
     public Task<IApiResponse> RemoveMoviePoster(Guid id);
 }
+
+[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
+[JsonSerializable(typeof(IEnumerable<TitleModel>))]
+[JsonSerializable(typeof(IEnumerable<TitleRequest>))]
+[JsonSerializable(typeof(ImmutableList<TitleModel>))]
+[JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
+[JsonSerializable(typeof(MovieModel))]
+[JsonSerializable(typeof(MovieRequest))]
+[JsonSerializable(typeof(PosterRequestBase))]
+[JsonSerializable(typeof(TitleModel))]
+[JsonSerializable(typeof(TitleRequest))]
+public sealed partial class MovieApiContext : JsonSerializerContext;

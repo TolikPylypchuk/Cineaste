@@ -43,7 +43,7 @@ public static class ApiResultExtensions
                 throw taskCanceledException;
             } else
             {
-                throw new InvalidOperationException("The response error must be of type application/problem+json");
+                throw new InvalidOperationException("Serialization error", response.Error);
             }
         }
     }

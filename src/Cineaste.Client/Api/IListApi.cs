@@ -1,3 +1,7 @@
+using System.Text.Json.Serialization;
+
+using Cineaste.Shared.Json;
+
 namespace Cineaste.Client.Api;
 
 public interface IListApi
@@ -18,4 +22,23 @@ public interface IListApi
     [Get("/list/items/parent-franchise-{parentFranchiseId}/{sequenceNumber}")]
     Task<IApiResponse<ListItemModel>> GetListItemByParentFranchise(
         Guid parentFranchiseId, int sequenceNumber);
+
+    [Put("/list/settings/configuration")]
+    Task<IApiResponse<ListConfigurationModel>> UpdateListConfiguration([Body] ListConfigurationRequest request);
 }
+
+[JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]
+[JsonSerializable(typeof(ImmutableList<TitleModel>))]
+[JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
+[JsonSerializable(typeof(ListConfigurationModel))]
+[JsonSerializable(typeof(ListConfigurationRequest))]
+[JsonSerializable(typeof(ListFranchiseItemModel))]
+[JsonSerializable(typeof(ListItemModel))]
+[JsonSerializable(typeof(ListItemType))]
+[JsonSerializable(typeof(ListKindModel))]
+[JsonSerializable(typeof(ListKindTarget))]
+[JsonSerializable(typeof(ListModel))]
+[JsonSerializable(typeof(ListSortOrder))]
+[JsonSerializable(typeof(OffsettableData<ListItemModel>))]
+[JsonSerializable(typeof(OffsetMetadata))]
+public sealed partial class ListApiContext : JsonSerializerContext;

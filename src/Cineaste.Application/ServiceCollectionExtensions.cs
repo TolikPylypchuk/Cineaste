@@ -15,6 +15,7 @@ public static class ServiceCollectionExtensions
             services.AddScoped<CultureProvider>();
             services.AddScoped<IDefaultListCreator, DefaultListCreator>();
             services.AddScoped<ListService>();
+            services.AddScoped<ListSettingsService>();
             services.AddScoped<MovieService>();
             services.AddScoped<SeriesService>();
             services.AddScoped<LimitedSeriesService>();

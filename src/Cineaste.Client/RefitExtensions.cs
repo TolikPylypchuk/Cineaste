@@ -1,5 +1,6 @@
+using System.Text.Json.Serialization;
+
 using Cineaste.Client.BaseUri;
-using Cineaste.Shared.Json;
 
 namespace Cineaste.Client;
 
@@ -9,19 +10,19 @@ public static class RefitExtensions
     {
         public IServiceCollection AddCineasteRefitClients()
         {
-            services.AddCineasteRefitClient<ICultureApi>();
-            services.AddCineasteRefitClient<IListApi>();
-            services.AddCineasteRefitClient<IMovieApi>();
-            services.AddCineasteRefitClient<ISeriesApi>();
-            services.AddCineasteRefitClient<ILimitedSeriesApi>();
-            services.AddCineasteRefitClient<IFranchiseApi>();
+            services.AddCineasteRefitClient<ICultureApi>(CultureApiContext.Default);
+            services.AddCineasteRefitClient<IListApi>(ListApiContext.Default);
+            services.AddCineasteRefitClient<IMovieApi>(MovieApiContext.Default);
+            services.AddCineasteRefitClient<ISeriesApi>(SeriesApiContext.Default);
+            services.AddCineasteRefitClient<ILimitedSeriesApi>(LimitedSeriesApiContext.Default);
+            services.AddCineasteRefitClient<IFranchiseApi>(FranchiseApiContext.Default);
 
             return services;
         }
 
-        private IHttpClientBuilder AddCineasteRefitClient<T>()
+        private IHttpClientBuilder AddCineasteRefitClient<T>(JsonSerializerContext context)
             where T : class =>
-            services.AddRefitGeneratedClient<T>(CineasteJsonContext.Default, provider =>
+            services.AddRefitGeneratedClient<T>(provider =>
                 new RefitSettings()
                 {
                     ContentSerializer = new SystemTextJsonContentSerializer(

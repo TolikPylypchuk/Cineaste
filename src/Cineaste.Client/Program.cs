@@ -14,8 +14,16 @@ builder.Logging.AddConfiguration(builder.Configuration.GetSection("Logging"));
 
 builder.Services.Configure<JsonSerializerOptions>(options =>
 {
-    options.TypeInfoResolverChain.Add(CineasteJsonContext.Default);
     options.PropertyNameCaseInsensitive = true;
+
+    var chain = options.TypeInfoResolverChain;
+    chain.Add(CultureApiContext.Default);
+    chain.Add(ListApiContext.Default);
+    chain.Add(MovieApiContext.Default);
+    chain.Add(SeriesApiContext.Default);
+    chain.Add(LimitedSeriesApiContext.Default);
+    chain.Add(FranchiseApiContext.Default);
+
     options.Converters.Add(new JsonStringEnumConverter());
     options.Converters.Add(new ImmutableValueListConverterFactory());
     options.Converters.Add(new ValidatedJsonConverterFactory());

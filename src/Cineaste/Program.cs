@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 
 using Cineaste.Application.Services.Poster;
 using Cineaste.Client;
+using Cineaste.Client.Api;
 using Cineaste.Client.BaseUri;
 using Cineaste.Client.Navigation;
 using Cineaste.Client.Problems;
@@ -39,8 +40,15 @@ builder.Services.AddRazorComponents()
 
 builder.Services.Configure<JsonOptions>(options =>
 {
-    options.SerializerOptions.TypeInfoResolverChain.Add(CineasteJsonContext.Default);
     options.SerializerOptions.PropertyNameCaseInsensitive = true;
+
+    var chain = options.SerializerOptions.TypeInfoResolverChain;
+    chain.Add(CultureApiContext.Default);
+    chain.Add(ListApiContext.Default);
+    chain.Add(MovieApiContext.Default);
+    chain.Add(SeriesApiContext.Default);
+    chain.Add(LimitedSeriesApiContext.Default);
+    chain.Add(FranchiseApiContext.Default);
 
     var converters = options.SerializerOptions.Converters;
     converters.Add(new JsonStringEnumConverter());

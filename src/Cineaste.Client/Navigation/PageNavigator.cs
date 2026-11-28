@@ -13,6 +13,7 @@ public sealed class PageNavigator(NavigationManager navigationManager) : IPageNa
             CineastePage.Login => LoginPage,
             CineastePage.Register => RegisterPage,
             CineastePage.List => ListPage,
+            CineastePage.ListSettings => ListSettingsPage,
             CineastePage.Profile => ProfilePage,
             _ => LandingPage
         };

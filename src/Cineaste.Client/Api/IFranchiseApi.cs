@@ -1,3 +1,7 @@
+using System.Text.Json.Serialization;
+
+using Cineaste.Shared.Json;
+
 namespace Cineaste.Client.Api;
 
 public interface IFranchiseApi
@@ -24,3 +28,19 @@ public interface IFranchiseApi
     [Delete("/franchises/{id}/poster")]
     public Task<IApiResponse> RemoveFranchisePoster(Guid id);
 }
+
+[JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]
+[JsonSerializable(typeof(IEnumerable<TitleModel>))]
+[JsonSerializable(typeof(IEnumerable<TitleRequest>))]
+[JsonSerializable(typeof(FranchiseItemInfoModel))]
+[JsonSerializable(typeof(FranchiseItemModel))]
+[JsonSerializable(typeof(FranchiseItemRequest))]
+[JsonSerializable(typeof(FranchiseItemType))]
+[JsonSerializable(typeof(FranchiseKindSource))]
+[JsonSerializable(typeof(FranchiseModel))]
+[JsonSerializable(typeof(FranchiseRequest))]
+[JsonSerializable(typeof(ImmutableList<TitleModel>))]
+[JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
+[JsonSerializable(typeof(TitleModel))]
+[JsonSerializable(typeof(TitleRequest))]
+public sealed partial class FranchiseApiContext : JsonSerializerContext;

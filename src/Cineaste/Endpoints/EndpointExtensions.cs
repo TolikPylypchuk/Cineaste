@@ -39,6 +39,9 @@ public static class EndpointExtensions
         public RouteHandlerBuilder ProducesFranchiseRequestValidationProblem() =>
             endpoint.ProducesValidationProblem("Franchise request is invalid");
 
+        public RouteHandlerBuilder ProducesListConfigurationRequestValidationProblem() =>
+            endpoint.ProducesValidationProblem("List configuration request is invalid");
+
         public RouteHandlerBuilder ProducesListNotFoundProblem() =>
             endpoint.ProducesProblem(() => new ListNotFoundException(Id.Create<CineasteList>()));
 

@@ -1,0 +1,48 @@
+@page "/list/settings"
+@inherits StatefulComponent<ListSettingsPageState>
+
+<div class="container">
+    <div class="nav-menu-container">
+        <ListNavMenu />
+    </div>
+
+    <div class="settings-container">
+        <h1 class="page-title">@this.Loc["ListSettingsPage.Title"]</h1>
+
+        @if (this.State.Value.Fetch.IsInProgress)
+        {
+            <MudProgressCircular Indeterminate="true" Color="Color.Primary" Class="loading-circle" />
+        } else if (this.State.Value.Fetch.Problem is not null)
+        {
+            <ApiProblemAlert
+                Problem="@this.State.Value.Fetch.Problem"
+                Text="MovieForm.Problem.LoadingFailed"
+                TryAgain="@this.FetchSettings"
+                Class="problem-alert main"
+            />
+        } else
+        {
+            <ListConfigurationForm />
+
+            <MudCard>
+                <MudCardHeader>
+                    <CardHeaderContent>
+                        <h2 class="section-title">@this.Loc["ListSettingsPage.Section.MovieKinds"]</h2>
+                    </CardHeaderContent>
+                </MudCardHeader>
+                <MudCardContent>
+                </MudCardContent>
+            </MudCard>
+            
+            <MudCard>
+                <MudCardHeader>
+                    <CardHeaderContent>
+                        <h2 class="section-title">@this.Loc["ListSettingsPage.Section.SeriesKinds"]</h2>
+                    </CardHeaderContent>
+                </MudCardHeader>
+                <MudCardContent>
+                </MudCardContent>
+            </MudCard>
+        }
+    </div>
+</div>

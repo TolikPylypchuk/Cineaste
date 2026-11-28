@@ -9,7 +9,7 @@ public abstract class CineasteForm<TFormModel, TRequest, TModel> : ValidatableCo
     public virtual TFormModel FormModel { get; set; } = null!;
 
     public override IReadOnlySet<string> ValidationErrors =>
-        this.FormModel.ValidationErrors;
+        this.FormModel?.ValidationErrors ?? throw new InvalidOperationException("Form model is not initialized");
 
     protected void SubsribeToSuccessfulResult<TAction>(Action action)
         where TAction : ResultAction =>

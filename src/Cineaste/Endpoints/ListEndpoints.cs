@@ -32,7 +32,7 @@ public static class ListEndpoints
                 .WithSummary("Get list item");
 
             list.MapGet(
-                "items/parent-franchise-{parentFranchiseId}/{sequenceNumber}", GetListItemByParentFranchise)
+                "/items/parent-franchise-{parentFranchiseId}/{sequenceNumber}", GetListItemByParentFranchise)
                 .ProducesFranchiseNotFoundProblem()
                 .ProducesProblem(() => new FranchiseItemWithNumberNotFoundException(Id.Create<Franchise>(), 1))
                 .ProducesProblem(() => new FranchiseItemNotFoundException(
@@ -40,6 +40,12 @@ public static class ListEndpoints
                 .ProducesListNotFoundProblem()
                 .WithName(nameof(GetListItemByParentFranchise))
                 .WithSummary("Get list item by parent franchise and sequence number");
+
+            list.MapPut("/settings/configuration", UpdateListConfiguration)
+                .ProducesListNotFoundProblem()
+                .ProducesListConfigurationRequestValidationProblem()
+                .WithName(nameof(UpdateListConfiguration))
+                .WithSummary("Update list configuration");
 
             return list;
         }
@@ -80,4 +86,12 @@ public static class ListEndpoints
         CancellationToken token) =>
         TypedResults.Ok(await listService.GetListItemByParentFranchise(
             principal.ListId, Id.For<Franchise>(parentFranchiseId), sequenceNumber, token));
+
+    public static async Task<Ok<ListConfigurationModel>> UpdateListConfiguration(
+        ListConfigurationRequest request,
+        ListSettingsService listSettingsService,
+        ClaimsPrincipal principal,
+        CancellationToken token) =>
+        TypedResults.Ok(await listSettingsService.UpdateListConfiguration(
+            principal.ListId, request.Validated(), token));
 }

@@ -5,7 +5,6 @@ namespace Cineaste.Application.Services;
 public sealed partial class ListService(CineasteDbContext dbContext, ILogger<ListService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
-    private readonly ILogger<ListService> logger = logger;
 
     public async Task<ListModel> GetList(Id<CineasteList> listId, CancellationToken token)
     {

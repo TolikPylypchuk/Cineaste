@@ -26,7 +26,7 @@ public static class EmptyApiResultExtensions
                 return EmptyApiResult.Failure(exception.Content);
             } else
             {
-                throw new InvalidOperationException("The response's error must be of type application/problem+json");
+                throw new InvalidOperationException("Serialization error", response.Error);
             }
         }
     }

@@ -1,0 +1,80 @@
+@inherits StatefulCineasteForm<
+    ListConfigurationFormModel,
+    ListConfigurationRequest,
+    ListConfigurationModel,
+    ListSettingsPageState>
+
+<FormParamsProvider For="this">
+    <MudCard>
+        <MudCardHeader>
+            <CardHeaderContent>
+                <h2 class="title">@this.Loc["ListConfigurationForm.Title"]</h2>
+            </CardHeaderContent>
+        </MudCardHeader>
+
+        <MudCardContent>
+            <div>
+                <MudSelect
+                    @bind-Value="this.FormModel.Culture"
+                    Label="@this.Loc["ListConfigurationForm.Field.Culture"]"
+                >
+                    @foreach (var culture in this.State.Value.AllCultures)
+                    {
+                        <MudSelectItem Value="culture.Id">
+                            @culture.DisplayName
+                        </MudSelectItem>
+                    }
+                </MudSelect>
+            </div>
+
+            <div>
+                <MudTextField
+                    @bind-Value="@this.FormModel.DefaultSeasonTitle"
+                    Label="@this.Loc["ListConfigurationForm.Field.DefaultSeasonTitle"]"
+                    Sizing="InputSizing.Auto"
+                    Immediate="true"
+                />
+
+                <ErrorPresenter
+                    ErrorCode="ListConfiguration.DefaultSeasonTitle.*"
+                    Trigger="@this.FormModel.DefaultSeasonTitle"
+                />
+            </div>
+            <div>
+                <MudTextField
+                    @bind-Value="@this.FormModel.DefaultSeasonOriginalTitle"
+                    Label="@this.Loc["ListConfigurationForm.Field.DefaultSeasonOriginalTitle"]"
+                    Sizing="InputSizing.Auto"
+                    Immediate="true"
+                />
+
+                <ErrorPresenter
+                    ErrorCode="ListConfiguration.DefaultSeasonOriginalTitle.*"
+                    Trigger="@this.FormModel.DefaultSeasonOriginalTitle"
+                />
+            </div>
+        </MudCardContent>
+
+        <MudCardActions>
+            <div class="@($"form-actions{(this.FormModel.HasChanges ? "" : " hidden")}")">
+                <MudButton
+                    Color="Color.Primary"
+                    Variant="Variant.Filled"
+                    Disabled="@this.IsSaving"
+                    @onclick="@this.Save"
+                >
+                    @this.Loc[this.IsSaving ? "Button.Save.Busy" : "Button.Save"]
+                </MudButton>
+
+                <MudButton
+                    Color="Color.Surface"
+                    Variant="Variant.Filled"
+                    Disabled="@this.IsSaving"
+                    @onclick="@this.Cancel"
+                >
+                    @this.Loc["Button.Cancel"]
+                </MudButton>
+            </div>
+        </MudCardActions>
+    </MudCard>
+</FormParamsProvider>

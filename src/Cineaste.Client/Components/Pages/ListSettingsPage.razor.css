@@ -1,0 +1,42 @@
+.container {
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'nav settings';
+}
+
+.nav-menu-container {
+  grid-area: nav;
+  height: 100%;
+}
+
+.settings-container {
+  grid-area: settings;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.page-title {
+  font: var(--font-header-large);
+  line-height: 1;
+  padding-inline: var(--s2);
+  padding-block-end: var(--s4);
+}
+
+::deep .problem-alert {
+  --card-width: auto;
+  --card-height: auto;
+}
+
+::deep .problem-alert.main {
+  margin-block-start: var(--s3);
+  margin-inline: var(--s1);
+}
+
+.section-title {
+  font: var(--font-header-medium);
+}
