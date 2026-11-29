@@ -32,10 +32,8 @@
     <File Path="LICENSE" />
     <File Path="README.md" />
   </Folder>
-  <Folder Name="/host/">
-    <Project Path="host/Cineaste.AppHost/Cineaste.AppHost.csproj" />
-  </Folder>
   <Folder Name="/src/">
+    <Project Path="src/Cineaste.AppHost/Cineaste.AppHost.csproj" />
     <Project Path="src/Cineaste.Application/Cineaste.Application.csproj" />
     <Project Path="src/Cineaste.Client/Cineaste.Client.csproj" />
     <Project Path="src/Cineaste.Common/Cineaste.Common.csproj" />
