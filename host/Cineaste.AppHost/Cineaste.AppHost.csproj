@@ -11,4 +11,8 @@
     <PackageReference Include="Aspire.Hosting.PostgreSQL" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Cineaste.Common\Cineaste.Common.csproj" />
+  </ItemGroup>
+
 </Project>

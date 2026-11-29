@@ -7,7 +7,7 @@ internal sealed class PosterTypeConfiguration<TPoster>(string tableName) : IEnti
     {
         poster.HasKey(p => p.Id);
 
-        poster.ToTable(t => t.HasCheckConstraint($"CH_{tableName}_DataNotEmpty", "DATALENGTH([Data]) > 0"));
-        poster.ToTable(t => t.HasCheckConstraint($"CH_{tableName}_ContentTypeNotEmpty", "[ContentType] <> ''"));
+        poster.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_data_not_empty", "bit_length(data) > 0"));
+        poster.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_content_type_not_empty", "content_type <> ''"));
     }
 }

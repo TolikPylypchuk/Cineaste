@@ -6,9 +6,9 @@ internal sealed class MovieTypeConfiguration : IEntityTypeConfiguration<Movie>
     {
         movie.HasKey(m => m.Id);
 
-        movie.HasTitles("MovieTitles");
+        movie.HasTitles("movie_titles");
 
-        movie.ToTable(t => t.HasCheckConstraint("CH_Movies_YearPositive", "[Year] > 0"));
+        movie.ToTable(t => t.HasCheckConstraint("ch_movies_year_positive", "year > 0"));
 
         movie.HasOne(m => m.Kind)
             .WithMany()
@@ -17,7 +17,7 @@ internal sealed class MovieTypeConfiguration : IEntityTypeConfiguration<Movie>
         movie.Property(m => m.PosterHash)
             .IsFixedLength();
 
-        movie.HasTags(m => m.Tags, "MovieTags");
+        movie.HasTags(m => m.Tags, "movie_tags");
         movie.HasFranchiseItem(m => m.FranchiseItem, fi => fi.Movie);
     }
 }

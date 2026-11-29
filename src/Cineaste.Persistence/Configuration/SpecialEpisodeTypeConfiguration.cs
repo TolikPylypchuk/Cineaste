@@ -5,15 +5,16 @@ internal sealed class SpecialEpisodeTypeConfiguration : IEntityTypeConfiguration
     public void Configure(EntityTypeBuilder<SpecialEpisode> episode)
     {
         episode.HasKey(e => e.Id);
-        episode.HasTitles("SpecialEpisodeTitles");
+        episode.HasTitles("special_episode_titles");
 
         episode.Property(e => e.PosterHash)
             .IsFixedLength();
 
-        episode.ToTable(t => t.HasCheckConstraint("CH_SpecialEpisodes_MonthValid", "[Month] >= 1 AND [Month] <= 12"));
-        episode.ToTable(t => t.HasCheckConstraint("CH_SpecialEpisodes_YearPositive", "[Year] > 0"));
+        episode.ToTable(t => t.HasCheckConstraint("ch_special_episodes_month_valid", "month >= 1 AND month <= 12"));
+        episode.ToTable(t => t.HasCheckConstraint("ch_special_episodes_year_positive", "year > 0"));
 
-        episode.ToTable(t => t.HasCheckConstraint("CH_SpecialEpisodes_ChannelNotEmpty", "[Channel] <> ''"));
-        episode.ToTable(t => t.HasCheckConstraint("CH_SpecialEpisodes_SequenceNumberPositive", "[SequenceNumber] > 0"));
+        episode.ToTable(t => t.HasCheckConstraint("ch_special_episodes_channel_not_empty", "channel <> ''"));
+        episode.ToTable(t => t.HasCheckConstraint(
+            "ch_special_episodes_sequence_number_positive", "sequence_number > 0"));
     }
 }

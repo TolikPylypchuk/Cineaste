@@ -37,29 +37,29 @@ internal static class Extensions
         {
             builder.ComplexProperty(periodProperty, p =>
             {
-                p.Property(p => p.StartMonth).HasColumnName(nameof(ReleasePeriod.StartMonth));
-                p.Property(p => p.StartYear).HasColumnName(nameof(ReleasePeriod.StartYear));
-                p.Property(p => p.EndMonth).HasColumnName(nameof(ReleasePeriod.EndMonth));
-                p.Property(p => p.EndYear).HasColumnName(nameof(ReleasePeriod.EndYear));
-                p.Property(p => p.IsSingleDayRelease).HasColumnName(nameof(ReleasePeriod.IsSingleDayRelease));
-                p.Property(p => p.EpisodeCount).HasColumnName(nameof(ReleasePeriod.EpisodeCount));
+                p.Property(p => p.StartMonth).HasColumnName("start_month");
+                p.Property(p => p.StartYear).HasColumnName("start_year");
+                p.Property(p => p.EndMonth).HasColumnName("end_month");
+                p.Property(p => p.EndYear).HasColumnName("end_year");
+                p.Property(p => p.IsSingleDayRelease).HasColumnName("is_single_day_release");
+                p.Property(p => p.EpisodeCount).HasColumnName("episode_count");
             });
 
             builder.ToTable(t => t.HasCheckConstraint(
-                $"CH_{t.Name}_StartMonthValid", "[StartMonth] >= 1 AND [StartMonth] <= 12"));
+                $"ch_{t.Name}_start_month_valid", "start_month >= 1 AND start_month <= 12"));
 
-            builder.ToTable(t => t.HasCheckConstraint($"CH_{t.Name}_StartYearPositive", "[StartYear] > 0"));
-
-            builder.ToTable(t => t.HasCheckConstraint(
-                $"CH_{t.Name}_EndMonthValid", "[StartMonth] >= 1 AND [StartMonth] <= 12"));
-
-            builder.ToTable(t => t.HasCheckConstraint($"CH_{t.Name}_EndYearPositive", "[EndYear] > 0"));
+            builder.ToTable(t => t.HasCheckConstraint($"ch_{t.Name}_start_year_positive", "start_year > 0"));
 
             builder.ToTable(t => t.HasCheckConstraint(
-                $"CH_{t.Name}_PeriodValid",
-                "DATEFROMPARTS([StartYear], [StartMonth], 1) <= DATEFROMPARTS([EndYear], [EndMonth], 1)"));
+                $"ch_{t.Name}_end_month_valid", "end_month >= 1 AND end_month <= 12"));
 
-            builder.ToTable(t => t.HasCheckConstraint($"CH_{t.Name}_EpisodeCountPositive", "[EpisodeCount] > 0"));
+            builder.ToTable(t => t.HasCheckConstraint($"ch_{t.Name}_end_year_positive", "end_year > 0"));
+
+            builder.ToTable(t => t.HasCheckConstraint(
+                $"ch_{t.Name}_period_valid",
+                "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)"));
+
+            builder.ToTable(t => t.HasCheckConstraint($"ch_{t.Name}_episode_count_positive", "episode_count > 0"));
         }
     }
 
@@ -76,9 +76,9 @@ internal static class Extensions
                     title.Property(t => t.SequenceNumber);
                     title.Property(t => t.IsOriginal);
 
-                    title.ToTable(t => t.HasCheckConstraint($"CH_{tableName}_NameNotEmpty", "[Name] <> ''"));
+                    title.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_name_not_empty", "name <> ''"));
                     title.ToTable(t =>
-                        t.HasCheckConstraint($"CH_{tableName}_SequenceNumberPositive", "[SequenceNumber] > 0"));
+                        t.HasCheckConstraint($"ch_{tableName}_sequence_number_positive", "sequence_number > 0"));
                 })
                 .UsePropertyAccessMode(PropertyAccessMode.Field);
 

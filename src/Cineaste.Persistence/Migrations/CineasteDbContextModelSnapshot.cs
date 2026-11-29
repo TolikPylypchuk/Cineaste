@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using Cineaste.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -17,1128 +17,1364 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129113556_AddDataProtection";
+    public override string LastMigrationId => "20261129132311_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
             .HasAnnotation("ProductVersion", "11.0.0")
-            .HasAnnotation("Relational:MaxIdentifierLength", 128);
+            .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
-        SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+        NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
         modelBuilder.Entity("Cineaste.Core.Domain.CineasteList", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_lists");
 
-                b.ToTable("Lists");
+                b.ToTable("lists");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.Franchise", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<bool>("ContinueNumbering")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("continue_numbering");
 
                 b.Property<Guid?>("FranchiseItemId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("franchise_item_id");
 
                 b.Property<bool>("IsLooselyConnected")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_loosely_connected");
 
                 b.Property<string>("KindSource")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("kind_source");
 
                 b.Property<Guid>("MovieKindId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("movie_kind_id");
 
                 b.Property<string>("PosterHash")
-                    .HasColumnType("nchar(64)")
+                    .HasColumnType("character(64)")
+                    .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<Guid>("SeriesKindId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("series_kind_id");
 
                 b.Property<bool>("ShowTitles")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("show_titles");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_franchises");
 
                 b.HasIndex("FranchiseItemId")
                     .IsUnique()
-                    .HasFilter("[FranchiseItemId] IS NOT NULL");
+                    .HasDatabaseName("ix_franchises_franchise_item_id");
 
-                b.HasIndex("MovieKindId");
+                b.HasIndex("MovieKindId")
+                    .HasDatabaseName("ix_franchises_movie_kind_id");
 
-                b.HasIndex("SeriesKindId");
+                b.HasIndex("SeriesKindId")
+                    .HasDatabaseName("ix_franchises_series_kind_id");
 
-                b.ToTable("Franchises");
+                b.ToTable("franchises");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.FranchiseItem", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<int?>("DisplayNumber")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("display_number");
 
                 b.Property<Guid>("ParentFranchiseId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("parent_franchise_id");
 
                 b.Property<int>("SequenceNumber")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("sequence_number");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_franchise_items");
 
-                b.HasIndex("ParentFranchiseId");
+                b.HasIndex("ParentFranchiseId")
+                    .HasDatabaseName("ix_franchise_items_parent_franchise_id");
 
-                b.ToTable("FranchiseItems", t =>
+                b.ToTable("franchise_items", t =>
                     {
-                        t.HasCheckConstraint("CH_FranchiseItems_SequenceNumberPositive", "[SequenceNumber] > 0");
+                        t.HasCheckConstraint("ch_franchise_items_sequence_number_positive", "sequence_number > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.FranchisePoster", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
                     .IsRequired()
-                    .HasColumnType("varbinary(max)");
+                    .HasColumnType("bytea")
+                    .HasColumnName("data");
 
                 b.Property<Guid>("FranchiseId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("franchise_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_franchise_posters");
 
-                b.HasIndex("FranchiseId");
+                b.HasIndex("FranchiseId")
+                    .HasDatabaseName("ix_franchise_posters_franchise_id");
 
-                b.ToTable("FranchisePosters", t =>
+                b.ToTable("franchise_posters", t =>
                     {
-                        t.HasCheckConstraint("CH_FranchisePosters_ContentTypeNotEmpty", "[ContentType] <> ''");
+                        t.HasCheckConstraint("ch_franchise_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("CH_FranchisePosters_DataNotEmpty", "DATALENGTH([Data]) > 0");
+                        t.HasCheckConstraint("ch_franchise_posters_data_not_empty", "bit_length(data) > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.LimitedSeries", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("Channel")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("channel");
 
                 b.Property<Guid?>("FranchiseItemId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("franchise_item_id");
 
                 b.Property<string>("ImdbId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("imdb_id");
 
                 b.Property<Guid>("KindId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("kind_id");
 
                 b.Property<string>("PosterHash")
-                    .HasColumnType("nchar(64)")
+                    .HasColumnType("character(64)")
+                    .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("ReleaseStatus")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("release_status");
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<string>("RottenTomatoesSubId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("rotten_tomatoes_sub_id");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("watch_status");
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "Period", "Cineaste.Core.Domain.LimitedSeries.Period#ReleasePeriod", b1 =>
                     {
                         b1.IsRequired();
 
                         b1.Property<int>("EndMonth")
-                            .HasColumnType("int")
-                            .HasColumnName("EndMonth");
+                            .HasColumnType("integer")
+                            .HasColumnName("end_month");
 
                         b1.Property<int>("EndYear")
-                            .HasColumnType("int")
-                            .HasColumnName("EndYear");
+                            .HasColumnType("integer")
+                            .HasColumnName("end_year");
 
                         b1.Property<int>("EpisodeCount")
-                            .HasColumnType("int")
-                            .HasColumnName("EpisodeCount");
+                            .HasColumnType("integer")
+                            .HasColumnName("episode_count");
 
                         b1.Property<bool>("IsSingleDayRelease")
-                            .HasColumnType("bit")
-                            .HasColumnName("IsSingleDayRelease");
+                            .HasColumnType("boolean")
+                            .HasColumnName("is_single_day_release");
 
                         b1.Property<int>("StartMonth")
-                            .HasColumnType("int")
-                            .HasColumnName("StartMonth");
+                            .HasColumnType("integer")
+                            .HasColumnName("start_month");
 
                         b1.Property<int>("StartYear")
-                            .HasColumnType("int")
-                            .HasColumnName("StartYear");
+                            .HasColumnType("integer")
+                            .HasColumnName("start_year");
                     });
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_limited_series");
 
                 b.HasIndex("FranchiseItemId")
                     .IsUnique()
-                    .HasFilter("[FranchiseItemId] IS NOT NULL");
+                    .HasDatabaseName("ix_limited_series_franchise_item_id");
 
-                b.HasIndex("KindId");
+                b.HasIndex("KindId")
+                    .HasDatabaseName("ix_limited_series_kind_id");
 
-                b.ToTable("LimitedSeries", t =>
+                b.ToTable("limited_series", t =>
                     {
-                        t.HasCheckConstraint("CH__EndMonthValid", "[StartMonth] >= 1 AND [StartMonth] <= 12");
+                        t.HasCheckConstraint("ch__end_month_valid", "end_month >= 1 AND end_month <= 12");
 
-                        t.HasCheckConstraint("CH__EndYearPositive", "[EndYear] > 0");
+                        t.HasCheckConstraint("ch__end_year_positive", "end_year > 0");
 
-                        t.HasCheckConstraint("CH__EpisodeCountPositive", "[EpisodeCount] > 0");
+                        t.HasCheckConstraint("ch__episode_count_positive", "episode_count > 0");
 
-                        t.HasCheckConstraint("CH__PeriodValid", "DATEFROMPARTS([StartYear], [StartMonth], 1) <= DATEFROMPARTS([EndYear], [EndMonth], 1)");
+                        t.HasCheckConstraint("ch__period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
 
-                        t.HasCheckConstraint("CH__StartMonthValid", "[StartMonth] >= 1 AND [StartMonth] <= 12");
+                        t.HasCheckConstraint("ch__start_month_valid", "start_month >= 1 AND start_month <= 12");
 
-                        t.HasCheckConstraint("CH__StartYearPositive", "[StartYear] > 0");
+                        t.HasCheckConstraint("ch__start_year_positive", "start_year > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.LimitedSeriesPoster", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
                     .IsRequired()
-                    .HasColumnType("varbinary(max)");
+                    .HasColumnType("bytea")
+                    .HasColumnName("data");
 
                 b.Property<Guid>("LimitedSeriesId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("limited_series_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_limited_series_posters");
 
-                b.HasIndex("LimitedSeriesId");
+                b.HasIndex("LimitedSeriesId")
+                    .HasDatabaseName("ix_limited_series_posters_limited_series_id");
 
-                b.ToTable("LimitedSeriesPosters", t =>
+                b.ToTable("limited_series_posters", t =>
                     {
-                        t.HasCheckConstraint("CH_LimitedSeriesPosters_ContentTypeNotEmpty", "[ContentType] <> ''");
+                        t.HasCheckConstraint("ch_limited_series_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("CH_LimitedSeriesPosters_DataNotEmpty", "DATALENGTH([Data]) > 0");
+                        t.HasCheckConstraint("ch_limited_series_posters_data_not_empty", "bit_length(data) > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.ListConfiguration", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("Culture")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("culture");
 
                 b.Property<string>("DefaultSeasonOriginalTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("default_season_original_title");
 
                 b.Property<string>("DefaultSeasonTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("default_season_title");
 
                 b.Property<Guid?>("ListId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("list_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_list_configurations");
 
                 b.HasIndex("ListId")
                     .IsUnique()
-                    .HasFilter("[ListId] IS NOT NULL");
+                    .HasDatabaseName("ix_list_configurations_list_id");
 
-                b.ToTable("ListConfigurations");
+                b.ToTable("list_configurations");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.ListItem", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("ActiveColor")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("active_color");
 
                 b.Property<int?>("EndYear")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("end_year");
 
                 b.Property<Guid?>("FranchiseId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("franchise_id");
 
                 b.Property<bool>("IsShown")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_shown");
 
                 b.Property<bool>("IsStandalone")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_standalone");
 
                 b.Property<Guid?>("LimitedSeriesId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("limited_series_id");
 
                 b.Property<Guid>("ListId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("list_id");
 
                 b.Property<Guid?>("MovieId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("movie_id");
 
                 b.Property<string>("NormalizedOriginalTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("normalized_original_title");
 
                 b.Property<string>("NormalizedShortOriginalTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("normalized_short_original_title");
 
                 b.Property<string>("NormalizedShortTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("normalized_short_title");
 
                 b.Property<string>("NormalizedTitle")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("normalized_title");
 
                 b.Property<int>("SequenceNumber")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("sequence_number");
 
                 b.Property<Guid?>("SeriesId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("series_id");
 
                 b.Property<int?>("StartYear")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("start_year");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_list_items");
 
                 b.HasIndex("FranchiseId")
                     .IsUnique()
-                    .HasFilter("[FranchiseId] IS NOT NULL");
+                    .HasDatabaseName("ix_list_items_franchise_id");
 
                 b.HasIndex("LimitedSeriesId")
                     .IsUnique()
-                    .HasFilter("[LimitedSeriesId] IS NOT NULL");
+                    .HasDatabaseName("ix_list_items_limited_series_id");
 
-                b.HasIndex("ListId");
+                b.HasIndex("ListId")
+                    .HasDatabaseName("ix_list_items_list_id");
 
                 b.HasIndex("MovieId")
                     .IsUnique()
-                    .HasFilter("[MovieId] IS NOT NULL");
+                    .HasDatabaseName("ix_list_items_movie_id");
 
-                b.HasIndex("SequenceNumber");
+                b.HasIndex("SequenceNumber")
+                    .HasDatabaseName("ix_list_items_sequence_number");
 
                 b.HasIndex("SeriesId")
                     .IsUnique()
-                    .HasFilter("[SeriesId] IS NOT NULL");
+                    .HasDatabaseName("ix_list_items_series_id");
 
-                b.ToTable("ListItems", t =>
+                b.ToTable("list_items", t =>
                     {
-                        t.HasCheckConstraint("CH_ListItems_SequenceNumberNonNegative", "[SequenceNumber] >= 0");
+                        t.HasCheckConstraint("ch_list_items_sequence_number_non_negative", "sequence_number >= 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.Movie", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<Guid?>("FranchiseItemId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("franchise_item_id");
 
                 b.Property<string>("ImdbId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("imdb_id");
 
                 b.Property<bool>("IsReleased")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_released");
 
                 b.Property<bool>("IsWatched")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_watched");
 
                 b.Property<Guid>("KindId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("kind_id");
 
                 b.Property<string>("PosterHash")
-                    .HasColumnType("nchar(64)")
+                    .HasColumnType("character(64)")
+                    .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<int>("Year")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("year");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_movies");
 
                 b.HasIndex("FranchiseItemId")
                     .IsUnique()
-                    .HasFilter("[FranchiseItemId] IS NOT NULL");
+                    .HasDatabaseName("ix_movies_franchise_item_id");
 
-                b.HasIndex("KindId");
+                b.HasIndex("KindId")
+                    .HasDatabaseName("ix_movies_kind_id");
 
-                b.ToTable("Movies", t =>
+                b.ToTable("movies", t =>
                     {
-                        t.HasCheckConstraint("CH_Movies_YearPositive", "[Year] > 0");
+                        t.HasCheckConstraint("ch_movies_year_positive", "year > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.MovieKind", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<Guid>("ListId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("list_id");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(450)");
+                    .HasColumnType("text")
+                    .HasColumnName("name");
 
                 b.Property<string>("NotReleasedColor")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("not_released_color");
 
                 b.Property<string>("NotWatchedColor")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("not_watched_color");
 
                 b.Property<int>("SequenceNumber")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("sequence_number");
 
                 b.Property<string>("WatchedColor")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("watched_color");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_movie_kinds");
 
-                b.HasIndex("ListId");
+                b.HasIndex("ListId")
+                    .HasDatabaseName("ix_movie_kinds_list_id");
 
                 b.HasIndex("Name", "ListId")
-                    .IsUnique();
+                    .IsUnique()
+                    .HasDatabaseName("ix_movie_kinds_name_list_id");
 
-                b.ToTable("MovieKinds", t =>
+                b.ToTable("movie_kinds", t =>
                     {
-                        t.HasCheckConstraint("CH_MovieKinds_NameNotEmpty", "[Name] <> ''");
+                        t.HasCheckConstraint("ch_movie_kinds_name_not_empty", "name <> ''");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.MoviePoster", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
                     .IsRequired()
-                    .HasColumnType("varbinary(max)");
+                    .HasColumnType("bytea")
+                    .HasColumnName("data");
 
                 b.Property<Guid>("MovieId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("movie_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_movie_posters");
 
-                b.HasIndex("MovieId");
+                b.HasIndex("MovieId")
+                    .HasDatabaseName("ix_movie_posters_movie_id");
 
-                b.ToTable("MoviePosters", t =>
+                b.ToTable("movie_posters", t =>
                     {
-                        t.HasCheckConstraint("CH_MoviePosters_ContentTypeNotEmpty", "[ContentType] <> ''");
+                        t.HasCheckConstraint("ch_movie_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("CH_MoviePosters_DataNotEmpty", "DATALENGTH([Data]) > 0");
+                        t.HasCheckConstraint("ch_movie_posters_data_not_empty", "bit_length(data) > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.Season", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("Channel")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("channel");
 
                 b.Property<string>("ReleaseStatus")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("release_status");
 
                 b.Property<int>("SequenceNumber")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("sequence_number");
 
                 b.Property<Guid>("SeriesId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("series_id");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("watch_status");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_seasons");
 
-                b.HasIndex("SeriesId");
+                b.HasIndex("SeriesId")
+                    .HasDatabaseName("ix_seasons_series_id");
 
-                b.ToTable("Seasons", t =>
+                b.ToTable("seasons", t =>
                     {
-                        t.HasCheckConstraint("CH_Seasons_ChannelNotEmpty", "[Channel] <> ''");
+                        t.HasCheckConstraint("ch_seasons_channel_not_empty", "channel <> ''");
 
-                        t.HasCheckConstraint("CH_Seasons_SequenceNumberPositive", "[SequenceNumber] > 0");
+                        t.HasCheckConstraint("ch_seasons_sequence_number_positive", "sequence_number > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SeasonPart", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("PosterHash")
-                    .HasColumnType("nchar(64)")
+                    .HasColumnType("character(64)")
+                    .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<Guid>("SeasonId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("season_id");
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "Period", "Cineaste.Core.Domain.SeasonPart.Period#ReleasePeriod", b1 =>
                     {
                         b1.IsRequired();
 
                         b1.Property<int>("EndMonth")
-                            .HasColumnType("int")
-                            .HasColumnName("EndMonth");
+                            .HasColumnType("integer")
+                            .HasColumnName("end_month");
 
                         b1.Property<int>("EndYear")
-                            .HasColumnType("int")
-                            .HasColumnName("EndYear");
+                            .HasColumnType("integer")
+                            .HasColumnName("end_year");
 
                         b1.Property<int>("EpisodeCount")
-                            .HasColumnType("int")
-                            .HasColumnName("EpisodeCount");
+                            .HasColumnType("integer")
+                            .HasColumnName("episode_count");
 
                         b1.Property<bool>("IsSingleDayRelease")
-                            .HasColumnType("bit")
-                            .HasColumnName("IsSingleDayRelease");
+                            .HasColumnType("boolean")
+                            .HasColumnName("is_single_day_release");
 
                         b1.Property<int>("StartMonth")
-                            .HasColumnType("int")
-                            .HasColumnName("StartMonth");
+                            .HasColumnType("integer")
+                            .HasColumnName("start_month");
 
                         b1.Property<int>("StartYear")
-                            .HasColumnType("int")
-                            .HasColumnName("StartYear");
+                            .HasColumnType("integer")
+                            .HasColumnName("start_year");
                     });
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_season_parts");
 
-                b.HasIndex("SeasonId");
+                b.HasIndex("SeasonId")
+                    .HasDatabaseName("ix_season_parts_season_id");
 
-                b.ToTable("SeasonPeriods", t =>
+                b.ToTable("season_parts", t =>
                     {
-                        t.HasCheckConstraint("CH__EndMonthValid", "[StartMonth] >= 1 AND [StartMonth] <= 12")
-                            .HasName("CH__EndMonthValid1");
+                        t.HasCheckConstraint("ch__end_month_valid", "end_month >= 1 AND end_month <= 12");
 
-                        t.HasCheckConstraint("CH__EndYearPositive", "[EndYear] > 0")
-                            .HasName("CH__EndYearPositive1");
+                        t.HasCheckConstraint("ch__end_year_positive", "end_year > 0");
 
-                        t.HasCheckConstraint("CH__EpisodeCountPositive", "[EpisodeCount] > 0")
-                            .HasName("CH__EpisodeCountPositive1");
+                        t.HasCheckConstraint("ch__episode_count_positive", "episode_count > 0");
 
-                        t.HasCheckConstraint("CH__PeriodValid", "DATEFROMPARTS([StartYear], [StartMonth], 1) <= DATEFROMPARTS([EndYear], [EndMonth], 1)")
-                            .HasName("CH__PeriodValid1");
+                        t.HasCheckConstraint("ch__period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
 
-                        t.HasCheckConstraint("CH__StartMonthValid", "[StartMonth] >= 1 AND [StartMonth] <= 12")
-                            .HasName("CH__StartMonthValid1");
+                        t.HasCheckConstraint("ch__start_month_valid", "start_month >= 1 AND start_month <= 12");
 
-                        t.HasCheckConstraint("CH__StartYearPositive", "[StartYear] > 0")
-                            .HasName("CH__StartYearPositive1");
+                        t.HasCheckConstraint("ch__start_year_positive", "start_year > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SeasonPoster", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
                     .IsRequired()
-                    .HasColumnType("varbinary(max)");
+                    .HasColumnType("bytea")
+                    .HasColumnName("data");
 
                 b.Property<Guid>("SeasonPartId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("season_part_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_season_posters");
 
-                b.HasIndex("SeasonPartId");
+                b.HasIndex("SeasonPartId")
+                    .HasDatabaseName("ix_season_posters_season_part_id");
 
-                b.ToTable("SeasonPosters", t =>
+                b.ToTable("season_posters", t =>
                     {
-                        t.HasCheckConstraint("CH_SeasonPosters_ContentTypeNotEmpty", "[ContentType] <> ''");
+                        t.HasCheckConstraint("ch_season_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("CH_SeasonPosters_DataNotEmpty", "DATALENGTH([Data]) > 0");
+                        t.HasCheckConstraint("ch_season_posters_data_not_empty", "bit_length(data) > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.Series", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<Guid?>("FranchiseItemId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("franchise_item_id");
 
                 b.Property<string>("ImdbId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("imdb_id");
 
                 b.Property<Guid>("KindId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("kind_id");
 
                 b.Property<string>("PosterHash")
-                    .HasColumnType("nchar(64)")
+                    .HasColumnType("character(64)")
+                    .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("ReleaseStatus")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("release_status");
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("watch_status");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_series");
 
                 b.HasIndex("FranchiseItemId")
                     .IsUnique()
-                    .HasFilter("[FranchiseItemId] IS NOT NULL");
+                    .HasDatabaseName("ix_series_franchise_item_id");
 
-                b.HasIndex("KindId");
+                b.HasIndex("KindId")
+                    .HasDatabaseName("ix_series_kind_id");
 
-                b.ToTable("Series");
+                b.ToTable("series");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SeriesKind", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<Guid>("ListId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("list_id");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(450)");
+                    .HasColumnType("text")
+                    .HasColumnName("name");
 
                 b.Property<string>("NotReleasedColor")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("not_released_color");
 
                 b.Property<string>("NotWatchedColor")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("not_watched_color");
 
                 b.Property<int>("SequenceNumber")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("sequence_number");
 
                 b.Property<string>("WatchedColor")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("watched_color");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_series_kinds");
 
-                b.HasIndex("ListId");
+                b.HasIndex("ListId")
+                    .HasDatabaseName("ix_series_kinds_list_id");
 
                 b.HasIndex("Name", "ListId")
-                    .IsUnique();
+                    .IsUnique()
+                    .HasDatabaseName("ix_series_kinds_name_list_id");
 
-                b.ToTable("SeriesKinds", t =>
+                b.ToTable("series_kinds", t =>
                     {
-                        t.HasCheckConstraint("CH_SeriesKinds_NameNotEmpty", "[Name] <> ''");
+                        t.HasCheckConstraint("ch_series_kinds_name_not_empty", "name <> ''");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SeriesPoster", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
                     .IsRequired()
-                    .HasColumnType("varbinary(max)");
+                    .HasColumnType("bytea")
+                    .HasColumnName("data");
 
                 b.Property<Guid>("SeriesId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("series_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_series_posters");
 
-                b.HasIndex("SeriesId");
+                b.HasIndex("SeriesId")
+                    .HasDatabaseName("ix_series_posters_series_id");
 
-                b.ToTable("SeriesPosters", t =>
+                b.ToTable("series_posters", t =>
                     {
-                        t.HasCheckConstraint("CH_SeriesPosters_ContentTypeNotEmpty", "[ContentType] <> ''");
+                        t.HasCheckConstraint("ch_series_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("CH_SeriesPosters_DataNotEmpty", "DATALENGTH([Data]) > 0");
+                        t.HasCheckConstraint("ch_series_posters_data_not_empty", "bit_length(data) > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SpecialEpisode", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("Channel")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("channel");
 
                 b.Property<bool>("IsReleased")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_released");
 
                 b.Property<bool>("IsWatched")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_watched");
 
                 b.Property<int>("Month")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("month");
 
                 b.Property<string>("PosterHash")
-                    .HasColumnType("nchar(64)")
+                    .HasColumnType("character(64)")
+                    .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<int>("SequenceNumber")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("sequence_number");
 
                 b.Property<Guid>("SeriesId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("series_id");
 
                 b.Property<int>("Year")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("year");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_special_episodes");
 
-                b.HasIndex("SeriesId");
+                b.HasIndex("SeriesId")
+                    .HasDatabaseName("ix_special_episodes_series_id");
 
-                b.ToTable("SpecialEpisodes", t =>
+                b.ToTable("special_episodes", t =>
                     {
-                        t.HasCheckConstraint("CH_SpecialEpisodes_ChannelNotEmpty", "[Channel] <> ''");
+                        t.HasCheckConstraint("ch_special_episodes_channel_not_empty", "channel <> ''");
 
-                        t.HasCheckConstraint("CH_SpecialEpisodes_MonthValid", "[Month] >= 1 AND [Month] <= 12");
+                        t.HasCheckConstraint("ch_special_episodes_month_valid", "month >= 1 AND month <= 12");
 
-                        t.HasCheckConstraint("CH_SpecialEpisodes_SequenceNumberPositive", "[SequenceNumber] > 0");
+                        t.HasCheckConstraint("ch_special_episodes_sequence_number_positive", "sequence_number > 0");
 
-                        t.HasCheckConstraint("CH_SpecialEpisodes_YearPositive", "[Year] > 0");
+                        t.HasCheckConstraint("ch_special_episodes_year_positive", "year > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SpecialEpisodePoster", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
                     .IsRequired()
-                    .HasColumnType("varbinary(max)");
+                    .HasColumnType("bytea")
+                    .HasColumnName("data");
 
                 b.Property<Guid>("SpecialEpisodeId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("special_episode_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_special_episode_posters");
 
-                b.HasIndex("SpecialEpisodeId");
+                b.HasIndex("SpecialEpisodeId")
+                    .HasDatabaseName("ix_special_episode_posters_special_episode_id");
 
-                b.ToTable("SpecialEpisodePosters", t =>
+                b.ToTable("special_episode_posters", t =>
                     {
-                        t.HasCheckConstraint("CH_SpecialEpisodePosters_ContentTypeNotEmpty", "[ContentType] <> ''");
+                        t.HasCheckConstraint("ch_special_episode_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("CH_SpecialEpisodePosters_DataNotEmpty", "DATALENGTH([Data]) > 0");
+                        t.HasCheckConstraint("ch_special_episode_posters_data_not_empty", "bit_length(data) > 0");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.Tag", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("Category")
                     .IsRequired()
-                    .HasColumnType("nvarchar(450)");
+                    .HasColumnType("text")
+                    .HasColumnName("category");
 
                 b.Property<string>("Color")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("color");
 
                 b.Property<string>("Description")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("description");
 
                 b.Property<bool>("IsApplicableToMovies")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_applicable_to_movies");
 
                 b.Property<bool>("IsApplicableToSeries")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("is_applicable_to_series");
 
                 b.Property<Guid?>("ListId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("list_id");
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(450)");
+                    .HasColumnType("text")
+                    .HasColumnName("name");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_tags");
 
-                b.HasIndex("ListId");
+                b.HasIndex("ListId")
+                    .HasDatabaseName("ix_tags_list_id");
 
                 b.HasIndex("Name", "Category")
-                    .IsUnique();
+                    .IsUnique()
+                    .HasDatabaseName("ix_tags_name_category");
 
-                b.ToTable("Tags", t =>
+                b.ToTable("tags", t =>
                     {
-                        t.HasCheckConstraint("CH_Tag_CategoryNotEmpty", "[Category] <> ''");
+                        t.HasCheckConstraint("ch_tag_category_not_empty", "category <> ''");
 
-                        t.HasCheckConstraint("CH_Tag_NameNotEmpty", "[Name] <> ''");
+                        t.HasCheckConstraint("ch_tag_name_not_empty", "name <> ''");
                     });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.TagImplication", b =>
             {
                 b.Property<Guid>("ImpliedTagId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("implied_tag_id");
 
                 b.Property<Guid>("ImplyingTagId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("implying_tag_id");
 
-                b.HasKey("ImpliedTagId", "ImplyingTagId");
+                b.HasKey("ImpliedTagId", "ImplyingTagId")
+                    .HasName("pk_tag_implications");
 
-                b.HasIndex("ImplyingTagId");
+                b.HasIndex("ImplyingTagId")
+                    .HasDatabaseName("ix_tag_implications_implying_tag_id");
 
-                b.ToTable("TagImplications");
+                b.ToTable("tag_implications");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteRole", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<string>("ConcurrencyStamp")
                     .IsConcurrencyToken()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("concurrency_stamp");
 
                 b.Property<string>("Name")
                     .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)");
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("name");
 
                 b.Property<string>("NormalizedName")
                     .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)");
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("normalized_name");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_roles");
 
                 b.HasIndex("NormalizedName")
                     .IsUnique()
-                    .HasDatabaseName("RoleNameIndex")
-                    .HasFilter("[NormalizedName] IS NOT NULL");
+                    .HasDatabaseName("RoleNameIndex");
 
-                b.ToTable("Roles");
+                b.ToTable("roles");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteRoleClaim", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("id");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("ClaimType")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("claim_type");
 
                 b.Property<string>("ClaimValue")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("claim_value");
 
                 b.Property<Guid>("RoleId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("role_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_role_claims");
 
-                b.HasIndex("RoleId");
+                b.HasIndex("RoleId")
+                    .HasDatabaseName("ix_role_claims_role_id");
 
-                b.ToTable("RoleClaims");
+                b.ToTable("role_claims");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUser", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<int>("AccessFailedCount")
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("access_failed_count");
 
                 b.Property<string>("ConcurrencyStamp")
                     .IsConcurrencyToken()
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("concurrency_stamp");
 
                 b.Property<string>("Email")
                     .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)");
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("email");
 
                 b.Property<bool>("EmailConfirmed")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("email_confirmed");
 
                 b.Property<Guid>("ListId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("list_id");
 
                 b.Property<bool>("LockoutEnabled")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("lockout_enabled");
 
                 b.Property<DateTimeOffset?>("LockoutEnd")
-                    .HasColumnType("datetimeoffset");
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("lockout_end");
 
                 b.Property<string>("NormalizedEmail")
                     .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)");
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("normalized_email");
 
                 b.Property<string>("NormalizedUserName")
                     .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)");
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("normalized_user_name");
 
                 b.Property<string>("PasswordHash")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("password_hash");
 
                 b.Property<string>("PhoneNumber")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("phone_number");
 
                 b.Property<bool>("PhoneNumberConfirmed")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("phone_number_confirmed");
 
                 b.Property<string>("SecurityStamp")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("security_stamp");
 
                 b.Property<bool>("TwoFactorEnabled")
-                    .HasColumnType("bit");
+                    .HasColumnType("boolean")
+                    .HasColumnName("two_factor_enabled");
 
                 b.Property<string>("UserName")
                     .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)");
+                    .HasColumnType("character varying(256)")
+                    .HasColumnName("user_name");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_users");
 
-                b.HasIndex("ListId");
+                b.HasIndex("ListId")
+                    .HasDatabaseName("ix_users_list_id");
 
                 b.HasIndex("NormalizedEmail")
                     .HasDatabaseName("EmailIndex");
 
                 b.HasIndex("NormalizedUserName")
                     .IsUnique()
-                    .HasDatabaseName("UserNameIndex")
-                    .HasFilter("[NormalizedUserName] IS NOT NULL");
+                    .HasDatabaseName("UserNameIndex");
 
-                b.ToTable("Users");
+                b.ToTable("users");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserClaim", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("id");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("ClaimType")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("claim_type");
 
                 b.Property<string>("ClaimValue")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("claim_value");
 
                 b.Property<Guid>("UserId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_user_claims");
 
-                b.HasIndex("UserId");
+                b.HasIndex("UserId")
+                    .HasDatabaseName("ix_user_claims_user_id");
 
-                b.ToTable("UserClaims");
+                b.ToTable("user_claims");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserInvitationCode", b =>
             {
                 b.Property<Guid>("Id")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
 
                 b.Property<DateTimeOffset?>("AssignedAt")
-                    .HasColumnType("datetimeoffset");
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("assigned_at");
 
                 b.Property<Guid?>("UserId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_user_invitation_codes");
 
-                b.HasIndex("UserId");
+                b.HasIndex("UserId")
+                    .HasDatabaseName("ix_user_invitation_codes_user_id");
 
-                b.ToTable("UserInvitationCodes");
+                b.ToTable("user_invitation_codes");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserLogin", b =>
             {
                 b.Property<string>("LoginProvider")
-                    .HasColumnType("nvarchar(450)");
+                    .HasColumnType("text")
+                    .HasColumnName("login_provider");
 
                 b.Property<string>("ProviderKey")
-                    .HasColumnType("nvarchar(450)");
+                    .HasColumnType("text")
+                    .HasColumnName("provider_key");
 
                 b.Property<string>("ProviderDisplayName")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("provider_display_name");
 
                 b.Property<Guid>("UserId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
 
-                b.HasKey("LoginProvider", "ProviderKey");
+                b.HasKey("LoginProvider", "ProviderKey")
+                    .HasName("pk_user_logins");
 
-                b.HasIndex("UserId");
+                b.HasIndex("UserId")
+                    .HasDatabaseName("ix_user_logins_user_id");
 
-                b.ToTable("UserLogins");
+                b.ToTable("user_logins");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserRole", b =>
             {
                 b.Property<Guid>("UserId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
 
                 b.Property<Guid>("RoleId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("role_id");
 
-                b.HasKey("UserId", "RoleId");
+                b.HasKey("UserId", "RoleId")
+                    .HasName("pk_user_roles");
 
-                b.HasIndex("RoleId");
+                b.HasIndex("RoleId")
+                    .HasDatabaseName("ix_user_roles_role_id");
 
-                b.ToTable("UserRoles");
+                b.ToTable("user_roles");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserToken", b =>
             {
                 b.Property<Guid>("UserId")
-                    .HasColumnType("uniqueidentifier");
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
 
                 b.Property<string>("LoginProvider")
-                    .HasColumnType("nvarchar(450)");
+                    .HasColumnType("text")
+                    .HasColumnName("login_provider");
 
                 b.Property<string>("Name")
-                    .HasColumnType("nvarchar(450)");
+                    .HasColumnType("text")
+                    .HasColumnName("name");
 
                 b.Property<string>("Value")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("value");
 
-                b.HasKey("UserId", "LoginProvider", "Name");
+                b.HasKey("UserId", "LoginProvider", "Name")
+                    .HasName("pk_user_tokens");
 
-                b.ToTable("UserTokens");
+                b.ToTable("user_tokens");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
+                    .HasColumnType("integer")
+                    .HasColumnName("id");
 
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("FriendlyName")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("friendly_name");
 
                 b.Property<string>("Xml")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("text")
+                    .HasColumnName("xml");
 
-                b.HasKey("Id");
+                b.HasKey("Id")
+                    .HasName("pk_data_protection_keys");
 
-                b.ToTable("DataProtectionKeys");
+                b.ToTable("data_protection_keys");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.Franchise", b =>
             {
                 b.HasOne("Cineaste.Core.Domain.FranchiseItem", "FranchiseItem")
                     .WithOne("Franchise")
-                    .HasForeignKey("Cineaste.Core.Domain.Franchise", "FranchiseItemId");
+                    .HasForeignKey("Cineaste.Core.Domain.Franchise", "FranchiseItemId")
+                    .HasConstraintName("fk_franchises_franchise_items_franchise_item_id");
 
                 b.HasOne("Cineaste.Core.Domain.MovieKind", "MovieKind")
                     .WithMany()
                     .HasForeignKey("MovieKindId")
                     .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_franchises_movie_kinds_movie_kind_id");
 
                 b.HasOne("Cineaste.Core.Domain.SeriesKind", "SeriesKind")
                     .WithMany()
                     .HasForeignKey("SeriesKindId")
                     .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_franchises_series_kinds_series_kind_id");
 
                 b.OwnsMany("Cineaste.Core.Domain.Title", "AllTitles", b1 =>
                     {
                         b1.Property<Guid>("FranchiseId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("franchise_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<bool>("IsOriginal")
-                            .HasColumnType("bit");
+                            .HasColumnType("boolean")
+                            .HasColumnName("is_original");
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)");
+                            .HasColumnType("text")
+                            .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("sequence_number");
 
-                        b1.HasKey("FranchiseId", "Id");
+                        b1.HasKey("FranchiseId", "Id")
+                            .HasName("pk_franchise_titles");
 
                         b1.ToTable("FranchiseTitles", t =>
                             {
-                                t.HasCheckConstraint("CH_FranchiseTitles_NameNotEmpty", "[Name] <> ''");
+                                t.HasCheckConstraint("ch_FranchiseTitles_name_not_empty", "name <> ''");
 
-                                t.HasCheckConstraint("CH_FranchiseTitles_SequenceNumberPositive", "[SequenceNumber] > 0");
+                                t.HasCheckConstraint("ch_FranchiseTitles_sequence_number_positive", "sequence_number > 0");
                             });
 
                         b1.WithOwner()
-                            .HasForeignKey("FranchiseId");
+                            .HasForeignKey("FranchiseId")
+                            .HasConstraintName("fk_franchise_titles_franchises_franchise_id");
                     });
 
                 b.Navigation("AllTitles");
@@ -1156,7 +1392,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany("Children")
                     .HasForeignKey("ParentFranchiseId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_franchise_items_franchises_parent_franchise_id");
 
                 b.Navigation("ParentFranchise");
             });
@@ -1167,7 +1404,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("FranchiseId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_franchise_posters_franchises_franchise_id");
 
                 b.Navigation("Franchise");
             });
@@ -1176,76 +1414,92 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("Cineaste.Core.Domain.FranchiseItem", "FranchiseItem")
                     .WithOne("LimitedSeries")
-                    .HasForeignKey("Cineaste.Core.Domain.LimitedSeries", "FranchiseItemId");
+                    .HasForeignKey("Cineaste.Core.Domain.LimitedSeries", "FranchiseItemId")
+                    .HasConstraintName("fk_limited_series_franchise_items_franchise_item_id");
 
                 b.HasOne("Cineaste.Core.Domain.SeriesKind", "Kind")
                     .WithMany()
                     .HasForeignKey("KindId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_limited_series_series_kinds_kind_id");
 
                 b.OwnsMany("Cineaste.Core.Domain.Title", "AllTitles", b1 =>
                     {
                         b1.Property<Guid>("LimitedSeriesId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("limited_series_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<bool>("IsOriginal")
-                            .HasColumnType("bit");
+                            .HasColumnType("boolean")
+                            .HasColumnName("is_original");
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)");
+                            .HasColumnType("text")
+                            .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("sequence_number");
 
-                        b1.HasKey("LimitedSeriesId", "Id");
+                        b1.HasKey("LimitedSeriesId", "Id")
+                            .HasName("pk_limited_series_titles");
 
-                        b1.ToTable("LimitedSeriesTitles", t =>
+                        b1.ToTable("limited_series_titles", t =>
                             {
-                                t.HasCheckConstraint("CH_LimitedSeriesTitles_NameNotEmpty", "[Name] <> ''");
+                                t.HasCheckConstraint("ch_limited_series_titles_name_not_empty", "name <> ''");
 
-                                t.HasCheckConstraint("CH_LimitedSeriesTitles_SequenceNumberPositive", "[SequenceNumber] > 0");
+                                t.HasCheckConstraint("ch_limited_series_titles_sequence_number_positive", "sequence_number > 0");
                             });
 
                         b1.WithOwner()
-                            .HasForeignKey("LimitedSeriesId");
+                            .HasForeignKey("LimitedSeriesId")
+                            .HasConstraintName("fk_limited_series_titles_limited_series_limited_series_id");
                     });
 
                 b.OwnsMany("Cineaste.Core.Domain.TagContainer", "Tags", b1 =>
                     {
                         b1.Property<Guid>("LimitedSeriesId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("limited_series_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<Guid>("TagId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("tag_id");
 
-                        b1.HasKey("LimitedSeriesId", "Id");
+                        b1.HasKey("LimitedSeriesId", "Id")
+                            .HasName("pk_limited_series_tags");
 
-                        b1.HasIndex("TagId");
+                        b1.HasIndex("TagId")
+                            .HasDatabaseName("ix_limited_series_tags_tag_id");
 
-                        b1.ToTable("LimitedSeriesTags");
+                        b1.ToTable("limited_series_tags");
 
                         b1.WithOwner()
-                            .HasForeignKey("LimitedSeriesId");
+                            .HasForeignKey("LimitedSeriesId")
+                            .HasConstraintName("fk_limited_series_tags_limited_series_limited_series_id");
 
                         b1.HasOne("Cineaste.Core.Domain.Tag", "Tag")
                             .WithMany()
                             .HasForeignKey("TagId")
                             .OnDelete(DeleteBehavior.Cascade)
-                            .IsRequired();
+                            .IsRequired()
+                            .HasConstraintName("fk_limited_series_tags_tags_tag_id");
 
                         b1.Navigation("Tag");
                     });
@@ -1265,7 +1519,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("LimitedSeriesId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_limited_series_posters_limited_series_limited_series_id");
 
                 b.Navigation("LimitedSeries");
             });
@@ -1274,34 +1529,37 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("Cineaste.Core.Domain.CineasteList", null)
                     .WithOne("Configuration")
-                    .HasForeignKey("Cineaste.Core.Domain.ListConfiguration", "ListId");
+                    .HasForeignKey("Cineaste.Core.Domain.ListConfiguration", "ListId")
+                    .HasConstraintName("fk_list_configurations_lists_list_id");
 
                 b.OwnsOne("Cineaste.Core.Domain.ListSortingConfiguration", "SortingConfiguration", b1 =>
                     {
                         b1.Property<Guid>("ListConfigurationId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("id");
 
                         b1.Property<string>("FirstSortOrder")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)")
-                            .HasColumnName("FirstSortOrder");
+                            .HasColumnType("text")
+                            .HasColumnName("first_sort_order");
 
                         b1.Property<string>("SecondSortOrder")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)")
-                            .HasColumnName("SecondSortOrder");
+                            .HasColumnType("text")
+                            .HasColumnName("second_sort_order");
 
                         b1.Property<string>("SortDirection")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)")
-                            .HasColumnName("SortDirection");
+                            .HasColumnType("text")
+                            .HasColumnName("sort_direction");
 
                         b1.HasKey("ListConfigurationId");
 
-                        b1.ToTable("ListConfigurations");
+                        b1.ToTable("list_configurations");
 
                         b1.WithOwner()
-                            .HasForeignKey("ListConfigurationId");
+                            .HasForeignKey("ListConfigurationId")
+                            .HasConstraintName("fk_list_configurations_list_configurations_id");
                     });
 
                 b.Navigation("SortingConfiguration")
@@ -1312,25 +1570,30 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("Cineaste.Core.Domain.Franchise", "Franchise")
                     .WithOne("ListItem")
-                    .HasForeignKey("Cineaste.Core.Domain.ListItem", "FranchiseId");
+                    .HasForeignKey("Cineaste.Core.Domain.ListItem", "FranchiseId")
+                    .HasConstraintName("fk_list_items_franchises_franchise_id");
 
                 b.HasOne("Cineaste.Core.Domain.LimitedSeries", "LimitedSeries")
                     .WithOne("ListItem")
-                    .HasForeignKey("Cineaste.Core.Domain.ListItem", "LimitedSeriesId");
+                    .HasForeignKey("Cineaste.Core.Domain.ListItem", "LimitedSeriesId")
+                    .HasConstraintName("fk_list_items_limited_series_limited_series_id");
 
                 b.HasOne("Cineaste.Core.Domain.CineasteList", "List")
                     .WithMany("Items")
                     .HasForeignKey("ListId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_list_items_lists_list_id");
 
                 b.HasOne("Cineaste.Core.Domain.Movie", "Movie")
                     .WithOne("ListItem")
-                    .HasForeignKey("Cineaste.Core.Domain.ListItem", "MovieId");
+                    .HasForeignKey("Cineaste.Core.Domain.ListItem", "MovieId")
+                    .HasConstraintName("fk_list_items_movies_movie_id");
 
                 b.HasOne("Cineaste.Core.Domain.Series", "Series")
                     .WithOne("ListItem")
-                    .HasForeignKey("Cineaste.Core.Domain.ListItem", "SeriesId");
+                    .HasForeignKey("Cineaste.Core.Domain.ListItem", "SeriesId")
+                    .HasConstraintName("fk_list_items_series_series_id");
 
                 b.Navigation("Franchise");
 
@@ -1347,76 +1610,92 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("Cineaste.Core.Domain.FranchiseItem", "FranchiseItem")
                     .WithOne("Movie")
-                    .HasForeignKey("Cineaste.Core.Domain.Movie", "FranchiseItemId");
+                    .HasForeignKey("Cineaste.Core.Domain.Movie", "FranchiseItemId")
+                    .HasConstraintName("fk_movies_franchise_items_franchise_item_id");
 
                 b.HasOne("Cineaste.Core.Domain.MovieKind", "Kind")
                     .WithMany()
                     .HasForeignKey("KindId")
                     .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_movies_movie_kinds_kind_id");
 
                 b.OwnsMany("Cineaste.Core.Domain.Title", "AllTitles", b1 =>
                     {
                         b1.Property<Guid>("MovieId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("movie_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<bool>("IsOriginal")
-                            .HasColumnType("bit");
+                            .HasColumnType("boolean")
+                            .HasColumnName("is_original");
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)");
+                            .HasColumnType("text")
+                            .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("sequence_number");
 
-                        b1.HasKey("MovieId", "Id");
+                        b1.HasKey("MovieId", "Id")
+                            .HasName("pk_movie_titles");
 
-                        b1.ToTable("MovieTitles", t =>
+                        b1.ToTable("movie_titles", t =>
                             {
-                                t.HasCheckConstraint("CH_MovieTitles_NameNotEmpty", "[Name] <> ''");
+                                t.HasCheckConstraint("ch_movie_titles_name_not_empty", "name <> ''");
 
-                                t.HasCheckConstraint("CH_MovieTitles_SequenceNumberPositive", "[SequenceNumber] > 0");
+                                t.HasCheckConstraint("ch_movie_titles_sequence_number_positive", "sequence_number > 0");
                             });
 
                         b1.WithOwner()
-                            .HasForeignKey("MovieId");
+                            .HasForeignKey("MovieId")
+                            .HasConstraintName("fk_movie_titles_movies_movie_id");
                     });
 
                 b.OwnsMany("Cineaste.Core.Domain.TagContainer", "Tags", b1 =>
                     {
                         b1.Property<Guid>("MovieId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("movie_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<Guid>("TagId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("tag_id");
 
-                        b1.HasKey("MovieId", "Id");
+                        b1.HasKey("MovieId", "Id")
+                            .HasName("pk_movie_tags");
 
-                        b1.HasIndex("TagId");
+                        b1.HasIndex("TagId")
+                            .HasDatabaseName("ix_movie_tags_tag_id");
 
-                        b1.ToTable("MovieTags");
+                        b1.ToTable("movie_tags");
 
                         b1.WithOwner()
-                            .HasForeignKey("MovieId");
+                            .HasForeignKey("MovieId")
+                            .HasConstraintName("fk_movie_tags_movies_movie_id");
 
                         b1.HasOne("Cineaste.Core.Domain.Tag", "Tag")
                             .WithMany()
                             .HasForeignKey("TagId")
                             .OnDelete(DeleteBehavior.Cascade)
-                            .IsRequired();
+                            .IsRequired()
+                            .HasConstraintName("fk_movie_tags_tags_tag_id");
 
                         b1.Navigation("Tag");
                     });
@@ -1436,7 +1715,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany("MovieKinds")
                     .HasForeignKey("ListId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_movie_kinds_lists_list_id");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.MoviePoster", b =>
@@ -1445,7 +1725,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("MovieId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_movie_posters_movies_movie_id");
 
                 b.Navigation("Movie");
             });
@@ -1456,40 +1737,48 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany("Seasons")
                     .HasForeignKey("SeriesId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_seasons_series_series_id");
 
                 b.OwnsMany("Cineaste.Core.Domain.Title", "AllTitles", b1 =>
                     {
                         b1.Property<Guid>("SeasonId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("season_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<bool>("IsOriginal")
-                            .HasColumnType("bit");
+                            .HasColumnType("boolean")
+                            .HasColumnName("is_original");
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)");
+                            .HasColumnType("text")
+                            .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("sequence_number");
 
-                        b1.HasKey("SeasonId", "Id");
+                        b1.HasKey("SeasonId", "Id")
+                            .HasName("pk_season_titles");
 
-                        b1.ToTable("SeasonTitles", t =>
+                        b1.ToTable("season_titles", t =>
                             {
-                                t.HasCheckConstraint("CH_SeasonTitles_NameNotEmpty", "[Name] <> ''");
+                                t.HasCheckConstraint("ch_season_titles_name_not_empty", "name <> ''");
 
-                                t.HasCheckConstraint("CH_SeasonTitles_SequenceNumberPositive", "[SequenceNumber] > 0");
+                                t.HasCheckConstraint("ch_season_titles_sequence_number_positive", "sequence_number > 0");
                             });
 
                         b1.WithOwner()
-                            .HasForeignKey("SeasonId");
+                            .HasForeignKey("SeasonId")
+                            .HasConstraintName("fk_season_titles_seasons_season_id");
                     });
 
                 b.Navigation("AllTitles");
@@ -1501,7 +1790,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany("Parts")
                     .HasForeignKey("SeasonId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_season_parts_seasons_season_id");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SeasonPoster", b =>
@@ -1510,7 +1800,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("SeasonPartId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_season_posters_season_parts_season_part_id");
 
                 b.Navigation("SeasonPart");
             });
@@ -1519,76 +1810,92 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("Cineaste.Core.Domain.FranchiseItem", "FranchiseItem")
                     .WithOne("Series")
-                    .HasForeignKey("Cineaste.Core.Domain.Series", "FranchiseItemId");
+                    .HasForeignKey("Cineaste.Core.Domain.Series", "FranchiseItemId")
+                    .HasConstraintName("fk_series_franchise_items_franchise_item_id");
 
                 b.HasOne("Cineaste.Core.Domain.SeriesKind", "Kind")
                     .WithMany()
                     .HasForeignKey("KindId")
                     .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_series_series_kinds_kind_id");
 
                 b.OwnsMany("Cineaste.Core.Domain.Title", "AllTitles", b1 =>
                     {
                         b1.Property<Guid>("SeriesId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("series_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<bool>("IsOriginal")
-                            .HasColumnType("bit");
+                            .HasColumnType("boolean")
+                            .HasColumnName("is_original");
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)");
+                            .HasColumnType("text")
+                            .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("sequence_number");
 
-                        b1.HasKey("SeriesId", "Id");
+                        b1.HasKey("SeriesId", "Id")
+                            .HasName("pk_series_titles");
 
-                        b1.ToTable("SeriesTitles", t =>
+                        b1.ToTable("series_titles", t =>
                             {
-                                t.HasCheckConstraint("CH_SeriesTitles_NameNotEmpty", "[Name] <> ''");
+                                t.HasCheckConstraint("ch_series_titles_name_not_empty", "name <> ''");
 
-                                t.HasCheckConstraint("CH_SeriesTitles_SequenceNumberPositive", "[SequenceNumber] > 0");
+                                t.HasCheckConstraint("ch_series_titles_sequence_number_positive", "sequence_number > 0");
                             });
 
                         b1.WithOwner()
-                            .HasForeignKey("SeriesId");
+                            .HasForeignKey("SeriesId")
+                            .HasConstraintName("fk_series_titles_series_series_id");
                     });
 
                 b.OwnsMany("Cineaste.Core.Domain.TagContainer", "Tags", b1 =>
                     {
                         b1.Property<Guid>("SeriesId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("series_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<Guid>("TagId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("tag_id");
 
-                        b1.HasKey("SeriesId", "Id");
+                        b1.HasKey("SeriesId", "Id")
+                            .HasName("pk_series_tags");
 
-                        b1.HasIndex("TagId");
+                        b1.HasIndex("TagId")
+                            .HasDatabaseName("ix_series_tags_tag_id");
 
-                        b1.ToTable("SeriesTags");
+                        b1.ToTable("series_tags");
 
                         b1.WithOwner()
-                            .HasForeignKey("SeriesId");
+                            .HasForeignKey("SeriesId")
+                            .HasConstraintName("fk_series_tags_series_series_id");
 
                         b1.HasOne("Cineaste.Core.Domain.Tag", "Tag")
                             .WithMany()
                             .HasForeignKey("TagId")
                             .OnDelete(DeleteBehavior.Cascade)
-                            .IsRequired();
+                            .IsRequired()
+                            .HasConstraintName("fk_series_tags_tags_tag_id");
 
                         b1.Navigation("Tag");
                     });
@@ -1608,7 +1915,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany("SeriesKinds")
                     .HasForeignKey("ListId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_series_kinds_lists_list_id");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SeriesPoster", b =>
@@ -1617,7 +1925,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("SeriesId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_series_posters_series_series_id");
 
                 b.Navigation("Series");
             });
@@ -1628,40 +1937,48 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany("SpecialEpisodes")
                     .HasForeignKey("SeriesId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_special_episodes_series_series_id");
 
                 b.OwnsMany("Cineaste.Core.Domain.Title", "AllTitles", b1 =>
                     {
                         b1.Property<Guid>("SpecialEpisodeId")
-                            .HasColumnType("uniqueidentifier");
+                            .HasColumnType("uuid")
+                            .HasColumnName("special_episode_id");
 
                         var id = b1.Property<int>("Id")
                             .ValueGeneratedOnAdd()
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("id");
 
-                        SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+                        NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                         b1.Property<bool>("IsOriginal")
-                            .HasColumnType("bit");
+                            .HasColumnType("boolean")
+                            .HasColumnName("is_original");
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("nvarchar(max)");
+                            .HasColumnType("text")
+                            .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
-                            .HasColumnType("int");
+                            .HasColumnType("integer")
+                            .HasColumnName("sequence_number");
 
-                        b1.HasKey("SpecialEpisodeId", "Id");
+                        b1.HasKey("SpecialEpisodeId", "Id")
+                            .HasName("pk_special_episode_titles");
 
-                        b1.ToTable("SpecialEpisodeTitles", t =>
+                        b1.ToTable("special_episode_titles", t =>
                             {
-                                t.HasCheckConstraint("CH_SpecialEpisodeTitles_NameNotEmpty", "[Name] <> ''");
+                                t.HasCheckConstraint("ch_special_episode_titles_name_not_empty", "name <> ''");
 
-                                t.HasCheckConstraint("CH_SpecialEpisodeTitles_SequenceNumberPositive", "[SequenceNumber] > 0");
+                                t.HasCheckConstraint("ch_special_episode_titles_sequence_number_positive", "sequence_number > 0");
                             });
 
                         b1.WithOwner()
-                            .HasForeignKey("SpecialEpisodeId");
+                            .HasForeignKey("SpecialEpisodeId")
+                            .HasConstraintName("fk_special_episode_titles_special_episodes_special_episode_id");
                     });
 
                 b.Navigation("AllTitles");
@@ -1673,7 +1990,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("SpecialEpisodeId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_special_episode_posters_special_episodes_special_episode_id");
 
                 b.Navigation("SpecialEpisode");
             });
@@ -1682,7 +2000,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("Cineaste.Core.Domain.CineasteList", null)
                     .WithMany("Tags")
-                    .HasForeignKey("ListId");
+                    .HasForeignKey("ListId")
+                    .HasConstraintName("fk_tags_lists_list_id");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.TagImplication", b =>
@@ -1691,13 +2010,15 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("ImpliedTagId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_tag_implications_tags_implied_tag_id");
 
                 b.HasOne("Cineaste.Core.Domain.Tag", null)
                     .WithMany()
                     .HasForeignKey("ImplyingTagId")
-                    .OnDelete(DeleteBehavior.ClientCascade)
-                    .IsRequired();
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("fk_tag_implications_tags_implying_tag_id");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteRoleClaim", b =>
@@ -1706,7 +2027,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("RoleId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_role_claims_roles_role_id");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUser", b =>
@@ -1715,7 +2037,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("ListId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_users_lists_list_id");
 
                 b.Navigation("List");
             });
@@ -1726,14 +2049,16 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_user_claims_users_user_id");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserInvitationCode", b =>
             {
                 b.HasOne("Cineaste.Identity.CineasteUser", "User")
                     .WithMany()
-                    .HasForeignKey("UserId");
+                    .HasForeignKey("UserId")
+                    .HasConstraintName("fk_user_invitation_codes_users_user_id");
 
                 b.Navigation("User");
             });
@@ -1744,7 +2069,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_user_logins_users_user_id");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserRole", b =>
@@ -1753,13 +2079,15 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("RoleId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_user_roles_roles_role_id");
 
                 b.HasOne("Cineaste.Identity.CineasteUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_user_roles_users_user_id");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserToken", b =>
@@ -1768,7 +2096,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                    .IsRequired()
+                    .HasConstraintName("fk_user_tokens_users_user_id");
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.CineasteList", b =>

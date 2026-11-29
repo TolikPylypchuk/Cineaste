@@ -1,10 +1,23 @@
+using Cineaste.Common;
+
 var builder = DistributedApplication.CreateBuilder(args);
 
-var db = builder.AddPostgres("postgres")
+var postgres = builder
+    .AddPostgres("postgres", port: 5432)
+    .WithImage("postgres", "19")
     .WithDataVolume()
-    .AddDatabase("cineaste-db", "cineaste");
+    .WithPgAdmin(resource => resource.WithHostPort(15432))
+    .WithLifetime(ContainerLifetime.Persistent);
+
+var db = postgres.AddDatabase(DatabaseConstants.DatabaseResource, "cineaste");
+
+var migrations = builder
+    .AddDotnetProject("cineaste-migrations", "../../src/Cineaste.MigrationService/Cineaste.MigrationService.csproj")
+    .WithReference(db)
+    .WaitFor(db);
 
 builder.AddDotnetProject("cineaste", "../../src/Cineaste/Cineaste.csproj")
-    .WithReference(db);
+    .WithReference(db)
+    .WaitForCompletion(migrations);
 
 builder.Build().Run();

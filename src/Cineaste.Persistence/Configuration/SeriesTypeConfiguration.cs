@@ -5,7 +5,7 @@ internal sealed class SeriesTypeConfiguration : IEntityTypeConfiguration<Series>
     public void Configure(EntityTypeBuilder<Series> series)
     {
         series.HasKey(s => s.Id);
-        series.HasTitles("SeriesTitles");
+        series.HasTitles("series_titles");
 
         series.HasMany(s => s.Seasons)
             .WithOne()
@@ -30,7 +30,7 @@ internal sealed class SeriesTypeConfiguration : IEntityTypeConfiguration<Series>
         series.Property(s => s.PosterHash)
             .IsFixedLength();
 
-        series.HasTags(s => s.Tags, "SeriesTags");
+        series.HasTags(s => s.Tags, "series_tags");
         series.HasFranchiseItem(s => s.FranchiseItem, fi => fi.Series);
 
         series.Ignore(s => s.StartYear);

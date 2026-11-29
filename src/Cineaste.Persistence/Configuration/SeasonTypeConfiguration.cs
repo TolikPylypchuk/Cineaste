@@ -6,10 +6,10 @@ internal sealed class SeasonTypeConfiguration : IEntityTypeConfiguration<Season>
     {
         season.HasKey(s => s.Id);
 
-        season.HasTitles("SeasonTitles");
+        season.HasTitles("season_titles");
 
-        season.ToTable(t => t.HasCheckConstraint("CH_Seasons_ChannelNotEmpty", "[Channel] <> ''"));
-        season.ToTable(t => t.HasCheckConstraint("CH_Seasons_SequenceNumberPositive", "[SequenceNumber] > 0"));
+        season.ToTable(t => t.HasCheckConstraint("ch_seasons_channel_not_empty", "channel <> ''"));
+        season.ToTable(t => t.HasCheckConstraint("ch_seasons_sequence_number_positive", "sequence_number > 0"));
 
         season.HasMany(s => s.Parts)
             .WithOne()

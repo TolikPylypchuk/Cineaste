@@ -6,7 +6,7 @@ internal sealed class ListItemTypeConfiguration : IEntityTypeConfiguration<ListI
     {
         item.HasKey(i => i.Id);
 
-        item.ToTable(t => t.HasCheckConstraint("CH_ListItems_SequenceNumberNonNegative", "[SequenceNumber] >= 0"));
+        item.ToTable(t => t.HasCheckConstraint("ch_list_items_sequence_number_non_negative", "sequence_number >= 0"));
 
         item.HasOne(i => i.List)
             .WithMany(l => l.Items)

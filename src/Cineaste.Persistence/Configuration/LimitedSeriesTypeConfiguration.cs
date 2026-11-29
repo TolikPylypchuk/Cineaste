@@ -6,14 +6,14 @@ internal sealed class LimitedSeriesTypeConfiguration : IEntityTypeConfiguration<
     {
         limitedSeries.HasKey(ls => ls.Id);
 
-        limitedSeries.HasTitles("LimitedSeriesTitles");
+        limitedSeries.HasTitles("limited_series_titles");
 
         limitedSeries.HasReleasePeriod(ls => ls.Period);
 
         limitedSeries.Property(ls => ls.PosterHash)
             .IsFixedLength();
 
-        limitedSeries.HasTags(ls => ls.Tags, "LimitedSeriesTags");
+        limitedSeries.HasTags(ls => ls.Tags, "limited_series_tags");
         limitedSeries.HasFranchiseItem(ls => ls.FranchiseItem, fi => fi.LimitedSeries);
     }
 }

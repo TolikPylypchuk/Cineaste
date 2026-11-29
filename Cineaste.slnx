@@ -41,6 +41,7 @@
     <Project Path="src/Cineaste.Common/Cineaste.Common.csproj" />
     <Project Path="src/Cineaste.Core/Cineaste.Core.csproj" />
     <Project Path="src/Cineaste.Identity/Cineaste.Identity.csproj" />
+    <Project Path="src/Cineaste.MigrationService/Cineaste.MigrationService.csproj" Id="0d035aa8-ec2b-449f-8bb0-1243d9f7cc88" />
     <Project Path="src/Cineaste.Persistence/Cineaste.Persistence.csproj" />
     <Project Path="src/Cineaste.ServiceDefaults/Cineaste.ServiceDefaults.csproj" />
     <Project Path="src/Cineaste.Shared/Cineaste.Shared.csproj" />

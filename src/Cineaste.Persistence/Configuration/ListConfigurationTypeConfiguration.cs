@@ -16,13 +16,13 @@ internal sealed class ListConfigurationTypeConfiguration : IEntityTypeConfigurat
             sorting =>
             {
                 sorting.Property(s => s.FirstSortOrder)
-                    .HasColumnName(nameof(ListSortingConfiguration.FirstSortOrder));
+                    .HasColumnName("first_sort_order");
 
                 sorting.Property(s => s.SecondSortOrder)
-                    .HasColumnName(nameof(ListSortingConfiguration.SecondSortOrder));
+                    .HasColumnName("second_sort_order");
 
                 sorting.Property(s => s.SortDirection)
-                    .HasColumnName(nameof(ListSortingConfiguration.SortDirection));
+                    .HasColumnName("sort_direction");
             });
     }
 }

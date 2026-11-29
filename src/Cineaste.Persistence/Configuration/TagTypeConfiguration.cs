@@ -11,8 +11,8 @@ internal sealed class TagTypeConfiguration : IEntityTypeConfiguration<Tag>
         tag.Property(t => t.Category)
             .HasConversion(category => category.Name, name => new TagCategory(name));
 
-        tag.ToTable(t => t.HasCheckConstraint($"CH_Tag_NameNotEmpty", "[Name] <> ''"));
-        tag.ToTable(t => t.HasCheckConstraint($"CH_Tag_CategoryNotEmpty", "[Category] <> ''"));
+        tag.ToTable(t => t.HasCheckConstraint($"ch_tag_name_not_empty", "name <> ''"));
+        tag.ToTable(t => t.HasCheckConstraint($"ch_tag_category_not_empty", "category <> ''"));
 
         tag.HasMany(t => t.ImpliedTags)
             .WithMany(t => t.ImplyingTags)
@@ -20,7 +20,7 @@ internal sealed class TagTypeConfiguration : IEntityTypeConfiguration<Tag>
                 "Cineaste.Core.Domain.TagImplication",
                 i => i.HasOne<Tag>().WithMany().HasForeignKey("ImpliedTagId"),
                 i => i.HasOne<Tag>().WithMany().HasForeignKey("ImplyingTagId"),
-                i => i.ToTable("TagImplications"));
+                i => i.ToTable("tag_implications"));
 
         tag.Navigation(t => t.ImpliedTags)
             .UsePropertyAccessMode(PropertyAccessMode.Field);

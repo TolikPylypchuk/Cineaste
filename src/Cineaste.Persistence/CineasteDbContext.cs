@@ -18,6 +18,9 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
     >(options),
     IDataProtectionKeyContext
 {
+    public DbSet<DataProtectionKey> DataProtectionKeys =>
+        this.Set<DataProtectionKey>();
+
     public DbSet<Franchise> Franchises =>
         this.Set<Franchise>();
 
@@ -45,13 +48,13 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
     public DbSet<MovieKind> MovieKinds =>
         this.Set<MovieKind>();
 
-    public DbSet<Movie> Movies =>
-        this.Set<Movie>();
-
     public DbSet<MoviePoster> MoviePosters =>
         this.Set<MoviePoster>();
 
-    public DbSet<SeasonPart> SeasonPeriods =>
+    public DbSet<Movie> Movies =>
+        this.Set<Movie>();
+
+    public DbSet<SeasonPart> SeasonParts =>
         this.Set<SeasonPart>();
 
     public DbSet<Season> Seasons =>
@@ -63,11 +66,11 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
     public DbSet<Series> Series =>
         this.Set<Series>();
 
-    public DbSet<SeriesPoster> SeriesPosters =>
-        this.Set<SeriesPoster>();
-
     public DbSet<SeriesKind> SeriesKinds =>
         this.Set<SeriesKind>();
+
+    public DbSet<SeriesPoster> SeriesPosters =>
+        this.Set<SeriesPoster>();
 
     public DbSet<SpecialEpisode> SpecialEpisodes =>
         this.Set<SpecialEpisode>();
@@ -81,37 +84,33 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
     public DbSet<CineasteUserInvitationCode> UserInvitationCodes =>
         this.Set<CineasteUserInvitationCode>();
 
-    public DbSet<DataProtectionKey> DataProtectionKeys =>
-        this.Set<DataProtectionKey>();
-
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
 
-        builder.ApplyConfiguration(new KindTypeConfiguration<MovieKind>(nameof(this.MovieKinds)));
-        builder.ApplyConfiguration(new KindTypeConfiguration<SeriesKind>(nameof(this.SeriesKinds)));
+        builder.ApplyConfiguration(new KindTypeConfiguration<MovieKind>("movie_kinds"));
+        builder.ApplyConfiguration(new KindTypeConfiguration<SeriesKind>("series_kinds"));
         builder.ApplyConfiguration(new TagTypeConfiguration());
 
         builder.ApplyConfiguration(new FranchiseTypeConfiguration());
         builder.ApplyConfiguration(new FranchiseItemTypeConfiguration());
-        builder.ApplyConfiguration(new PosterTypeConfiguration<FranchisePoster>(nameof(this.FranchisePosters)));
+        builder.ApplyConfiguration(new PosterTypeConfiguration<FranchisePoster>("franchise_posters"));
 
         builder.ApplyConfiguration(new MovieTypeConfiguration());
-        builder.ApplyConfiguration(new PosterTypeConfiguration<MoviePoster>(nameof(this.MoviePosters)));
+        builder.ApplyConfiguration(new PosterTypeConfiguration<MoviePoster>("movie_posters"));
 
         builder.ApplyConfiguration(new SeasonPartTypeConfiguration());
         builder.ApplyConfiguration(new SeasonTypeConfiguration());
-        builder.ApplyConfiguration(new PosterTypeConfiguration<SeasonPoster>(nameof(this.SeasonPosters)));
+        builder.ApplyConfiguration(new PosterTypeConfiguration<SeasonPoster>("season_posters"));
 
         builder.ApplyConfiguration(new SpecialEpisodeTypeConfiguration());
-        builder.ApplyConfiguration(new PosterTypeConfiguration<SpecialEpisodePoster>(
-            nameof(this.SpecialEpisodePosters)));
+        builder.ApplyConfiguration(new PosterTypeConfiguration<SpecialEpisodePoster>("special_episode_posters"));
 
         builder.ApplyConfiguration(new SeriesTypeConfiguration());
-        builder.ApplyConfiguration(new PosterTypeConfiguration<SeriesPoster>(nameof(this.SeriesPosters)));
+        builder.ApplyConfiguration(new PosterTypeConfiguration<SeriesPoster>("series_posters"));
 
         builder.ApplyConfiguration(new LimitedSeriesTypeConfiguration());
-        builder.ApplyConfiguration(new PosterTypeConfiguration<LimitedSeriesPoster>(nameof(this.LimitedSeriesPosters)));
+        builder.ApplyConfiguration(new PosterTypeConfiguration<LimitedSeriesPoster>("limited_series_posters"));
 
         builder.ApplyConfiguration(new ListConfigurationTypeConfiguration());
         builder.ApplyConfiguration(new CineasteListTypeConfiguration());
@@ -119,13 +118,13 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
 
         builder.ApplyConfiguration(new CineasteUserInvitationCodeTypeConfiguration());
 
-        builder.Entity<CineasteUser>(u => u.ToTable(nameof(this.Users)));
-        builder.Entity<CineasteUserClaim>(u => u.ToTable(nameof(this.UserClaims)));
-        builder.Entity<CineasteRole>(u => u.ToTable(nameof(this.Roles)));
-        builder.Entity<CineasteRoleClaim>(u => u.ToTable(nameof(this.RoleClaims)));
-        builder.Entity<CineasteUserRole>(u => u.ToTable(nameof(this.UserRoles)));
-        builder.Entity<CineasteUserLogin>(u => u.ToTable(nameof(this.UserLogins)));
-        builder.Entity<CineasteUserToken>(u => u.ToTable(nameof(this.UserTokens)));
+        builder.Entity<CineasteUser>(u => u.ToTable("users"));
+        builder.Entity<CineasteUserClaim>(c => c.ToTable("user_claims"));
+        builder.Entity<CineasteRole>(r => r.ToTable("roles"));
+        builder.Entity<CineasteRoleClaim>(c => c.ToTable("role_claims"));
+        builder.Entity<CineasteUserRole>(r => r.ToTable("user_roles"));
+        builder.Entity<CineasteUserLogin>(l => l.ToTable("user_logins"));
+        builder.Entity<CineasteUserToken>(t => t.ToTable("user_tokens"));
     }
 
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)

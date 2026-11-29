@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cineaste.Persistence\Cineaste.Persistence.csproj" />
+    <ProjectReference Include="..\Cineaste.ServiceDefaults\Cineaste.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-using Testcontainers.MsSql;
+using Testcontainers.PostgreSql;
 using Testcontainers.Xunit;
 
 using Xunit.Sdk;
@@ -9,7 +9,8 @@ using Xunit.Sdk;
 
 namespace Cineaste.Application.Fixture;
 
-public sealed class DbFixture(IMessageSink messageSink) : ContainerFixture<MsSqlBuilder, MsSqlContainer>(messageSink)
+public sealed class DbFixture(IMessageSink messageSink)
+    : ContainerFixture<PostgreSqlBuilder, PostgreSqlContainer>(messageSink)
 {
     public DataFixture CreateDataFixture() =>
         new(this);
@@ -17,14 +18,17 @@ public sealed class DbFixture(IMessageSink messageSink) : ContainerFixture<MsSql
     public CineasteDbContext CreateDbContext()
     {
         var options = new DbContextOptionsBuilder<CineasteDbContext>()
-            .UseSqlServer(this.Container.GetConnectionString(), options => options.EnableRetryOnFailure())
+            .UseNpgsql(
+                this.Container.GetConnectionString(),
+                sql => sql.MigrationsHistoryTable(DatabaseConstants.MigrationsTableName).EnableRetryOnFailure())
+            .UseSnakeCaseNamingConvention()
             .Options;
 
         return new CineasteDbContext(options);
     }
 
-    protected override MsSqlBuilder Configure() =>
-        new MsSqlBuilder("mcr.microsoft.com/mssql/server:2025-latest")
+    protected override PostgreSqlBuilder Configure() =>
+        new PostgreSqlBuilder("postgres:19")
             .WithReuse(true)
             .WithLabel("reuse-id", "DB");
 
@@ -39,7 +43,7 @@ public sealed class DbFixture(IMessageSink messageSink) : ContainerFixture<MsSql
         dbContext.FranchiseItems.RemoveRange(dbContext.FranchiseItems);
         dbContext.Franchises.RemoveRange(dbContext.Franchises);
         dbContext.Movies.RemoveRange(dbContext.Movies);
-        dbContext.SeasonPeriods.RemoveRange(dbContext.SeasonPeriods);
+        dbContext.SeasonParts.RemoveRange(dbContext.SeasonParts);
         dbContext.Seasons.RemoveRange(dbContext.Seasons);
         dbContext.SpecialEpisodes.RemoveRange(dbContext.SpecialEpisodes);
         dbContext.Series.RemoveRange(dbContext.Series);

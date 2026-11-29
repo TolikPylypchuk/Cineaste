@@ -36,6 +36,8 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.MaxRequestBodySize = 100L * 1024 * 1024; // 100 MB
 });
 
+builder.AddServiceDefaults();
+
 builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents()
     .AddAuthenticationStateSerialization();
@@ -64,9 +66,12 @@ builder.Services.Configure<FormOptions>(options =>
     options.MultipartBodyLengthLimit = 50L * 1024 * 1024; // 50 MB
 });
 
-builder.Services.AddDbContext<CineasteDbContext>(options => options.UseSqlServer(
-    builder.Configuration.GetConnectionString("Default"),
-    sql => sql.MigrationsHistoryTable("Migrations").EnableRetryOnFailure()));
+builder.AddNpgsqlDbContext<CineasteDbContext>(
+    DatabaseConstants.DatabaseResource,
+    null,
+    options => options
+        .UseNpgsql(sql => sql.MigrationsHistoryTable(DatabaseConstants.MigrationsTableName).EnableRetryOnFailure())
+        .UseSnakeCaseNamingConvention());
 
 builder.Services.AddIdentityCore<CineasteUser>()
     .AddEntityFrameworkStores<CineasteDbContext>()
@@ -132,8 +137,6 @@ if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddScoped<TestDataProvider>();
 }
-
-builder.AddServiceDefaults();
 
 var app = builder.Build();
 

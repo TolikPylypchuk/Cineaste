@@ -44,7 +44,7 @@ internal sealed partial class TestDataProvider(
                     {
                         foreach (var error in result.Errors)
                         {
-                            this.LogUserRegistrationError(error);
+                            this.LogUserRegistrationError(error.Code, error.Description);
                         }
                     }
 
@@ -581,7 +581,7 @@ internal sealed partial class TestDataProvider(
 
     [LoggerMessage(
         Level = LogLevel.Error,
-        Message = "Error when registering a test user: {Error}",
+        Message = "Error when registering a test user: {Description} ({Code})",
         SkipEnabledCheck = true)]
-    private partial void LogUserRegistrationError(IdentityError? error);
+    private partial void LogUserRegistrationError(string code, string description);
 }
