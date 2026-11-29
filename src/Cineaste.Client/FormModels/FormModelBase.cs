@@ -13,13 +13,8 @@ public abstract partial class FormModelBase<TRequest, TModel> : INotifyPropertyC
     private TRequest request = default!;
     private TRequest? requestToCompare;
 
-    [DoNotNotify]
-    [DisallowNull]
-    public TRequest? Request
-    {
-        get => this.ValidationErrors.Count == 0 ? this.request : default;
-        private set => this.request = value;
-    }
+    public TRequest? Request =>
+        this.ValidationErrors.Count == 0 ? this.request : default;
 
     [DoNotNotify]
     public TModel? BackingModel { get; private set; }
@@ -50,7 +45,7 @@ public abstract partial class FormModelBase<TRequest, TModel> : INotifyPropertyC
         }
 
         this.request = this.CreateRequest();
-        var validationResult = TRequest.Validator.Validate(request);
+        var validationResult = TRequest.Validator.Validate(this.request);
 
         this.ValidationErrors = validationResult.Errors.Select(error => error.ErrorCode).ToImmutableHashSet();
     }

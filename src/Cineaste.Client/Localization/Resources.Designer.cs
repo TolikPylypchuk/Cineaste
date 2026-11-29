@@ -1924,6 +1924,15 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Passwords don&apos;t match.
+        /// </summary>
+        public static string RegisterPage_InvalidPasswordConfirmation {
+            get {
+                return ResourceManager.GetString("RegisterPage.InvalidPasswordConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invitation code.
         /// </summary>
         public static string RegisterPage_InvitationCode {
@@ -2001,15 +2010,6 @@ namespace Cineaste.Client.Localization {
         public static string RegisterPage_Title {
             get {
                 return ResourceManager.GetString("RegisterPage.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Passwords don&apos;t match.
-        /// </summary>
-        public static string RegsiterPage_InvalidPasswordConfirmation {
-            get {
-                return ResourceManager.GetString("RegsiterPage.InvalidPasswordConfirmation", resourceCulture);
             }
         }
         

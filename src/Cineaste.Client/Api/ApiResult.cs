@@ -38,9 +38,9 @@ public static class ApiResultExtensions
             {
                 return ApiResult.Failure<T>(validationException.Content);
             } else if (response.Error is { } exception &&
-                exception.InnerException is TaskCanceledException taskCanceledException)
+                exception.InnerException is OperationCanceledException operationCanceledException)
             {
-                throw taskCanceledException;
+                throw operationCanceledException;
             } else
             {
                 throw new InvalidOperationException("Serialization error", response.Error);

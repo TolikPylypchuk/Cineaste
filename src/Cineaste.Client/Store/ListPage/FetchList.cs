@@ -64,7 +64,7 @@ public sealed class FetchListEffects(IListApi api)
         {
             var result = await api.GetListItems(action.Offset, action.Size, action.Token).ToApiResultAsync();
             dispatcher.Dispatch(new FetchListItemsResultAction(result, action.Token));
-        } catch (TaskCanceledException)
+        } catch (OperationCanceledException)
         { }
     }
 }

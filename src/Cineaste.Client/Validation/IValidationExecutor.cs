@@ -4,6 +4,8 @@ namespace Cineaste.Client.Validation;
 
 public interface IValidationExecutor
 {
+    IReadOnlySet<string> ValidationErrors { get; }
+
     IStringLocalizer<Resources> Loc { get; }
 
     event EventHandler<EventArgs> ValidationExecuted;

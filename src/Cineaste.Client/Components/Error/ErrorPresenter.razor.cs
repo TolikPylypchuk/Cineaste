@@ -14,9 +14,6 @@ public sealed partial class ErrorPresenter : ComponentBase
     [Parameter]
     public object? Trigger { get; set; }
 
-    [CascadingParameter(Name = CascadingParameters.ErrorCodes)]
-    public IReadOnlyCollection<string> AllErrorCodes { get; set; } = [];
-
     [CascadingParameter(Name = CascadingParameters.ValidationExecutor)]
     public IValidationExecutor? ValidationExecutor { get; set; }
 
@@ -39,7 +36,7 @@ public sealed partial class ErrorPresenter : ComponentBase
 
     public override async Task SetParametersAsync(ParameterView parameters)
     {
-        if (parameters.TryGetValue(nameof(this.Trigger), out object? trigger) && trigger != this.Trigger)
+        if (parameters.TryGetValue(nameof(this.Trigger), out object? trigger) && !Equals(trigger, this.Trigger))
         {
             this.isTriggerUpdated = true;
         }
@@ -81,8 +78,8 @@ public sealed partial class ErrorPresenter : ComponentBase
     {
         if (this.isInitialized && !this.isSuspended && this.errorCodeRegex is not null)
         {
-            this.CurrentErrors =
-                [.. this.AllErrorCodes.Distinct().Where(errorCode => this.errorCodeRegex.IsMatch(errorCode))];
+            var errorCodes = this.ValidationExecutor?.ValidationErrors ?? ImmutableHashSet<string>.Empty;
+            this.CurrentErrors = [.. errorCodes.Distinct().Where(errorCode => this.errorCodeRegex.IsMatch(errorCode))];
         }
     }
 }

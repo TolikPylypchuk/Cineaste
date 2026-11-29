@@ -21,9 +21,14 @@ public static class EmptyApiResultExtensions
             if (response.IsSuccessStatusCode)
             {
                 return EmptyApiResult.Success;
-            } else if (response.Error is ValidationApiException exception && exception.Content is not null)
+            } else if (response.Error is ValidationApiException validationException &&
+                validationException.Content is not null)
             {
-                return EmptyApiResult.Failure(exception.Content);
+                return EmptyApiResult.Failure(validationException.Content);
+            } else if (response.Error is { } exception &&
+                exception.InnerException is OperationCanceledException operationCanceledException)
+            {
+                throw operationCanceledException;
             } else
             {
                 throw new InvalidOperationException("Serialization error", response.Error);

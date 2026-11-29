@@ -54,7 +54,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         : base(getSequenceNumber, lastSequenceNumber, canSetPoster)
     {
         var period = new SeasonPartFormModel(date);
-        period.PropertyChanged += this.OnPeriodUpdated;
+        period.PropertyChanged += this.OnPartUpdated;
 
         this.parts = [period];
         this.Parts = new(this.parts);
@@ -83,7 +83,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
             .First();
 
         var part = new SeasonPartFormModel(new DateOnly(lastPart.Period.EndYear + 1, lastPart.Period.StartMonth, 1));
-        part.PropertyChanged += this.OnPeriodUpdated;
+        part.PropertyChanged += this.OnPartUpdated;
 
         this.parts.Add(part);
 
@@ -96,7 +96,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         if (this.parts.Count > 1)
         {
             this.parts.Remove(part);
-            part.PropertyChanged -= this.OnPeriodUpdated;
+            part.PropertyChanged -= this.OnPartUpdated;
 
             this.UpdateRequest();
             this.OnPropertyChanged(nameof(this.Parts));
@@ -137,7 +137,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
 
         foreach (var part in this.parts)
         {
-            part.PropertyChanged -= this.OnPeriodUpdated;
+            part.PropertyChanged -= this.OnPartUpdated;
         }
 
         this.parts.Clear();
@@ -148,18 +148,18 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
             {
                 var form = new SeasonPartFormModel();
                 form.CopyFrom(period);
-                form.PropertyChanged += this.OnPeriodUpdated;
+                form.PropertyChanged += this.OnPartUpdated;
                 this.parts.Add(form);
             }
         } else
         {
             var period = new SeasonPartFormModel(this.defaultDate);
-            period.PropertyChanged += this.OnPeriodUpdated;
+            period.PropertyChanged += this.OnPartUpdated;
             this.parts.Add(period);
         }
     }
 
-    private void OnPeriodUpdated(object? sender, PropertyChangedEventArgs e)
+    private void OnPartUpdated(object? sender, PropertyChangedEventArgs e)
     {
         this.UpdateRequest();
         this.OnPropertyChanged(nameof(this.Parts));

@@ -1,7 +1,5 @@
 <CascadingValue Name="@CascadingParameters.ValidationExecutor" Value="@this.For" IsFixed="true">
-    <CascadingValue Name="@CascadingParameters.ErrorCodes" Value="@this.For.ValidationErrors">
-        @this.ChildContent
-    </CascadingValue>
+    @this.ChildContent
 </CascadingValue>
 
 @code {
