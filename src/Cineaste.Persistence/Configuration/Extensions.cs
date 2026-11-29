@@ -33,7 +33,7 @@ internal static class Extensions
         public void HasListId() =>
             builder.Property<Id<CineasteList>>(ListId);
 
-        public void HasReleasePeriod(Expression<Func<T, ReleasePeriod>> periodProperty)
+        public void HasReleasePeriod(Expression<Func<T, ReleasePeriod>> periodProperty, string tableName)
         {
             builder.ComplexProperty(periodProperty, p =>
             {
@@ -46,20 +46,20 @@ internal static class Extensions
             });
 
             builder.ToTable(t => t.HasCheckConstraint(
-                $"ch_{t.Name}_start_month_valid", "start_month >= 1 AND start_month <= 12"));
+                $"ch_{tableName}_start_month_valid", "start_month >= 1 AND start_month <= 12"));
 
-            builder.ToTable(t => t.HasCheckConstraint($"ch_{t.Name}_start_year_positive", "start_year > 0"));
-
-            builder.ToTable(t => t.HasCheckConstraint(
-                $"ch_{t.Name}_end_month_valid", "end_month >= 1 AND end_month <= 12"));
-
-            builder.ToTable(t => t.HasCheckConstraint($"ch_{t.Name}_end_year_positive", "end_year > 0"));
+            builder.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_start_year_positive", "start_year > 0"));
 
             builder.ToTable(t => t.HasCheckConstraint(
-                $"ch_{t.Name}_period_valid",
+                $"ch_{tableName}_end_month_valid", "end_month >= 1 AND end_month <= 12"));
+
+            builder.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_end_year_positive", "end_year > 0"));
+
+            builder.ToTable(t => t.HasCheckConstraint(
+                $"ch_{tableName}_period_valid",
                 "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)"));
 
-            builder.ToTable(t => t.HasCheckConstraint($"ch_{t.Name}_episode_count_positive", "episode_count > 0"));
+            builder.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_episode_count_positive", "episode_count > 0"));
         }
     }
 

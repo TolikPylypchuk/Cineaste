@@ -5,7 +5,7 @@ internal sealed class FranchiseTypeConfiguration : IEntityTypeConfiguration<Fran
     public void Configure(EntityTypeBuilder<Franchise> franchise)
     {
         franchise.HasKey(f => f.Id);
-        franchise.HasTitles("FranchiseTitles");
+        franchise.HasTitles("franchise_titles");
 
         franchise.HasMany(f => f.Children)
             .WithOne(item => item.ParentFranchise)

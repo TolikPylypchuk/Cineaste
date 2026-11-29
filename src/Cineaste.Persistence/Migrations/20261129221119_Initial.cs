@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261129132311_Initial : Migration
+public partial class _20261129221119_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -402,12 +402,12 @@ public partial class _20261129132311_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("pk_limited_series", x => x.id);
-                table.CheckConstraint("ch__end_month_valid", "end_month >= 1 AND end_month <= 12");
-                table.CheckConstraint("ch__end_year_positive", "end_year > 0");
-                table.CheckConstraint("ch__episode_count_positive", "episode_count > 0");
-                table.CheckConstraint("ch__period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
-                table.CheckConstraint("ch__start_month_valid", "start_month >= 1 AND start_month <= 12");
-                table.CheckConstraint("ch__start_year_positive", "start_year > 0");
+                table.CheckConstraint("ch_limited_series_end_month_valid", "end_month >= 1 AND end_month <= 12");
+                table.CheckConstraint("ch_limited_series_end_year_positive", "end_year > 0");
+                table.CheckConstraint("ch_limited_series_episode_count_positive", "episode_count > 0");
+                table.CheckConstraint("ch_limited_series_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
+                table.CheckConstraint("ch_limited_series_start_month_valid", "start_month >= 1 AND start_month <= 12");
+                table.CheckConstraint("ch_limited_series_start_year_positive", "start_year > 0");
                 table.ForeignKey(
                     name: "fk_limited_series_franchise_items_franchise_item_id",
                     column: x => x.franchise_item_id,
@@ -494,7 +494,7 @@ public partial class _20261129132311_Initial : Migration
             {
                 table.PrimaryKey("pk_franchise_posters", x => x.id);
                 table.CheckConstraint("ch_franchise_posters_content_type_not_empty", "content_type <> ''");
-                table.CheckConstraint("ch_franchise_posters_data_not_empty", "bit_length(data) > 0");
+                table.CheckConstraint("ch_franchise_posters_data_not_empty", "length(data) > 0");
                 table.ForeignKey(
                     name: "fk_franchise_posters_franchises_franchise_id",
                     column: x => x.franchise_id,
@@ -504,7 +504,7 @@ public partial class _20261129132311_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "FranchiseTitles",
+            name: "franchise_titles",
             columns: table => new
             {
                 franchise_id = table.Column<Guid>(type: "uuid", nullable: false),
@@ -517,8 +517,8 @@ public partial class _20261129132311_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("pk_franchise_titles", x => new { x.franchise_id, x.id });
-                table.CheckConstraint("ch_FranchiseTitles_name_not_empty", "name <> ''");
-                table.CheckConstraint("ch_FranchiseTitles_sequence_number_positive", "sequence_number > 0");
+                table.CheckConstraint("ch_franchise_titles_name_not_empty", "name <> ''");
+                table.CheckConstraint("ch_franchise_titles_sequence_number_positive", "sequence_number > 0");
                 table.ForeignKey(
                     name: "fk_franchise_titles_franchises_franchise_id",
                     column: x => x.franchise_id,
@@ -540,7 +540,7 @@ public partial class _20261129132311_Initial : Migration
             {
                 table.PrimaryKey("pk_limited_series_posters", x => x.id);
                 table.CheckConstraint("ch_limited_series_posters_content_type_not_empty", "content_type <> ''");
-                table.CheckConstraint("ch_limited_series_posters_data_not_empty", "bit_length(data) > 0");
+                table.CheckConstraint("ch_limited_series_posters_data_not_empty", "length(data) > 0");
                 table.ForeignKey(
                     name: "fk_limited_series_posters_limited_series_limited_series_id",
                     column: x => x.limited_series_id,
@@ -612,7 +612,7 @@ public partial class _20261129132311_Initial : Migration
             {
                 table.PrimaryKey("pk_movie_posters", x => x.id);
                 table.CheckConstraint("ch_movie_posters_content_type_not_empty", "content_type <> ''");
-                table.CheckConstraint("ch_movie_posters_data_not_empty", "bit_length(data) > 0");
+                table.CheckConstraint("ch_movie_posters_data_not_empty", "length(data) > 0");
                 table.ForeignKey(
                     name: "fk_movie_posters_movies_movie_id",
                     column: x => x.movie_id,
@@ -761,7 +761,7 @@ public partial class _20261129132311_Initial : Migration
             {
                 table.PrimaryKey("pk_series_posters", x => x.id);
                 table.CheckConstraint("ch_series_posters_content_type_not_empty", "content_type <> ''");
-                table.CheckConstraint("ch_series_posters_data_not_empty", "bit_length(data) > 0");
+                table.CheckConstraint("ch_series_posters_data_not_empty", "length(data) > 0");
                 table.ForeignKey(
                     name: "fk_series_posters_series_series_id",
                     column: x => x.series_id,
@@ -868,12 +868,12 @@ public partial class _20261129132311_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("pk_season_parts", x => x.id);
-                table.CheckConstraint("ch__end_month_valid", "end_month >= 1 AND end_month <= 12");
-                table.CheckConstraint("ch__end_year_positive", "end_year > 0");
-                table.CheckConstraint("ch__episode_count_positive", "episode_count > 0");
-                table.CheckConstraint("ch__period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
-                table.CheckConstraint("ch__start_month_valid", "start_month >= 1 AND start_month <= 12");
-                table.CheckConstraint("ch__start_year_positive", "start_year > 0");
+                table.CheckConstraint("ch_season_parts_end_month_valid", "end_month >= 1 AND end_month <= 12");
+                table.CheckConstraint("ch_season_parts_end_year_positive", "end_year > 0");
+                table.CheckConstraint("ch_season_parts_episode_count_positive", "episode_count > 0");
+                table.CheckConstraint("ch_season_parts_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
+                table.CheckConstraint("ch_season_parts_start_month_valid", "start_month >= 1 AND start_month <= 12");
+                table.CheckConstraint("ch_season_parts_start_year_positive", "start_year > 0");
                 table.ForeignKey(
                     name: "fk_season_parts_seasons_season_id",
                     column: x => x.season_id,
@@ -919,7 +919,7 @@ public partial class _20261129132311_Initial : Migration
             {
                 table.PrimaryKey("pk_special_episode_posters", x => x.id);
                 table.CheckConstraint("ch_special_episode_posters_content_type_not_empty", "content_type <> ''");
-                table.CheckConstraint("ch_special_episode_posters_data_not_empty", "bit_length(data) > 0");
+                table.CheckConstraint("ch_special_episode_posters_data_not_empty", "length(data) > 0");
                 table.ForeignKey(
                     name: "fk_special_episode_posters_special_episodes_special_episode_id",
                     column: x => x.special_episode_id,
@@ -965,7 +965,7 @@ public partial class _20261129132311_Initial : Migration
             {
                 table.PrimaryKey("pk_season_posters", x => x.id);
                 table.CheckConstraint("ch_season_posters_content_type_not_empty", "content_type <> ''");
-                table.CheckConstraint("ch_season_posters_data_not_empty", "bit_length(data) > 0");
+                table.CheckConstraint("ch_season_posters_data_not_empty", "length(data) > 0");
                 table.ForeignKey(
                     name: "fk_season_posters_season_parts_season_part_id",
                     column: x => x.season_part_id,
@@ -1236,7 +1236,7 @@ public partial class _20261129132311_Initial : Migration
             name: "franchise_posters");
 
         migrationBuilder.DropTable(
-            name: "FranchiseTitles");
+            name: "franchise_titles");
 
         migrationBuilder.DropTable(
             name: "limited_series_posters");

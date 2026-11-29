@@ -8,7 +8,7 @@ internal sealed class LimitedSeriesTypeConfiguration : IEntityTypeConfiguration<
 
         limitedSeries.HasTitles("limited_series_titles");
 
-        limitedSeries.HasReleasePeriod(ls => ls.Period);
+        limitedSeries.HasReleasePeriod(ls => ls.Period, "limited_series");
 
         limitedSeries.Property(ls => ls.PosterHash)
             .IsFixedLength();

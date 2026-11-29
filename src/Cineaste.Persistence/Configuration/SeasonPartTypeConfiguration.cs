@@ -6,7 +6,7 @@ internal sealed class SeasonPartTypeConfiguration : IEntityTypeConfiguration<Sea
     {
         seasonPart.HasKey(p => p.Id);
 
-        seasonPart.HasReleasePeriod(p => p.Period);
+        seasonPart.HasReleasePeriod(p => p.Period, "season_parts");
 
         seasonPart.Property(p => p.PosterHash)
             .IsFixedLength();

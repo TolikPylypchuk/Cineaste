@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 [DbContext(typeof(CineasteDbContext))]
-[Migration("20261129132311_Initial")]
-partial class _20261129132311_Initial
+[Migration("20261129221119_Initial")]
+partial class _20261129221119_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -154,7 +154,7 @@ partial class _20261129132311_Initial
                     {
                         t.HasCheckConstraint("ch_franchise_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("ch_franchise_posters_data_not_empty", "bit_length(data) > 0");
+                        t.HasCheckConstraint("ch_franchise_posters_data_not_empty", "length(data) > 0");
                     });
             });
 
@@ -245,17 +245,17 @@ partial class _20261129132311_Initial
 
                 b.ToTable("limited_series", t =>
                     {
-                        t.HasCheckConstraint("ch__end_month_valid", "end_month >= 1 AND end_month <= 12");
+                        t.HasCheckConstraint("ch_limited_series_end_month_valid", "end_month >= 1 AND end_month <= 12");
 
-                        t.HasCheckConstraint("ch__end_year_positive", "end_year > 0");
+                        t.HasCheckConstraint("ch_limited_series_end_year_positive", "end_year > 0");
 
-                        t.HasCheckConstraint("ch__episode_count_positive", "episode_count > 0");
+                        t.HasCheckConstraint("ch_limited_series_episode_count_positive", "episode_count > 0");
 
-                        t.HasCheckConstraint("ch__period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
+                        t.HasCheckConstraint("ch_limited_series_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
 
-                        t.HasCheckConstraint("ch__start_month_valid", "start_month >= 1 AND start_month <= 12");
+                        t.HasCheckConstraint("ch_limited_series_start_month_valid", "start_month >= 1 AND start_month <= 12");
 
-                        t.HasCheckConstraint("ch__start_year_positive", "start_year > 0");
+                        t.HasCheckConstraint("ch_limited_series_start_year_positive", "start_year > 0");
                     });
             });
 
@@ -289,7 +289,7 @@ partial class _20261129132311_Initial
                     {
                         t.HasCheckConstraint("ch_limited_series_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("ch_limited_series_posters_data_not_empty", "bit_length(data) > 0");
+                        t.HasCheckConstraint("ch_limited_series_posters_data_not_empty", "length(data) > 0");
                     });
             });
 
@@ -564,7 +564,7 @@ partial class _20261129132311_Initial
                     {
                         t.HasCheckConstraint("ch_movie_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("ch_movie_posters_data_not_empty", "bit_length(data) > 0");
+                        t.HasCheckConstraint("ch_movie_posters_data_not_empty", "length(data) > 0");
                     });
             });
 
@@ -667,17 +667,17 @@ partial class _20261129132311_Initial
 
                 b.ToTable("season_parts", t =>
                     {
-                        t.HasCheckConstraint("ch__end_month_valid", "end_month >= 1 AND end_month <= 12");
+                        t.HasCheckConstraint("ch_season_parts_end_month_valid", "end_month >= 1 AND end_month <= 12");
 
-                        t.HasCheckConstraint("ch__end_year_positive", "end_year > 0");
+                        t.HasCheckConstraint("ch_season_parts_end_year_positive", "end_year > 0");
 
-                        t.HasCheckConstraint("ch__episode_count_positive", "episode_count > 0");
+                        t.HasCheckConstraint("ch_season_parts_episode_count_positive", "episode_count > 0");
 
-                        t.HasCheckConstraint("ch__period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
+                        t.HasCheckConstraint("ch_season_parts_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
 
-                        t.HasCheckConstraint("ch__start_month_valid", "start_month >= 1 AND start_month <= 12");
+                        t.HasCheckConstraint("ch_season_parts_start_month_valid", "start_month >= 1 AND start_month <= 12");
 
-                        t.HasCheckConstraint("ch__start_year_positive", "start_year > 0");
+                        t.HasCheckConstraint("ch_season_parts_start_year_positive", "start_year > 0");
                     });
             });
 
@@ -711,7 +711,7 @@ partial class _20261129132311_Initial
                     {
                         t.HasCheckConstraint("ch_season_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("ch_season_posters_data_not_empty", "bit_length(data) > 0");
+                        t.HasCheckConstraint("ch_season_posters_data_not_empty", "length(data) > 0");
                     });
             });
 
@@ -845,7 +845,7 @@ partial class _20261129132311_Initial
                     {
                         t.HasCheckConstraint("ch_series_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("ch_series_posters_data_not_empty", "bit_length(data) > 0");
+                        t.HasCheckConstraint("ch_series_posters_data_not_empty", "length(data) > 0");
                     });
             });
 
@@ -941,7 +941,7 @@ partial class _20261129132311_Initial
                     {
                         t.HasCheckConstraint("ch_special_episode_posters_content_type_not_empty", "content_type <> ''");
 
-                        t.HasCheckConstraint("ch_special_episode_posters_data_not_empty", "bit_length(data) > 0");
+                        t.HasCheckConstraint("ch_special_episode_posters_data_not_empty", "length(data) > 0");
                     });
             });
 
@@ -1363,11 +1363,11 @@ partial class _20261129132311_Initial
                         b1.HasKey("FranchiseId", "Id")
                             .HasName("pk_franchise_titles");
 
-                        b1.ToTable("FranchiseTitles", t =>
+                        b1.ToTable("franchise_titles", t =>
                             {
-                                t.HasCheckConstraint("ch_FranchiseTitles_name_not_empty", "name <> ''");
+                                t.HasCheckConstraint("ch_franchise_titles_name_not_empty", "name <> ''");
 
-                                t.HasCheckConstraint("ch_FranchiseTitles_sequence_number_positive", "sequence_number > 0");
+                                t.HasCheckConstraint("ch_franchise_titles_sequence_number_positive", "sequence_number > 0");
                             });
 
                         b1.WithOwner()
