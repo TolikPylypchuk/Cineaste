@@ -19,7 +19,7 @@
     <File Path="docs/adr/0015-add-openapi-and-scalar.md" />
     <File Path="docs/adr/README.md" />
   </Folder>
-  <Folder Name="/Solution Items/">
+  <Folder Name="/items/">
     <File Path=".editorconfig" />
     <File Path=".gitattributes" />
     <File Path=".gitbook.yaml" />
@@ -32,6 +32,9 @@
     <File Path="LICENSE" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/host/">
+    <Project Path="host/Cineaste.AppHost/Cineaste.AppHost.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Cineaste.Application/Cineaste.Application.csproj" />
     <Project Path="src/Cineaste.Client/Cineaste.Client.csproj" />
@@ -39,6 +42,7 @@
     <Project Path="src/Cineaste.Core/Cineaste.Core.csproj" />
     <Project Path="src/Cineaste.Identity/Cineaste.Identity.csproj" />
     <Project Path="src/Cineaste.Persistence/Cineaste.Persistence.csproj" />
+    <Project Path="src/Cineaste.ServiceDefaults/Cineaste.ServiceDefaults.csproj" />
     <Project Path="src/Cineaste.Shared/Cineaste.Shared.csproj" />
     <Project Path="src/Cineaste/Cineaste.csproj" />
   </Folder>

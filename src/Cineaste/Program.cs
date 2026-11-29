@@ -13,6 +13,7 @@ using Cineaste.Endpoints;
 using Cineaste.Json;
 using Cineaste.OpenApi;
 using Cineaste.Problems;
+using Cineaste.ServiceDefaults;
 using Cineaste.Services.BaseUri;
 using Cineaste.Services.Poster;
 using Cineaste.Shared.Json;
@@ -132,6 +133,8 @@ if (builder.Environment.IsDevelopment())
     builder.Services.AddScoped<TestDataProvider>();
 }
 
+builder.AddServiceDefaults();
+
 var app = builder.Build();
 
 app.UseOutputCache();
@@ -149,6 +152,7 @@ app.UseAuthorization();
 
 app.MapApiEndpoints();
 app.MapAdditionalIdentityEndpoints();
+app.MapDefaultEndpoints();
 
 app.MapStaticAssets();
 
