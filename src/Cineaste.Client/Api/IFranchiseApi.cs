@@ -30,6 +30,8 @@ public interface IFranchiseApi
 }
 
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]
+[JsonSerializable(typeof(IEnumerable<FranchiseItemModel>))]
+[JsonSerializable(typeof(IEnumerable<FranchiseItemRequest>))]
 [JsonSerializable(typeof(IEnumerable<TitleModel>))]
 [JsonSerializable(typeof(IEnumerable<TitleRequest>))]
 [JsonSerializable(typeof(FranchiseItemInfoModel))]
@@ -39,7 +41,9 @@ public interface IFranchiseApi
 [JsonSerializable(typeof(FranchiseKindSource))]
 [JsonSerializable(typeof(FranchiseModel))]
 [JsonSerializable(typeof(FranchiseRequest))]
+[JsonSerializable(typeof(ImmutableList<FranchiseItemModel>))]
 [JsonSerializable(typeof(ImmutableList<TitleModel>))]
+[JsonSerializable(typeof(ImmutableList<FranchiseItemRequest>))]
 [JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
 [JsonSerializable(typeof(TitleModel))]
 [JsonSerializable(typeof(TitleRequest))]
