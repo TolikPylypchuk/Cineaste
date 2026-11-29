@@ -1,5 +1,6 @@
 using Cineaste.Identity;
 
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace Cineaste.Persistence;
@@ -14,7 +15,8 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
         CineasteUserLogin,
         CineasteRoleClaim,
         CineasteUserToken
-    >(options)
+    >(options),
+    IDataProtectionKeyContext
 {
     public DbSet<Franchise> Franchises =>
         this.Set<Franchise>();
@@ -78,6 +80,9 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
 
     public DbSet<CineasteUserInvitationCode> UserInvitationCodes =>
         this.Set<CineasteUserInvitationCode>();
+
+    public DbSet<DataProtectionKey> DataProtectionKeys =>
+        this.Set<DataProtectionKey>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

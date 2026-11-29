@@ -17,6 +17,7 @@ using Cineaste.Services.BaseUri;
 using Cineaste.Services.Poster;
 using Cineaste.Shared.Json;
 
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
@@ -88,6 +89,10 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddCascadingAuthenticationState();
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddDataProtection()
+    .SetApplicationName(nameof(Cineaste))
+    .PersistKeysToDbContext<CineasteDbContext>();
 
 builder.Services.AddAntiforgery(options =>
 {
