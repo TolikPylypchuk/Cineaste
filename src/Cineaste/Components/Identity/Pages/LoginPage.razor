@@ -130,9 +130,7 @@
             return;
         }
 
-        var user = await this.UserManager.Users
-            .Include(user => user.List)
-            .FirstOrDefaultAsync(user => user.Email == this.Model.Email);
+        var user = await this.UserManager.FindByEmailAsync(this.Model.Email);
 
         if (user == null)
         {
@@ -149,8 +147,7 @@
             return;
         }
 
-        await this.SignInManager.SignInWithClaimsAsync(
-            user, this.Model.RememberUser, [new Claim(CineasteClaims.ListId, user.List.Id.ToString())]);
+        await this.SignInManager.SignInAsync(user, this.Model.RememberUser);
 
         this.PageNavigator.GoToPage(this.ReturnUrl);
     }

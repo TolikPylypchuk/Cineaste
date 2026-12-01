@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 [DbContext(typeof(CineasteDbContext))]
-[Migration("20261129221119_Initial")]
-partial class _20261129221119_Initial
+[Migration("20261201215806_Initial")]
+partial class _20261201215806_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1155,14 +1155,15 @@ partial class _20261129221119_Initial
                     .HasName("pk_users");
 
                 b.HasIndex("ListId")
+                    .IsUnique()
                     .HasDatabaseName("ix_users_list_id");
 
                 b.HasIndex("NormalizedEmail")
-                    .HasDatabaseName("EmailIndex");
+                    .HasDatabaseName("ix_users_normalized_email");
 
                 b.HasIndex("NormalizedUserName")
                     .IsUnique()
-                    .HasDatabaseName("UserNameIndex");
+                    .HasDatabaseName("ix_users_normalized_user_name");
 
                 b.ToTable("users");
             });
@@ -2031,14 +2032,12 @@ partial class _20261129221119_Initial
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUser", b =>
             {
-                b.HasOne("Cineaste.Core.Domain.CineasteList", "List")
-                    .WithMany()
-                    .HasForeignKey("ListId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                b.HasOne("Cineaste.Core.Domain.CineasteList", null)
+                    .WithOne()
+                    .HasForeignKey("Cineaste.Identity.CineasteUser", "ListId")
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired()
                     .HasConstraintName("fk_users_lists_list_id");
-
-                b.Navigation("List");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserClaim", b =>

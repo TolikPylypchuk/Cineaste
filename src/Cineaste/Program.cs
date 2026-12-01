@@ -76,7 +76,8 @@ builder.AddNpgsqlDbContext<CineasteDbContext>(
 builder.Services.AddIdentityCore<CineasteUser>()
     .AddEntityFrameworkStores<CineasteDbContext>()
     .AddSignInManager()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddClaimsPrincipalFactory<CineasteClaimsPrincipalFactory>();
 
 builder.Services.AddAuthentication(options =>
 {

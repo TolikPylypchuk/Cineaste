@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261129221119_Initial : Migration
+public partial class _20261201215806_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -176,7 +176,7 @@ public partial class _20261129221119_Initial : Migration
                     column: x => x.list_id,
                     principalTable: "lists",
                     principalColumn: "id",
-                    onDelete: ReferentialAction.Cascade);
+                    onDelete: ReferentialAction.Restrict);
             });
 
         migrationBuilder.CreateTable(
@@ -1198,17 +1198,18 @@ public partial class _20261129221119_Initial : Migration
             column: "role_id");
 
         migrationBuilder.CreateIndex(
-            name: "EmailIndex",
+            name: "ix_users_list_id",
+            table: "users",
+            column: "list_id",
+            unique: true);
+
+        migrationBuilder.CreateIndex(
+            name: "ix_users_normalized_email",
             table: "users",
             column: "normalized_email");
 
         migrationBuilder.CreateIndex(
-            name: "ix_users_list_id",
-            table: "users",
-            column: "list_id");
-
-        migrationBuilder.CreateIndex(
-            name: "UserNameIndex",
+            name: "ix_users_normalized_user_name",
             table: "users",
             column: "normalized_user_name",
             unique: true);

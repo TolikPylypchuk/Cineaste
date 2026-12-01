@@ -118,7 +118,20 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
 
         builder.ApplyConfiguration(new CineasteUserInvitationCodeTypeConfiguration());
 
-        builder.Entity<CineasteUser>(u => u.ToTable("users"));
+        builder.Entity<CineasteUser>(u =>
+        {
+            u.ToTable("users");
+
+            u.HasOne<CineasteList>()
+                .WithOne()
+                .HasForeignKey<CineasteUser>(u => u.ListId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // These indexes are added explicitly to override their default names
+            u.HasIndex(u => u.NormalizedEmail).HasDatabaseName("ix_users_normalized_email");
+            u.HasIndex(u => u.NormalizedUserName).IsUnique().HasDatabaseName("ix_users_normalized_user_name");
+        });
+
         builder.Entity<CineasteUserClaim>(c => c.ToTable("user_claims"));
         builder.Entity<CineasteRole>(r => r.ToTable("roles"));
         builder.Entity<CineasteRoleClaim>(c => c.ToTable("role_claims"));

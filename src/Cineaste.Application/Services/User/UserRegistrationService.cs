@@ -38,7 +38,10 @@ internal sealed partial class UserRegistrationService(
         var user = new CineasteUser(email);
         await userStore.SetEmailAsync(user, email, CancellationToken.None);
 
-        user.List = this.defaultListCreator.CreateDefaultList();
+        var list = this.defaultListCreator.CreateDefaultList();
+        this.dbContext.Lists.Add(list);
+
+        user.ListId = list.Id;
 
         var result = await this.userManager.CreateAsync(user, password);
 

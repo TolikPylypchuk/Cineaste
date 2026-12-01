@@ -17,7 +17,7 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129221119_Initial";
+    public override string LastMigrationId => "20261201215806_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1157,14 +1157,15 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasName("pk_users");
 
                 b.HasIndex("ListId")
+                    .IsUnique()
                     .HasDatabaseName("ix_users_list_id");
 
                 b.HasIndex("NormalizedEmail")
-                    .HasDatabaseName("EmailIndex");
+                    .HasDatabaseName("ix_users_normalized_email");
 
                 b.HasIndex("NormalizedUserName")
                     .IsUnique()
-                    .HasDatabaseName("UserNameIndex");
+                    .HasDatabaseName("ix_users_normalized_user_name");
 
                 b.ToTable("users");
             });
@@ -2033,14 +2034,12 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUser", b =>
             {
-                b.HasOne("Cineaste.Core.Domain.CineasteList", "List")
-                    .WithMany()
-                    .HasForeignKey("ListId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                b.HasOne("Cineaste.Core.Domain.CineasteList", null)
+                    .WithOne()
+                    .HasForeignKey("Cineaste.Identity.CineasteUser", "ListId")
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired()
                     .HasConstraintName("fk_users_lists_list_id");
-
-                b.Navigation("List");
             });
 
         modelBuilder.Entity("Cineaste.Identity.CineasteUserClaim", b =>

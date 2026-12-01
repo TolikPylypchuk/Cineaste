@@ -178,8 +178,7 @@
             return;
         }
 
-        await this.SignInManager.SignInWithClaimsAsync(
-            user, false, [new Claim(CineasteClaims.ListId, user.List.Id.ToString())]);
+        await this.SignInManager.SignInAsync(user, false);
 
         this.PageNavigator.GoToPage(CineastePage.List);
     }

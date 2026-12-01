@@ -1,7 +1,5 @@
 using Cineaste.Application.Services.User;
 
-using Microsoft.AspNetCore.Identity;
-
 namespace Cineaste.Data;
 
 internal sealed partial class TestDataProvider(
@@ -51,7 +49,13 @@ internal sealed partial class TestDataProvider(
                     return;
                 }
 
-                this.FillList(user.List);
+                if (await this.dbContext.Lists.FindAsync(user.ListId) is { } list)
+                {
+                    this.FillList(list);
+                } else
+                {
+                    this.LogCouldNotGetUserList();
+                }
 
                 await this.dbContext.SaveChangesAsync();
 
@@ -579,9 +583,9 @@ internal sealed partial class TestDataProvider(
             isLooselyConnected: isLooselyConnected,
             continueNumbering: false);
 
-    [LoggerMessage(
-        Level = LogLevel.Error,
-        Message = "Error when registering a test user: {Description} ({Code})",
-        SkipEnabledCheck = true)]
+    [LoggerMessage(Level = LogLevel.Error, Message = "Error when registering a test user: {Description} ({Code})")]
     private partial void LogUserRegistrationError(string code, string description);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Could not get the test user's list")]
+    private partial void LogCouldNotGetUserList();
 }
