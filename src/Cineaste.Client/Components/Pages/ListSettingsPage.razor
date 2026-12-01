@@ -9,14 +9,22 @@
     <div class="settings-container">
         <h1 class="page-title">@this.Loc["ListSettingsPage.Title"]</h1>
 
-        @if (this.State.Value.Fetch.IsInProgress)
+        @if (this.State.Value.Fetch.IsInProgress || this.State.Value.FetchCultures.IsInProgress)
         {
             <MudProgressCircular Indeterminate="true" Color="Color.Primary" Class="loading-circle" />
         } else if (this.State.Value.Fetch.Problem is not null)
         {
             <ApiProblemAlert
                 Problem="@this.State.Value.Fetch.Problem"
-                Text="MovieForm.Problem.LoadingFailed"
+                Text="ListConfigurationPage.Problem.LoadingFailed"
+                TryAgain="@this.FetchSettings"
+                Class="problem-alert main"
+            />
+        } else if (this.State.Value.FetchCultures.Problem is not null)
+        {
+            <ApiProblemAlert
+                Problem="@this.State.Value.FetchCultures.Problem"
+                Text="ListConfigurationPage.Problem.LoadingFailed"
                 TryAgain="@this.FetchSettings"
                 Class="problem-alert main"
             />

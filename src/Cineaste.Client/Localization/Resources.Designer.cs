@@ -1195,11 +1195,128 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to First sort order.
+        /// </summary>
+        public static string ListConfigurationForm_Field_FirstSortOrder {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Field.FirstSortOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Second sort order.
+        /// </summary>
+        public static string ListConfigurationForm_Field_SecondSortOrder {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Field.SecondSortOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sort direction.
+        /// </summary>
+        public static string ListConfigurationForm_Field_SortDirection {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Field.SortDirection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the # character as a substitute for the season number.
+        /// </summary>
+        public static string ListConfigurationForm_Hint_DefaultSeasonOriginalTitle {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Hint.DefaultSeasonOriginalTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the # character as a substitute for the season number.
+        /// </summary>
+        public static string ListConfigurationForm_Hint_DefaultSeasonTitle {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.Hint.DefaultSeasonTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ascending.
+        /// </summary>
+        public static string ListConfigurationForm_ListSortDirection_Ascending {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.ListSortDirection.Ascending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Descending.
+        /// </summary>
+        public static string ListConfigurationForm_ListSortDirection_Descending {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.ListSortDirection.Descending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By original title.
+        /// </summary>
+        public static string ListConfigurationForm_ListSortOrder_ByOriginalTitle {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.ListSortOrder.ByOriginalTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By original title (simple).
+        /// </summary>
+        public static string ListConfigurationForm_ListSortOrder_ByOriginalTitleSimple {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.ListSortOrder.ByOriginalTitleSimple", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By title.
+        /// </summary>
+        public static string ListConfigurationForm_ListSortOrder_ByTitle {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.ListSortOrder.ByTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By title (simple).
+        /// </summary>
+        public static string ListConfigurationForm_ListSortOrder_ByTitleSimple {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.ListSortOrder.ByTitleSimple", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By year.
+        /// </summary>
+        public static string ListConfigurationForm_ListSortOrder_ByYear {
+            get {
+                return ResourceManager.GetString("ListConfigurationForm.ListSortOrder.ByYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Configuration.
         /// </summary>
         public static string ListConfigurationForm_Title {
             get {
                 return ResourceManager.GetString("ListConfigurationForm.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading the settings has failed.
+        /// </summary>
+        public static string ListConfigurationPage_Problem_LoadingFailed {
+            get {
+                return ResourceManager.GetString("ListConfigurationPage.Problem.LoadingFailed", resourceCulture);
             }
         }
         
@@ -1924,15 +2041,6 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Passwords don&apos;t match.
-        /// </summary>
-        public static string RegisterPage_InvalidPasswordConfirmation {
-            get {
-                return ResourceManager.GetString("RegisterPage.InvalidPasswordConfirmation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Invitation code.
         /// </summary>
         public static string RegisterPage_InvitationCode {
@@ -2010,6 +2118,15 @@ namespace Cineaste.Client.Localization {
         public static string RegisterPage_Title {
             get {
                 return ResourceManager.GetString("RegisterPage.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passwords don&apos;t match.
+        /// </summary>
+        public static string RegsiterPage_InvalidPasswordConfirmation {
+            get {
+                return ResourceManager.GetString("RegsiterPage.InvalidPasswordConfirmation", resourceCulture);
             }
         }
         

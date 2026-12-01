@@ -13,45 +13,98 @@
         </MudCardHeader>
 
         <MudCardContent>
-            <div>
-                <MudSelect
-                    @bind-Value="this.FormModel.Culture"
-                    Label="@this.Loc["ListConfigurationForm.Field.Culture"]"
-                >
-                    @foreach (var culture in this.State.Value.AllCultures)
-                    {
-                        <MudSelectItem Value="culture.Id">
-                            @culture.DisplayName
-                        </MudSelectItem>
-                    }
-                </MudSelect>
-            </div>
+            <div class="config-container">
+                <div>
+                    <MudAutocomplete
+                        T="SimpleCultureModel"
+                        @bind-Value="this.FormModel.Culture"
+                        SearchFunc="this.SearchCultures"
+                        ToStringFunc="culture => culture.DisplayName"
+                        Label="@this.Loc["ListConfigurationForm.Field.Culture"]"
+                    />
+                </div>
+                <div>
+                    <MudTextField
+                        @bind-Value="@this.FormModel.DefaultSeasonTitle"
+                        Label="@this.Loc["ListConfigurationForm.Field.DefaultSeasonTitle"]"
+                        HelperText="@this.Loc["ListConfigurationForm.Hint.DefaultSeasonTitle"]"
+                        Sizing="InputSizing.Auto"
+                        Immediate="true"
+                    />
 
-            <div>
-                <MudTextField
-                    @bind-Value="@this.FormModel.DefaultSeasonTitle"
-                    Label="@this.Loc["ListConfigurationForm.Field.DefaultSeasonTitle"]"
-                    Sizing="InputSizing.Auto"
-                    Immediate="true"
-                />
+                    <ErrorPresenter
+                        ErrorCode="ListConfiguration.DefaultSeasonTitle.*"
+                        Trigger="@this.FormModel.DefaultSeasonTitle"
+                    />
+                </div>
+                <div>
+                    <MudTextField
+                        @bind-Value="@this.FormModel.DefaultSeasonOriginalTitle"
+                        Label="@this.Loc["ListConfigurationForm.Field.DefaultSeasonOriginalTitle"]"
+                        HelperText="@this.Loc["ListConfigurationForm.Hint.DefaultSeasonOriginalTitle"]"
+                        Sizing="InputSizing.Auto"
+                        Immediate="true"
+                    />
 
-                <ErrorPresenter
-                    ErrorCode="ListConfiguration.DefaultSeasonTitle.*"
-                    Trigger="@this.FormModel.DefaultSeasonTitle"
-                />
-            </div>
-            <div>
-                <MudTextField
-                    @bind-Value="@this.FormModel.DefaultSeasonOriginalTitle"
-                    Label="@this.Loc["ListConfigurationForm.Field.DefaultSeasonOriginalTitle"]"
-                    Sizing="InputSizing.Auto"
-                    Immediate="true"
-                />
+                    <ErrorPresenter
+                        ErrorCode="ListConfiguration.DefaultSeasonOriginalTitle.*"
+                        Trigger="@this.FormModel.DefaultSeasonOriginalTitle"
+                    />
+                </div>
+                <div>
+                    <MudSelect
+                            @bind-Value="@this.FormModel.FirstSortOrder"
+                            Label="@this.Loc["ListConfigurationForm.Field.FirstSortOrder"]"
+                    >
+                        @foreach (var order in this.FirstSortOrderOptions)
+                        {
+                            <MudSelectItem Value="order">
+                                @this.Loc[$"ListConfigurationForm.ListSortOrder.{order}"]
+                            </MudSelectItem>
+                        }
+                    </MudSelect>
 
-                <ErrorPresenter
-                    ErrorCode="ListConfiguration.DefaultSeasonOriginalTitle.*"
-                    Trigger="@this.FormModel.DefaultSeasonOriginalTitle"
-                />
+                    <ErrorPresenter
+                        ErrorCode="ListConfiguration.FirstSortOrder.*"
+                        Trigger="@this.FormModel.FirstSortOrder"
+                    />
+                </div>
+                <div>
+                    <MudSelect
+                            @bind-Value="@this.FormModel.SecondSortOrder"
+                            Label="@this.Loc["ListConfigurationForm.Field.SecondSortOrder"]"
+                    >
+                        @foreach (var order in this.SecondSortOrderOptions[this.FormModel.FirstSortOrder])
+                        {
+                            <MudSelectItem Value="order">
+                                @this.Loc[$"ListConfigurationForm.ListSortOrder.{order}"]
+                            </MudSelectItem>
+                        }
+                    </MudSelect>
+
+                    <ErrorPresenter
+                        ErrorCode="ListConfiguration.SecondSortOrder.*"
+                        Trigger="@this.FormModel.FirstSortOrder"
+                    />
+                </div>
+                <div>
+                    <MudSelect
+                            @bind-Value="@this.FormModel.SortDirection"
+                            Label="@this.Loc["ListConfigurationForm.Field.SortDirection"]"
+                    >
+                        @foreach (var direction in this.SortDirectionOptions)
+                        {
+                            <MudSelectItem Value="direction">
+                                @this.Loc[$"ListConfigurationForm.ListSortDirection.{direction}"]
+                            </MudSelectItem>
+                        }
+                    </MudSelect>
+
+                    <ErrorPresenter
+                        ErrorCode="ListConfiguration.SortDirection.*"
+                        Trigger="@this.FormModel.SortDirection"
+                    />
+                </div>
             </div>
         </MudCardContent>
 

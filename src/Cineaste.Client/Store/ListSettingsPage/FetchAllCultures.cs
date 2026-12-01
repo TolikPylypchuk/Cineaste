@@ -16,7 +16,7 @@ public static class FetchAllCulturesReducers
         ListSettingsPageState state,
         FetchAllCulturesResultAction action) =>
         action.Handle(
-            onSuccess: cultures => state with { AllCultures = cultures },
+            onSuccess: cultures => state with { AllCultures = cultures, FetchCultures = ApiCall.Success() },
             onFailure: problem => new() { FetchCultures = ApiCall.Failure(problem) });
 }
 

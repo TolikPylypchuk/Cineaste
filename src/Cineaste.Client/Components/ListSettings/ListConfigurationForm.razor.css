@@ -2,6 +2,13 @@
   font: var(--font-header-medium);
 }
 
+.config-container {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  gap: var(--s2);
+}
+
 .form-actions {
   display: flex;
   flex-direction: row;
