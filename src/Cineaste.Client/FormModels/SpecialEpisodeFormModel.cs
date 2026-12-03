@@ -21,6 +21,9 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
     public override string Years =>
         this.Date?.Year.ToString() ?? String.Empty;
 
+    public override int EndYear =>
+        this.Year;
+
     public SpecialEpisodeFormModel(
         string channel,
         Func<ISeriesComponentFormModel, int> getSequenceNumber,

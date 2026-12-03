@@ -17,8 +17,7 @@ public abstract record EmptyResultAction : ResultAction
         this.Result switch
         {
             EmptyApiSuccess => onSuccess(),
-            EmptyApiFailure failure => onFailure(failure.Problem),
-            _ => Match.ImpossibleType<TResult>(this.Result)
+            EmptyApiFailure failure => onFailure(failure.Problem)
         };
 
     public void Handle(

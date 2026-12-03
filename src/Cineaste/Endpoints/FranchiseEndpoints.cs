@@ -158,9 +158,7 @@ public static class FranchiseEndpoints
 
             PosterImdbMediaRequest imdbMediaRequest =>
                 await franchiseService.SetFranchisePoster(
-                    principal.ListId, franchiseId, imdbMediaRequest.Validated(), token),
-
-            _ => throw new IncompleteMatchException("Unknown poster request type")
+                    principal.ListId, franchiseId, imdbMediaRequest.Validated(), token)
         };
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(franchiseId, posterHash));

@@ -1,6 +1,6 @@
 namespace Cineaste.Client.Api;
 
-public abstract record EmptyApiResult(bool IsSuccessful)
+public closed record EmptyApiResult(bool IsSuccessful)
 {
     public static EmptyApiSuccess Success { get; } = new();
 

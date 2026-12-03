@@ -179,8 +179,7 @@ internal sealed partial class TestDataProvider(
         var dune1 = this.CreateMovie("Dune", liveActionMovie, 2021, "tt1160419", "m/dune_2020");
         var dune2 = this.CreateMovie("Dune: Part Two", liveActionMovie, 1965, "tt15239678", "m/dune_part_two");
         var duneProphecy = this.DuneProphecy(liveActionSeries);
-        var dune3 = this.CreateMovie(
-            "Dune: Part Three", liveActionMovie, 2026, "tt3137850", "m/dune_part_three", isReleased: false);
+        var dune3 = this.CreateMovie("Dune: Part Three", liveActionMovie, 2026, "tt31378509", "m/dune_part_three");
 
         dune.AttachMovie(dune1, true);
         dune.AttachMovie(dune2, true);

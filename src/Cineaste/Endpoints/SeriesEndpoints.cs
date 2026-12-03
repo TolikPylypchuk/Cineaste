@@ -234,9 +234,7 @@ public static class SeriesEndpoints
                 await seriesService.SetSeriesPoster(principal.ListId, seriesId, urlRequest.Validated(), token),
 
             PosterImdbMediaRequest imdbMediaRequest =>
-                await seriesService.SetSeriesPoster(principal.ListId, seriesId, imdbMediaRequest.Validated(), token),
-
-            _ => throw new IncompleteMatchException("Unknown poster request type")
+                await seriesService.SetSeriesPoster(principal.ListId, seriesId, imdbMediaRequest.Validated(), token)
         };
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(seriesId, posterHash));
@@ -305,9 +303,7 @@ public static class SeriesEndpoints
 
             PosterImdbMediaRequest imdbMediaRequest =>
                 await seriesService.SetSeasonPoster(
-                    principal.ListId, typedSeriesId, typedPeriodId, imdbMediaRequest.Validated(), token),
-
-            _ => throw new IncompleteMatchException("Unknown poster request type")
+                    principal.ListId, typedSeriesId, typedPeriodId, imdbMediaRequest.Validated(), token)
         };
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedPeriodId, posterHash));
@@ -376,9 +372,7 @@ public static class SeriesEndpoints
                 principal.ListId, typedSeriesId, typedEpisodeId, urlRequest.Validated(), token),
 
             PosterImdbMediaRequest imdbMediaRequest => await seriesService.SetSpecialEpisodePoster(
-                principal.ListId, typedSeriesId, typedEpisodeId, imdbMediaRequest.Validated(), token),
-
-            _ => throw new IncompleteMatchException("Unknown poster request type")
+                principal.ListId, typedSeriesId, typedEpisodeId, imdbMediaRequest.Validated(), token)
         };
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedEpisodeId, posterHash));

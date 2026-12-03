@@ -8,4 +8,4 @@ public sealed record SeasonModel(
     SeasonWatchStatus WatchStatus,
     SeasonReleaseStatus ReleaseStatus,
     string Channel,
-    ImmutableList<SeasonPartModel> Parts) : ISeriesComponentModel;
+    ImmutableList<SeasonPartModel> Parts) : SeriesComponentModel;

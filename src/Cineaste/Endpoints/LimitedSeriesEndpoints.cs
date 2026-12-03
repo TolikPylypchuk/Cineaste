@@ -174,9 +174,7 @@ public static class LimitedSeriesEndpoints
                 principal.ListId, limitedSeriesId, urlRequest.Validated(), token),
 
             PosterImdbMediaRequest imdbMediaRequest => await limitedSeriesService.SetLimitedSeriesPoster(
-                principal.ListId, limitedSeriesId, imdbMediaRequest.Validated(), token),
-
-            _ => throw new IncompleteMatchException("Unknown poster request type")
+                principal.ListId, limitedSeriesId, imdbMediaRequest.Validated(), token)
         };
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(limitedSeriesId, posterHash));

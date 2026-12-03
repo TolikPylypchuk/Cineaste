@@ -19,9 +19,9 @@ public sealed record SeriesModel(
     FranchiseItemInfoModel? FranchiseItem) : IIdentifyableModel, ITitledModel
 {
     [JsonIgnore]
-    public ImmutableList<ISeriesComponentModel> Components =>
-        [.. this.Seasons.Cast<ISeriesComponentModel>()
-            .Concat(this.SpecialEpisodes.Cast<ISeriesComponentModel>())
+    public ImmutableList<SeriesComponentModel> Components =>
+        [.. this.Seasons.Cast<SeriesComponentModel>()
+            .Concat(this.SpecialEpisodes.Cast<SeriesComponentModel>())
             .OrderBy(component => component.SequenceNumber)];
 
     [JsonIgnore]

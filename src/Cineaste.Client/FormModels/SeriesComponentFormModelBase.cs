@@ -3,7 +3,7 @@ namespace Cineaste.Client.FormModels;
 public abstract class SeriesComponentFormModelBase<TRequest, TModel>
     : TitledFormModelBase<TRequest, TModel>, ISeriesComponentFormModel
     where TRequest : IValidatable<TRequest>, ITitledRequest
-    where TModel : ISeriesComponentModel
+    where TModel : SeriesComponentModel
 {
     private readonly Func<int> lastSequenceNumber;
     private readonly Func<bool> canSetPoster;
@@ -14,6 +14,8 @@ public abstract class SeriesComponentFormModelBase<TRequest, TModel>
     public string Channel { get; set; } = String.Empty;
 
     public abstract string Years { get; }
+
+    public abstract int EndYear { get; }
 
     public int SequenceNumber { get; set; }
 

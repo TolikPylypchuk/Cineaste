@@ -26,6 +26,9 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         }
     }
 
+    public override int EndYear =>
+        this.Parts.Max<SeasonPartFormModel, int>(part => part.Period.EndYear);
+
     public SeasonFormModel(
         string title,
         string originalTitle,

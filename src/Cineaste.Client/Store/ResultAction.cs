@@ -19,8 +19,7 @@ public abstract record ResultAction<T> : ResultAction
         this.Result switch
         {
             ApiSuccess<T> success => onSuccess(success.Value),
-            ApiFailure<T> failure => onFailure(failure.Problem),
-            _ => Match.ImpossibleType<TResult>(this.Result)
+            ApiFailure<T> failure => onFailure(failure.Problem)
         };
 
     public void Handle(

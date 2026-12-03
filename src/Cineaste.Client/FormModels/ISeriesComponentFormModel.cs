@@ -10,6 +10,8 @@ public interface ISeriesComponentFormModel : INotifyPropertyChanged
 
     public string Years { get; }
 
+    public int EndYear { get; }
+
     public int SequenceNumber { get; set; }
 
     public void UpdateRequest();

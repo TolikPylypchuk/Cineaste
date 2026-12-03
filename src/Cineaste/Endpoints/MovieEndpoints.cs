@@ -154,9 +154,7 @@ public static class MovieEndpoints
                 await movieService.SetMoviePoster(principal.ListId, movieId, urlRequest.Validated(), token),
 
             PosterImdbMediaRequest imdbMediaRequest =>
-                await movieService.SetMoviePoster(principal.ListId, movieId, imdbMediaRequest.Validated(), token),
-
-            _ => throw new IncompleteMatchException("Unknown poster request type")
+                await movieService.SetMoviePoster(principal.ListId, movieId, imdbMediaRequest.Validated(), token)
         };
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(movieId, posterHash));

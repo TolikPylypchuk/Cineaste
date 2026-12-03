@@ -27,6 +27,9 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
     public bool IsFirst { get; private set; }
     public bool IsLast { get; private set; }
 
+    private int YearForNewComponent =>
+        this.components.Count == 0 ? DateTime.Now.Year : this.components.Max(component => component.EndYear) + 1;
+
     public SeriesFormModel(
         ListKindModel kind,
         string defaultSeasonTitle,
@@ -51,13 +54,12 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
 
     public SeasonFormModel AddSeason()
     {
-        int lastYear = this.GetLastYear();
         string seasonNumber = (this.components.OfType<SeasonFormModel>().Count() + 1).ToString();
 
         var season = new SeasonFormModel(
             this.defaultSeasonTitle.Replace(SeasonTitleNumberPlaceholder, seasonNumber),
             this.defaultSeasonOriginalTitle.Replace(SeasonTitleNumberPlaceholder, seasonNumber),
-            new DateOnly(lastYear + 1, 1, 1),
+            new DateOnly(this.YearForNewComponent, 1, 1),
             this.components.Count > 0 ? this.components[^1].Channel : String.Empty,
             this.GetSequenceNumberForComponent,
             this.GetLastSequenceNumber,
@@ -73,10 +75,8 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
 
     public SpecialEpisodeFormModel AddSpecialEpisode()
     {
-        int lastYear = this.GetLastYear();
-
         var episode = new SpecialEpisodeFormModel(
-            new DateOnly(lastYear + 1, 1, 1),
+            new DateOnly(this.YearForNewComponent, 1, 1),
             this.components.Count > 0 ? this.components[^1].Channel : String.Empty,
             this.GetSequenceNumberForComponent,
             this.GetLastSequenceNumber,
@@ -191,7 +191,7 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
 
         this.components.Clear();
 
-        foreach (var component in series?.Components ?? Enumerable.Empty<ISeriesComponentModel>())
+        foreach (var component in series?.Components ?? Enumerable.Empty<SeriesComponentModel>())
         {
             switch (component)
             {
@@ -200,9 +200,6 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
                     break;
                 case SpecialEpisodeModel episode:
                     this.AddSpecialEpisode().CopyFrom(episode);
-                    break;
-                default:
-                    Match.ImpossibleType(component);
                     break;
             }
         }
@@ -223,22 +220,6 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
 
     private int GetLastSequenceNumber() =>
         this.components.Count;
-
-    private int GetLastYear()
-    {
-        if (this.components.Count == 0)
-        {
-            return DateTime.Now.Year - 1;
-        }
-
-        return this.components
-            .Max(component => component switch
-            {
-                SeasonFormModel season => season.Parts.Max<SeasonPartFormModel, int>(part => part.Period.EndYear),
-                SpecialEpisodeFormModel episode => episode.Year,
-                _ => Match.ImpossibleType<int>(component)
-            });
-    }
 
     private void OnComponentUpdated(object? sender, PropertyChangedEventArgs e) =>
         this.UpdateRequest();

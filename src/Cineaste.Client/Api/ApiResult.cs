@@ -1,6 +1,6 @@
 namespace Cineaste.Client.Api;
 
-public abstract record ApiResult<T>(bool IsSuccessful);
+public closed record ApiResult<T>(bool IsSuccessful);
 
 public sealed record ApiSuccess<T>(T Value) : ApiResult<T>(true);
 

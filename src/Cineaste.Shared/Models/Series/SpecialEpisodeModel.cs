@@ -11,4 +11,4 @@ public sealed record SpecialEpisodeModel(
     int Month,
     int Year,
     string? RottenTomatoesId,
-    string? PosterUrl) : ISeriesComponentModel;
+    string? PosterUrl) : SeriesComponentModel;

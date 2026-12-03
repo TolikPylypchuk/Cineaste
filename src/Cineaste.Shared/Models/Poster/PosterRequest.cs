@@ -7,7 +7,7 @@ namespace Cineaste.Shared.Models.Poster;
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(PosterUrlRequest), typeDiscriminator: "Url")]
 [JsonDerivedType(typeof(PosterImdbMediaRequest), typeDiscriminator: "ImdbMedia")]
-public abstract record PosterRequestBase;
+public closed record PosterRequestBase;
 
 public sealed record PosterUrlRequest(string Url) : PosterRequestBase, IValidatable<PosterUrlRequest>
 {
