@@ -6,6 +6,12 @@ internal sealed class TagTypeConfiguration : IEntityTypeConfiguration<Tag>
     {
         tag.HasKey(t => t.Id);
 
+        tag.Property(t => t.Name)
+            .HasMaxLength(MaxNameLength);
+
+        tag.Property(t => t.Category)
+            .HasMaxLength(MaxNameLength);
+
         tag.HasIndex(t => new { t.Name, t.Category }).IsUnique();
 
         tag.Property(t => t.Category)
@@ -13,6 +19,11 @@ internal sealed class TagTypeConfiguration : IEntityTypeConfiguration<Tag>
 
         tag.ToTable(t => t.HasCheckConstraint($"ch_tag_name_not_empty", "name <> ''"));
         tag.ToTable(t => t.HasCheckConstraint($"ch_tag_category_not_empty", "category <> ''"));
+
+        tag.Property(t => t.Description)
+            .HasMaxLength(MaxNameLength);
+
+        tag.HasColor(t => t.Color, "tags", "color");
 
         tag.HasMany(t => t.ImpliedTags)
             .WithMany(t => t.ImplyingTags)

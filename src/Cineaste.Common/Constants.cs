@@ -12,6 +12,7 @@ public static partial class Constants
     public const int FirstSequenceNumber = 1;
 
     public const int MaxNameLength = 100;
+    public const int MaxExternalIdLength = 50;
     public const int MinYear = 1900;
 
     [GeneratedRegex("^$|^tt\\d+$", RegexOptions.Compiled)]

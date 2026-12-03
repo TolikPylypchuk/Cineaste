@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261201215806_Initial : Migration
+public partial class _20261203211833_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -56,12 +56,12 @@ public partial class _20261201215806_Initial : Migration
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uuid", nullable: false),
-                culture = table.Column<string>(type: "text", nullable: false),
-                default_season_title = table.Column<string>(type: "text", nullable: false),
-                default_season_original_title = table.Column<string>(type: "text", nullable: false),
-                first_sort_order = table.Column<string>(type: "text", nullable: false),
-                second_sort_order = table.Column<string>(type: "text", nullable: false),
-                sort_direction = table.Column<string>(type: "text", nullable: false),
+                culture = table.Column<string>(type: "character varying(11)", maxLength: 11, nullable: false),
+                default_season_title = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                default_season_original_title = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                first_sort_order = table.Column<string>(type: "character varying(25)", maxLength: 25, nullable: false),
+                second_sort_order = table.Column<string>(type: "character varying(25)", maxLength: 25, nullable: false),
+                sort_direction = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
                 list_id = table.Column<Guid>(type: "uuid", nullable: true)
             },
             constraints: table =>
@@ -80,16 +80,19 @@ public partial class _20261201215806_Initial : Migration
             {
                 id = table.Column<Guid>(type: "uuid", nullable: false),
                 list_id = table.Column<Guid>(type: "uuid", nullable: false),
-                name = table.Column<string>(type: "text", nullable: false),
-                watched_color = table.Column<string>(type: "text", nullable: false),
-                not_watched_color = table.Column<string>(type: "text", nullable: false),
-                not_released_color = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                watched_color = table.Column<string>(type: "character(7)", fixedLength: true, maxLength: 7, nullable: false),
+                not_watched_color = table.Column<string>(type: "character(7)", fixedLength: true, maxLength: 7, nullable: false),
+                not_released_color = table.Column<string>(type: "character(7)", fixedLength: true, maxLength: 7, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_movie_kinds", x => x.id);
                 table.CheckConstraint("ch_movie_kinds_name_not_empty", "name <> ''");
+                table.CheckConstraint("ch_movie_kinds_not_released_color_valid", "not_released_color ~ '#[0-9A-Fa-f]{6}'");
+                table.CheckConstraint("ch_movie_kinds_not_watched_color_valid", "not_watched_color ~ '#[0-9A-Fa-f]{6}'");
+                table.CheckConstraint("ch_movie_kinds_watched_color_valid", "watched_color ~ '#[0-9A-Fa-f]{6}'");
                 table.ForeignKey(
                     name: "fk_movie_kinds_lists_list_id",
                     column: x => x.list_id,
@@ -104,16 +107,19 @@ public partial class _20261201215806_Initial : Migration
             {
                 id = table.Column<Guid>(type: "uuid", nullable: false),
                 list_id = table.Column<Guid>(type: "uuid", nullable: false),
-                name = table.Column<string>(type: "text", nullable: false),
-                watched_color = table.Column<string>(type: "text", nullable: false),
-                not_watched_color = table.Column<string>(type: "text", nullable: false),
-                not_released_color = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                watched_color = table.Column<string>(type: "character(7)", fixedLength: true, maxLength: 7, nullable: false),
+                not_watched_color = table.Column<string>(type: "character(7)", fixedLength: true, maxLength: 7, nullable: false),
+                not_released_color = table.Column<string>(type: "character(7)", fixedLength: true, maxLength: 7, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_series_kinds", x => x.id);
                 table.CheckConstraint("ch_series_kinds_name_not_empty", "name <> ''");
+                table.CheckConstraint("ch_series_kinds_not_released_color_valid", "not_released_color ~ '#[0-9A-Fa-f]{6}'");
+                table.CheckConstraint("ch_series_kinds_not_watched_color_valid", "not_watched_color ~ '#[0-9A-Fa-f]{6}'");
+                table.CheckConstraint("ch_series_kinds_watched_color_valid", "watched_color ~ '#[0-9A-Fa-f]{6}'");
                 table.ForeignKey(
                     name: "fk_series_kinds_lists_list_id",
                     column: x => x.list_id,
@@ -127,10 +133,10 @@ public partial class _20261201215806_Initial : Migration
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uuid", nullable: false),
-                name = table.Column<string>(type: "text", nullable: false),
-                category = table.Column<string>(type: "text", nullable: false),
-                description = table.Column<string>(type: "text", nullable: true),
-                color = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                category = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                description = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                color = table.Column<string>(type: "character(7)", fixedLength: true, maxLength: 7, nullable: false),
                 is_applicable_to_movies = table.Column<bool>(type: "boolean", nullable: false),
                 is_applicable_to_series = table.Column<bool>(type: "boolean", nullable: false),
                 list_id = table.Column<Guid>(type: "uuid", nullable: true)
@@ -140,6 +146,7 @@ public partial class _20261201215806_Initial : Migration
                 table.PrimaryKey("pk_tags", x => x.id);
                 table.CheckConstraint("ch_tag_category_not_empty", "category <> ''");
                 table.CheckConstraint("ch_tag_name_not_empty", "name <> ''");
+                table.CheckConstraint("ch_tags_color_valid", "color ~ '#[0-9A-Fa-f]{6}'");
                 table.ForeignKey(
                     name: "fk_tags_lists_list_id",
                     column: x => x.list_id,
@@ -352,13 +359,14 @@ public partial class _20261201215806_Initial : Migration
                 continue_numbering = table.Column<bool>(type: "boolean", nullable: false),
                 movie_kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 series_kind_id = table.Column<Guid>(type: "uuid", nullable: false),
-                kind_source = table.Column<string>(type: "text", nullable: false),
-                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, nullable: true),
+                kind_source = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
+                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_franchises", x => x.id);
+                table.CheckConstraint("ch_franchises_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
                 table.ForeignKey(
                     name: "fk_franchises_franchise_items_franchise_item_id",
                     column: x => x.franchise_item_id,
@@ -383,14 +391,14 @@ public partial class _20261201215806_Initial : Migration
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uuid", nullable: false),
-                watch_status = table.Column<string>(type: "text", nullable: false),
-                release_status = table.Column<string>(type: "text", nullable: false),
-                channel = table.Column<string>(type: "text", nullable: false),
+                watch_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
+                release_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
+                channel = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
-                imdb_id = table.Column<string>(type: "text", nullable: true),
-                rotten_tomatoes_id = table.Column<string>(type: "text", nullable: true),
-                rotten_tomatoes_sub_id = table.Column<string>(type: "text", nullable: true),
-                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, nullable: true),
+                imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                rotten_tomatoes_sub_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 end_month = table.Column<int>(type: "integer", nullable: false),
                 end_year = table.Column<int>(type: "integer", nullable: false),
                 episode_count = table.Column<int>(type: "integer", nullable: false),
@@ -402,10 +410,12 @@ public partial class _20261201215806_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("pk_limited_series", x => x.id);
+                table.CheckConstraint("ch_limited_series_channel_not_empty", "channel <> ''");
                 table.CheckConstraint("ch_limited_series_end_month_valid", "end_month >= 1 AND end_month <= 12");
                 table.CheckConstraint("ch_limited_series_end_year_positive", "end_year > 0");
                 table.CheckConstraint("ch_limited_series_episode_count_positive", "episode_count > 0");
                 table.CheckConstraint("ch_limited_series_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
+                table.CheckConstraint("ch_limited_series_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
                 table.CheckConstraint("ch_limited_series_start_month_valid", "start_month >= 1 AND start_month <= 12");
                 table.CheckConstraint("ch_limited_series_start_year_positive", "start_year > 0");
                 table.ForeignKey(
@@ -430,14 +440,15 @@ public partial class _20261201215806_Initial : Migration
                 is_watched = table.Column<bool>(type: "boolean", nullable: false),
                 is_released = table.Column<bool>(type: "boolean", nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
-                imdb_id = table.Column<string>(type: "text", nullable: true),
-                rotten_tomatoes_id = table.Column<string>(type: "text", nullable: true),
-                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, nullable: true),
+                imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_movies", x => x.id);
+                table.CheckConstraint("ch_movies_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
                 table.CheckConstraint("ch_movies_year_positive", "year > 0");
                 table.ForeignKey(
                     name: "fk_movies_franchise_items_franchise_item_id",
@@ -457,17 +468,18 @@ public partial class _20261201215806_Initial : Migration
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uuid", nullable: false),
-                watch_status = table.Column<string>(type: "text", nullable: false),
-                release_status = table.Column<string>(type: "text", nullable: false),
+                watch_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
+                release_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
-                imdb_id = table.Column<string>(type: "text", nullable: true),
-                rotten_tomatoes_id = table.Column<string>(type: "text", nullable: true),
-                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, nullable: true),
+                imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_series", x => x.id);
+                table.CheckConstraint("ch_series_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
                 table.ForeignKey(
                     name: "fk_series_franchise_items_franchise_item_id",
                     column: x => x.franchise_item_id,
@@ -488,7 +500,7 @@ public partial class _20261201215806_Initial : Migration
                 id = table.Column<Guid>(type: "uuid", nullable: false),
                 franchise_id = table.Column<Guid>(type: "uuid", nullable: false),
                 data = table.Column<byte[]>(type: "bytea", nullable: false),
-                content_type = table.Column<string>(type: "text", nullable: false)
+                content_type = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
             },
             constraints: table =>
             {
@@ -510,7 +522,7 @@ public partial class _20261201215806_Initial : Migration
                 franchise_id = table.Column<Guid>(type: "uuid", nullable: false),
                 id = table.Column<int>(type: "integer", nullable: false)
                     .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                name = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
                 is_original = table.Column<bool>(type: "boolean", nullable: false)
             },
@@ -534,7 +546,7 @@ public partial class _20261201215806_Initial : Migration
                 id = table.Column<Guid>(type: "uuid", nullable: false),
                 limited_series_id = table.Column<Guid>(type: "uuid", nullable: false),
                 data = table.Column<byte[]>(type: "bytea", nullable: false),
-                content_type = table.Column<string>(type: "text", nullable: false)
+                content_type = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
             },
             constraints: table =>
             {
@@ -582,7 +594,7 @@ public partial class _20261201215806_Initial : Migration
                 limited_series_id = table.Column<Guid>(type: "uuid", nullable: false),
                 id = table.Column<int>(type: "integer", nullable: false)
                     .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                name = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
                 is_original = table.Column<bool>(type: "boolean", nullable: false)
             },
@@ -606,7 +618,7 @@ public partial class _20261201215806_Initial : Migration
                 id = table.Column<Guid>(type: "uuid", nullable: false),
                 movie_id = table.Column<Guid>(type: "uuid", nullable: false),
                 data = table.Column<byte[]>(type: "bytea", nullable: false),
-                content_type = table.Column<string>(type: "text", nullable: false)
+                content_type = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
             },
             constraints: table =>
             {
@@ -654,7 +666,7 @@ public partial class _20261201215806_Initial : Migration
                 movie_id = table.Column<Guid>(type: "uuid", nullable: false),
                 id = table.Column<int>(type: "integer", nullable: false)
                     .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                name = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
                 is_original = table.Column<bool>(type: "boolean", nullable: false)
             },
@@ -688,13 +700,14 @@ public partial class _20261201215806_Initial : Migration
                 start_year = table.Column<int>(type: "integer", nullable: true),
                 end_year = table.Column<int>(type: "integer", nullable: true),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
-                active_color = table.Column<string>(type: "text", nullable: true),
+                active_color = table.Column<string>(type: "character(7)", fixedLength: true, maxLength: 7, nullable: true),
                 is_standalone = table.Column<bool>(type: "boolean", nullable: false),
                 is_shown = table.Column<bool>(type: "boolean", nullable: false)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_list_items", x => x.id);
+                table.CheckConstraint("ch_list_items_active_color_valid", "active_color ~ '#[0-9A-Fa-f]{6}'");
                 table.CheckConstraint("ch_list_items_sequence_number_non_negative", "sequence_number >= 0");
                 table.ForeignKey(
                     name: "fk_list_items_franchises_franchise_id",
@@ -729,9 +742,9 @@ public partial class _20261201215806_Initial : Migration
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uuid", nullable: false),
-                watch_status = table.Column<string>(type: "text", nullable: false),
-                release_status = table.Column<string>(type: "text", nullable: false),
-                channel = table.Column<string>(type: "text", nullable: false),
+                watch_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
+                release_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
+                channel = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
                 series_id = table.Column<Guid>(type: "uuid", nullable: false)
             },
@@ -755,7 +768,7 @@ public partial class _20261201215806_Initial : Migration
                 id = table.Column<Guid>(type: "uuid", nullable: false),
                 series_id = table.Column<Guid>(type: "uuid", nullable: false),
                 data = table.Column<byte[]>(type: "bytea", nullable: false),
-                content_type = table.Column<string>(type: "text", nullable: false)
+                content_type = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
             },
             constraints: table =>
             {
@@ -803,7 +816,7 @@ public partial class _20261201215806_Initial : Migration
                 series_id = table.Column<Guid>(type: "uuid", nullable: false),
                 id = table.Column<int>(type: "integer", nullable: false)
                     .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                name = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
                 is_original = table.Column<bool>(type: "boolean", nullable: false)
             },
@@ -829,10 +842,10 @@ public partial class _20261201215806_Initial : Migration
                 year = table.Column<int>(type: "integer", nullable: false),
                 is_watched = table.Column<bool>(type: "boolean", nullable: false),
                 is_released = table.Column<bool>(type: "boolean", nullable: false),
-                channel = table.Column<string>(type: "text", nullable: false),
+                channel = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
-                rotten_tomatoes_id = table.Column<string>(type: "text", nullable: true),
-                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, nullable: true),
+                rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 series_id = table.Column<Guid>(type: "uuid", nullable: false)
             },
             constraints: table =>
@@ -840,6 +853,7 @@ public partial class _20261201215806_Initial : Migration
                 table.PrimaryKey("pk_special_episodes", x => x.id);
                 table.CheckConstraint("ch_special_episodes_channel_not_empty", "channel <> ''");
                 table.CheckConstraint("ch_special_episodes_month_valid", "month >= 1 AND month <= 12");
+                table.CheckConstraint("ch_special_episodes_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
                 table.CheckConstraint("ch_special_episodes_sequence_number_positive", "sequence_number > 0");
                 table.CheckConstraint("ch_special_episodes_year_positive", "year > 0");
                 table.ForeignKey(
@@ -855,8 +869,8 @@ public partial class _20261201215806_Initial : Migration
             columns: table => new
             {
                 id = table.Column<Guid>(type: "uuid", nullable: false),
-                rotten_tomatoes_id = table.Column<string>(type: "text", nullable: true),
-                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, nullable: true),
+                rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 season_id = table.Column<Guid>(type: "uuid", nullable: false),
                 end_month = table.Column<int>(type: "integer", nullable: false),
                 end_year = table.Column<int>(type: "integer", nullable: false),
@@ -872,6 +886,7 @@ public partial class _20261201215806_Initial : Migration
                 table.CheckConstraint("ch_season_parts_end_year_positive", "end_year > 0");
                 table.CheckConstraint("ch_season_parts_episode_count_positive", "episode_count > 0");
                 table.CheckConstraint("ch_season_parts_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
+                table.CheckConstraint("ch_season_parts_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
                 table.CheckConstraint("ch_season_parts_start_month_valid", "start_month >= 1 AND start_month <= 12");
                 table.CheckConstraint("ch_season_parts_start_year_positive", "start_year > 0");
                 table.ForeignKey(
@@ -889,7 +904,7 @@ public partial class _20261201215806_Initial : Migration
                 season_id = table.Column<Guid>(type: "uuid", nullable: false),
                 id = table.Column<int>(type: "integer", nullable: false)
                     .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                name = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
                 is_original = table.Column<bool>(type: "boolean", nullable: false)
             },
@@ -913,7 +928,7 @@ public partial class _20261201215806_Initial : Migration
                 id = table.Column<Guid>(type: "uuid", nullable: false),
                 special_episode_id = table.Column<Guid>(type: "uuid", nullable: false),
                 data = table.Column<byte[]>(type: "bytea", nullable: false),
-                content_type = table.Column<string>(type: "text", nullable: false)
+                content_type = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
             },
             constraints: table =>
             {
@@ -935,7 +950,7 @@ public partial class _20261201215806_Initial : Migration
                 special_episode_id = table.Column<Guid>(type: "uuid", nullable: false),
                 id = table.Column<int>(type: "integer", nullable: false)
                     .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                name = table.Column<string>(type: "text", nullable: false),
+                name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
                 is_original = table.Column<bool>(type: "boolean", nullable: false)
             },
@@ -959,7 +974,7 @@ public partial class _20261201215806_Initial : Migration
                 id = table.Column<Guid>(type: "uuid", nullable: false),
                 season_part_id = table.Column<Guid>(type: "uuid", nullable: false),
                 data = table.Column<byte[]>(type: "bytea", nullable: false),
-                content_type = table.Column<string>(type: "text", nullable: false)
+                content_type = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
             },
             constraints: table =>
             {

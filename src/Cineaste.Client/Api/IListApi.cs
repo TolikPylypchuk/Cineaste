@@ -28,6 +28,8 @@ public interface IListApi
 }
 
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]
+[JsonSerializable(typeof(IEnumerable<ListKindRequest>))]
+[JsonSerializable(typeof(ImmutableList<ListKindRequest>))]
 [JsonSerializable(typeof(ImmutableList<TitleModel>))]
 [JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
 [JsonSerializable(typeof(ListConfigurationModel))]
@@ -35,6 +37,8 @@ public interface IListApi
 [JsonSerializable(typeof(ListFranchiseItemModel))]
 [JsonSerializable(typeof(ListItemModel))]
 [JsonSerializable(typeof(ListItemType))]
+[JsonSerializable(typeof(ListKindRequest))]
+[JsonSerializable(typeof(ListKindsRequest))]
 [JsonSerializable(typeof(ListKindModel))]
 [JsonSerializable(typeof(ListKindTarget))]
 [JsonSerializable(typeof(ListModel))]

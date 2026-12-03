@@ -24,7 +24,9 @@ internal sealed class FranchiseTypeConfiguration : IEntityTypeConfiguration<Fran
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
 
-        franchise.Property(f => f.PosterHash)
-            .IsFixedLength();
+        franchise.Property(f => f.KindSource)
+            .HasMaxLength(10);
+
+        franchise.HasPosterHash(f => f.PosterHash, "franchises");
     }
 }

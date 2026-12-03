@@ -17,7 +17,7 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261201215806_Initial";
+    public override string LastMigrationId => "20261203211833_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -60,7 +60,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("KindSource")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(10)
+                    .HasColumnType("character varying(10)")
                     .HasColumnName("kind_source");
 
                 b.Property<Guid>("MovieKindId")
@@ -68,6 +69,7 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("movie_kind_id");
 
                 b.Property<string>("PosterHash")
+                    .HasMaxLength(64)
                     .HasColumnType("character(64)")
                     .HasColumnName("poster_hash")
                     .IsFixedLength();
@@ -93,7 +95,10 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("SeriesKindId")
                     .HasDatabaseName("ix_franchises_series_kind_id");
 
-                b.ToTable("franchises");
+                b.ToTable("franchises", t =>
+                    {
+                        t.HasCheckConstraint("ch_franchises_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+                    });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.FranchiseItem", b =>
@@ -134,7 +139,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
@@ -168,7 +174,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Channel")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("channel");
 
                 b.Property<Guid?>("FranchiseItemId")
@@ -176,7 +183,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("franchise_item_id");
 
                 b.Property<string>("ImdbId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("imdb_id");
 
                 b.Property<Guid>("KindId")
@@ -184,26 +192,31 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("kind_id");
 
                 b.Property<string>("PosterHash")
+                    .HasMaxLength(64)
                     .HasColumnType("character(64)")
                     .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("ReleaseStatus")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)")
                     .HasColumnName("release_status");
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<string>("RottenTomatoesSubId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_sub_id");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)")
                     .HasColumnName("watch_status");
 
                 b.ComplexProperty(typeof(Dictionary<string, object>), "Period", "Cineaste.Core.Domain.LimitedSeries.Period#ReleasePeriod", b1 =>
@@ -247,6 +260,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.ToTable("limited_series", t =>
                     {
+                        t.HasCheckConstraint("ch_limited_series_channel_not_empty", "channel <> ''");
+
                         t.HasCheckConstraint("ch_limited_series_end_month_valid", "end_month >= 1 AND end_month <= 12");
 
                         t.HasCheckConstraint("ch_limited_series_end_year_positive", "end_year > 0");
@@ -254,6 +269,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                         t.HasCheckConstraint("ch_limited_series_episode_count_positive", "episode_count > 0");
 
                         t.HasCheckConstraint("ch_limited_series_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
+
+                        t.HasCheckConstraint("ch_limited_series_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
 
                         t.HasCheckConstraint("ch_limited_series_start_month_valid", "start_month >= 1 AND start_month <= 12");
 
@@ -269,7 +286,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
@@ -303,17 +321,20 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Culture")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(11)
+                    .HasColumnType("character varying(11)")
                     .HasColumnName("culture");
 
                 b.Property<string>("DefaultSeasonOriginalTitle")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("default_season_original_title");
 
                 b.Property<string>("DefaultSeasonTitle")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("default_season_title");
 
                 b.Property<Guid?>("ListId")
@@ -337,8 +358,10 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("id");
 
                 b.Property<string>("ActiveColor")
-                    .HasColumnType("text")
-                    .HasColumnName("active_color");
+                    .HasMaxLength(7)
+                    .HasColumnType("character(7)")
+                    .HasColumnName("active_color")
+                    .IsFixedLength();
 
                 b.Property<int?>("EndYear")
                     .HasColumnType("integer")
@@ -427,6 +450,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.ToTable("list_items", t =>
                     {
+                        t.HasCheckConstraint("ch_list_items_active_color_valid", "active_color ~ '#[0-9A-Fa-f]{6}'");
+
                         t.HasCheckConstraint("ch_list_items_sequence_number_non_negative", "sequence_number >= 0");
                     });
             });
@@ -442,7 +467,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("franchise_item_id");
 
                 b.Property<string>("ImdbId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("imdb_id");
 
                 b.Property<bool>("IsReleased")
@@ -458,12 +484,14 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("kind_id");
 
                 b.Property<string>("PosterHash")
+                    .HasMaxLength(64)
                     .HasColumnType("character(64)")
                     .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<int>("Year")
@@ -482,6 +510,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.ToTable("movies", t =>
                     {
+                        t.HasCheckConstraint("ch_movies_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+
                         t.HasCheckConstraint("ch_movies_year_positive", "year > 0");
                     });
             });
@@ -498,18 +528,23 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("name");
 
                 b.Property<string>("NotReleasedColor")
                     .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("not_released_color");
+                    .HasMaxLength(7)
+                    .HasColumnType("character(7)")
+                    .HasColumnName("not_released_color")
+                    .IsFixedLength();
 
                 b.Property<string>("NotWatchedColor")
                     .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("not_watched_color");
+                    .HasMaxLength(7)
+                    .HasColumnType("character(7)")
+                    .HasColumnName("not_watched_color")
+                    .IsFixedLength();
 
                 b.Property<int>("SequenceNumber")
                     .HasColumnType("integer")
@@ -517,8 +552,10 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("WatchedColor")
                     .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("watched_color");
+                    .HasMaxLength(7)
+                    .HasColumnType("character(7)")
+                    .HasColumnName("watched_color")
+                    .IsFixedLength();
 
                 b.HasKey("Id")
                     .HasName("pk_movie_kinds");
@@ -533,6 +570,12 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("movie_kinds", t =>
                     {
                         t.HasCheckConstraint("ch_movie_kinds_name_not_empty", "name <> ''");
+
+                        t.HasCheckConstraint("ch_movie_kinds_not_released_color_valid", "not_released_color ~ '#[0-9A-Fa-f]{6}'");
+
+                        t.HasCheckConstraint("ch_movie_kinds_not_watched_color_valid", "not_watched_color ~ '#[0-9A-Fa-f]{6}'");
+
+                        t.HasCheckConstraint("ch_movie_kinds_watched_color_valid", "watched_color ~ '#[0-9A-Fa-f]{6}'");
                     });
             });
 
@@ -544,7 +587,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
@@ -578,12 +622,14 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Channel")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("channel");
 
                 b.Property<string>("ReleaseStatus")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)")
                     .HasColumnName("release_status");
 
                 b.Property<int>("SequenceNumber")
@@ -596,7 +642,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)")
                     .HasColumnName("watch_status");
 
                 b.HasKey("Id")
@@ -620,12 +667,14 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("id");
 
                 b.Property<string>("PosterHash")
+                    .HasMaxLength(64)
                     .HasColumnType("character(64)")
                     .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<Guid>("SeasonId")
@@ -677,6 +726,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         t.HasCheckConstraint("ch_season_parts_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
 
+                        t.HasCheckConstraint("ch_season_parts_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+
                         t.HasCheckConstraint("ch_season_parts_start_month_valid", "start_month >= 1 AND start_month <= 12");
 
                         t.HasCheckConstraint("ch_season_parts_start_year_positive", "start_year > 0");
@@ -691,7 +742,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
@@ -728,7 +780,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("franchise_item_id");
 
                 b.Property<string>("ImdbId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("imdb_id");
 
                 b.Property<Guid>("KindId")
@@ -736,22 +789,26 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("kind_id");
 
                 b.Property<string>("PosterHash")
+                    .HasMaxLength(64)
                     .HasColumnType("character(64)")
                     .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("ReleaseStatus")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)")
                     .HasColumnName("release_status");
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)")
                     .HasColumnName("watch_status");
 
                 b.HasKey("Id")
@@ -764,7 +821,10 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("KindId")
                     .HasDatabaseName("ix_series_kind_id");
 
-                b.ToTable("series");
+                b.ToTable("series", t =>
+                    {
+                        t.HasCheckConstraint("ch_series_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+                    });
             });
 
         modelBuilder.Entity("Cineaste.Core.Domain.SeriesKind", b =>
@@ -779,18 +839,23 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("name");
 
                 b.Property<string>("NotReleasedColor")
                     .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("not_released_color");
+                    .HasMaxLength(7)
+                    .HasColumnType("character(7)")
+                    .HasColumnName("not_released_color")
+                    .IsFixedLength();
 
                 b.Property<string>("NotWatchedColor")
                     .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("not_watched_color");
+                    .HasMaxLength(7)
+                    .HasColumnType("character(7)")
+                    .HasColumnName("not_watched_color")
+                    .IsFixedLength();
 
                 b.Property<int>("SequenceNumber")
                     .HasColumnType("integer")
@@ -798,8 +863,10 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("WatchedColor")
                     .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("watched_color");
+                    .HasMaxLength(7)
+                    .HasColumnType("character(7)")
+                    .HasColumnName("watched_color")
+                    .IsFixedLength();
 
                 b.HasKey("Id")
                     .HasName("pk_series_kinds");
@@ -814,6 +881,12 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("series_kinds", t =>
                     {
                         t.HasCheckConstraint("ch_series_kinds_name_not_empty", "name <> ''");
+
+                        t.HasCheckConstraint("ch_series_kinds_not_released_color_valid", "not_released_color ~ '#[0-9A-Fa-f]{6}'");
+
+                        t.HasCheckConstraint("ch_series_kinds_not_watched_color_valid", "not_watched_color ~ '#[0-9A-Fa-f]{6}'");
+
+                        t.HasCheckConstraint("ch_series_kinds_watched_color_valid", "watched_color ~ '#[0-9A-Fa-f]{6}'");
                     });
             });
 
@@ -825,7 +898,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
@@ -859,7 +933,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Channel")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("channel");
 
                 b.Property<bool>("IsReleased")
@@ -875,12 +950,14 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("month");
 
                 b.Property<string>("PosterHash")
+                    .HasMaxLength(64)
                     .HasColumnType("character(64)")
                     .HasColumnName("poster_hash")
                     .IsFixedLength();
 
                 b.Property<string>("RottenTomatoesId")
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
 
                 b.Property<int>("SequenceNumber")
@@ -907,6 +984,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         t.HasCheckConstraint("ch_special_episodes_month_valid", "month >= 1 AND month <= 12");
 
+                        t.HasCheckConstraint("ch_special_episodes_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+
                         t.HasCheckConstraint("ch_special_episodes_sequence_number_positive", "sequence_number > 0");
 
                         t.HasCheckConstraint("ch_special_episodes_year_positive", "year > 0");
@@ -921,7 +1000,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ContentType")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
                     .HasColumnName("content_type");
 
                 b.Property<byte[]>("Data")
@@ -955,16 +1035,20 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Category")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("category");
 
                 b.Property<string>("Color")
                     .IsRequired()
-                    .HasColumnType("text")
-                    .HasColumnName("color");
+                    .HasMaxLength(7)
+                    .HasColumnType("character(7)")
+                    .HasColumnName("color")
+                    .IsFixedLength();
 
                 b.Property<string>("Description")
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("description");
 
                 b.Property<bool>("IsApplicableToMovies")
@@ -981,7 +1065,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("text")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
                     .HasColumnName("name");
 
                 b.HasKey("Id")
@@ -999,6 +1084,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                         t.HasCheckConstraint("ch_tag_category_not_empty", "category <> ''");
 
                         t.HasCheckConstraint("ch_tag_name_not_empty", "name <> ''");
+
+                        t.HasCheckConstraint("ch_tags_color_valid", "color ~ '#[0-9A-Fa-f]{6}'");
                     });
             });
 
@@ -1356,7 +1443,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(100)
+                            .HasColumnType("character varying(100)")
                             .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
@@ -1444,7 +1532,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(100)
+                            .HasColumnType("character varying(100)")
                             .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
@@ -1541,17 +1630,20 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         b1.Property<string>("FirstSortOrder")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(25)
+                            .HasColumnType("character varying(25)")
                             .HasColumnName("first_sort_order");
 
                         b1.Property<string>("SecondSortOrder")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(25)
+                            .HasColumnType("character varying(25)")
                             .HasColumnName("second_sort_order");
 
                         b1.Property<string>("SortDirection")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(10)
+                            .HasColumnType("character varying(10)")
                             .HasColumnName("sort_direction");
 
                         b1.HasKey("ListConfigurationId");
@@ -1640,7 +1732,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(100)
+                            .HasColumnType("character varying(100)")
                             .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
@@ -1760,7 +1853,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(100)
+                            .HasColumnType("character varying(100)")
                             .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
@@ -1840,7 +1934,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(100)
+                            .HasColumnType("character varying(100)")
                             .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")
@@ -1960,7 +2055,8 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
 
                         b1.Property<string>("Name")
                             .IsRequired()
-                            .HasColumnType("text")
+                            .HasMaxLength(100)
+                            .HasColumnType("character varying(100)")
                             .HasColumnName("name");
 
                         b1.Property<int>("SequenceNumber")

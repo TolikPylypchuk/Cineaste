@@ -18,7 +18,7 @@ internal sealed class ListItemTypeConfiguration : IEntityTypeConfiguration<ListI
 
         item.HasOne(i => i.Series)
             .WithOne(s => s.ListItem)
-            .HasForeignKey<ListItem>("SeriesId"); ;
+            .HasForeignKey<ListItem>("SeriesId");
 
         item.HasOne(i => i.LimitedSeries)
             .WithOne(ls => ls.ListItem)
@@ -29,5 +29,7 @@ internal sealed class ListItemTypeConfiguration : IEntityTypeConfiguration<ListI
             .HasForeignKey<ListItem>("FranchiseId");
 
         item.HasIndex(i => i.SequenceNumber);
+
+        item.HasColor(i => i.ActiveColor, "list_items", "active_color");
     }
 }

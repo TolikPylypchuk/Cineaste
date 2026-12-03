@@ -6,9 +6,10 @@ internal sealed class SeasonPartTypeConfiguration : IEntityTypeConfiguration<Sea
     {
         seasonPart.HasKey(p => p.Id);
 
-        seasonPart.HasReleasePeriod(p => p.Period, "season_parts");
+        seasonPart.Property(p => p.RottenTomatoesId)
+            .HasMaxLength(MaxExternalIdLength);
 
-        seasonPart.Property(p => p.PosterHash)
-            .IsFixedLength();
+        seasonPart.HasReleasePeriod(p => p.Period, "season_parts");
+        seasonPart.HasPosterHash(p => p.PosterHash, "season_parts");
     }
 }

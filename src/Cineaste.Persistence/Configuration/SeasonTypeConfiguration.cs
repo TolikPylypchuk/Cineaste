@@ -8,6 +8,15 @@ internal sealed class SeasonTypeConfiguration : IEntityTypeConfiguration<Season>
 
         season.HasTitles("season_titles");
 
+        season.Property(s => s.WatchStatus)
+            .HasMaxLength(20);
+
+        season.Property(s => s.ReleaseStatus)
+            .HasMaxLength(20);
+
+        season.Property(s => s.Channel)
+            .HasMaxLength(MaxNameLength);
+
         season.ToTable(t => t.HasCheckConstraint("ch_seasons_channel_not_empty", "channel <> ''"));
         season.ToTable(t => t.HasCheckConstraint("ch_seasons_sequence_number_positive", "sequence_number > 0"));
 

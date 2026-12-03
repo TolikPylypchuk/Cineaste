@@ -14,8 +14,13 @@ internal sealed class MovieTypeConfiguration : IEntityTypeConfiguration<Movie>
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
 
-        movie.Property(m => m.PosterHash)
-            .IsFixedLength();
+        movie.Property(m => m.ImdbId)
+            .HasMaxLength(MaxExternalIdLength);
+
+        movie.Property(m => m.RottenTomatoesId)
+            .HasMaxLength(MaxExternalIdLength);
+
+        movie.HasPosterHash(m => m.PosterHash, "movies");
 
         movie.HasTags(m => m.Tags, "movie_tags");
         movie.HasFranchiseItem(m => m.FranchiseItem, fi => fi.Movie);

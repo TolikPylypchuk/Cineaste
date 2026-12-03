@@ -7,6 +7,12 @@ internal sealed class SeriesTypeConfiguration : IEntityTypeConfiguration<Series>
         series.HasKey(s => s.Id);
         series.HasTitles("series_titles");
 
+        series.Property(s => s.WatchStatus)
+            .HasMaxLength(20);
+
+        series.Property(s => s.ReleaseStatus)
+            .HasMaxLength(20);
+
         series.HasMany(s => s.Seasons)
             .WithOne()
             .IsRequired()
@@ -27,8 +33,13 @@ internal sealed class SeriesTypeConfiguration : IEntityTypeConfiguration<Series>
             .WithMany()
             .OnDelete(DeleteBehavior.Restrict);
 
-        series.Property(s => s.PosterHash)
-            .IsFixedLength();
+        series.Property(s => s.ImdbId)
+            .HasMaxLength(MaxExternalIdLength);
+
+        series.Property(s => s.RottenTomatoesId)
+            .HasMaxLength(MaxExternalIdLength);
+
+        series.HasPosterHash(s => s.PosterHash, "series");
 
         series.HasTags(s => s.Tags, "series_tags");
         series.HasFranchiseItem(s => s.FranchiseItem, fi => fi.Series);

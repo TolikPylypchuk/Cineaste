@@ -200,11 +200,9 @@ internal sealed partial class TestDataProvider(
 
         var creatureCommandos = this.CreatureCommandos(animatedSeries);
         var superman = this.CreateMovie("Superman", liveActionMovie, 2025, "tt5950044", "m/superman_2025");
-        var supergirl = this.CreateMovie(
-            "Supergirl", liveActionMovie, 2026, "tt8814476", "m/supergirl_2026", isReleased: false);
+        var supergirl = this.CreateMovie("Supergirl", liveActionMovie, 2026, "tt8814476", "m/supergirl_2026");
         var lanterns = this.Lanterns(liveActionSeries);
-        var clayface = this.CreateMovie(
-            "Clayface", liveActionMovie, 2026, "tt34890576", "m/clayface", isReleased: false);
+        var clayface = this.CreateMovie("Clayface", liveActionMovie, 2026, "tt34890576", "m/clayface");
         var manOfTomorrow = this.CreateMovie(
             "Man of Tomorrow", liveActionMovie, 2027, "tt37833661", "m/man_of_tomorrow", isReleased: false);
 
@@ -294,7 +292,7 @@ internal sealed partial class TestDataProvider(
             sequenceNumber: 1,
             [part1]);
 
-        var part2 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.November, 2026, Month.December, 2026, false, 6))
+        var part2 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.February, 2027, Month.April, 2027, false, 6))
         {
             RottenTomatoesId = new RottenTomatoesId("tv/dune_prophecy/s02")
         };
@@ -504,7 +502,7 @@ internal sealed partial class TestDataProvider(
             sequenceNumber: 1,
             [part1]);
 
-        var part2 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.January, 2027, Month.February, 2027, false, 7))
+        var part2 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.September, 2027, Month.October, 2027, false, 7))
         {
             RottenTomatoesId = new RottenTomatoesId("tv/creature_commandos/s02")
         };
@@ -551,13 +549,27 @@ internal sealed partial class TestDataProvider(
             sequenceNumber: 1,
             [part1]);
 
+        var part2 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.August, 2028, Month.October, 2028, false, 8))
+        {
+            RottenTomatoesId = new RottenTomatoesId("tv/lanterns/s02")
+        };
+
+        var season2 = new Season(
+            Id.Create<Season>(),
+            [new("Season 2", 1, false), new("Season 2", 1, true)],
+            SeasonWatchStatus.Watched,
+            SeasonReleaseStatus.Finished,
+            channel,
+            sequenceNumber: 2,
+            [part2]);
+
         return new(
             Id.Create<Series>(),
             [new(title, 1, false), new(title, 1, true)],
-            [season1],
+            [season1, season2],
             [],
-            SeriesWatchStatus.NotWatched,
-            SeriesReleaseStatus.NotStarted,
+            SeriesWatchStatus.Watching,
+            SeriesReleaseStatus.Running,
             kind)
         {
             ImdbId = new ImdbId("tt26545992"),

@@ -1,5 +1,7 @@
 using System.Linq.Expressions;
 
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
 namespace Cineaste.Persistence.Configuration;
 
 internal static class Extensions
@@ -61,6 +63,26 @@ internal static class Extensions
 
             builder.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_episode_count_positive", "episode_count > 0"));
         }
+
+        public void HasPosterHash(Expression<Func<T, PosterHash?>> posterHashProperty, string tableName)
+        {
+            builder.Property(posterHashProperty)
+                .HasMaxLength(PosterHash.Length)
+                .IsFixedLength();
+
+            builder.ToTable(t => t.HasCheckConstraint(
+                $"ch_{tableName}_poster_hash_valid", $"poster_hash ~ '{PosterHash.RegexPattern}'"));
+        }
+
+        public void HasColor(Expression<Func<T, Color?>> propertyExpression, string tableName, string columnName)
+        {
+            builder.Property(propertyExpression)
+                .HasMaxLength(Color.Length)
+                .IsFixedLength();
+
+            builder.ToTable(t => t.HasCheckConstraint(
+                $"ch_{tableName}_{columnName}_valid", $"{columnName} ~ '{Color.RegexPattern}'"));
+        }
     }
 
     extension<T>(EntityTypeBuilder<T> builder) where T : TitledEntity<T>
@@ -72,7 +94,7 @@ internal static class Extensions
                 title =>
                 {
                     title.ToTable(tableName);
-                    title.Property(t => t.Name);
+                    title.Property(t => t.Name).HasMaxLength(MaxNameLength);
                     title.Property(t => t.SequenceNumber);
                     title.Property(t => t.IsOriginal);
 

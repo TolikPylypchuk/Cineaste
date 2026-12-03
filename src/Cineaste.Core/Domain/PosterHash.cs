@@ -5,6 +5,9 @@ namespace Cineaste.Core.Domain;
 
 public readonly partial record struct PosterHash
 {
+    public const int Length = 64;
+    public const string RegexPattern = "^[0-9a-fA-F]{64}$";
+
     private static readonly Regex Sha256Regex = GenerateSha256Regex();
 
     public string Value { get; }
@@ -25,6 +28,6 @@ public readonly partial record struct PosterHash
     public override string ToString() =>
         this.Value;
 
-    [GeneratedRegex("^[0-9a-f]{64}$", RegexOptions.Compiled)]
+    [GeneratedRegex(RegexPattern, RegexOptions.Compiled)]
     private static partial Regex GenerateSha256Regex();
 }
