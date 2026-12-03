@@ -2,11 +2,7 @@
 
   <PropertyGroup>
     <AutoConstructor_DisableNullChecking>false</AutoConstructor_DisableNullChecking>
-  </PropertyGroup>
-
-  <PropertyGroup>
-    <PublishFluentIconAssets>true</PublishFluentIconAssets>
-    <PublishFluentEmojiAssets>true</PublishFluentEmojiAssets>
+    <UserSecretsId>222a20a4-7c05-4a2a-8ff4-2fcf5206f0b2</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
