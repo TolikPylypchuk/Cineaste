@@ -47,6 +47,18 @@ public static class ListEndpoints
                 .WithName(nameof(UpdateListConfiguration))
                 .WithSummary("Update list configuration");
 
+            list.MapPut("/settings/kinds/movies", UpdateListMovieKinds)
+                .ProducesListNotFoundProblem()
+                .ProducesListKindsRequestValidationProblem()
+                .WithName(nameof(UpdateListMovieKinds))
+                .WithSummary("Update list movie kinds");
+
+            list.MapPut("/settings/kinds/series", UpdateListSeriesKinds)
+                .ProducesListNotFoundProblem()
+                .ProducesListKindsRequestValidationProblem()
+                .WithName(nameof(UpdateListSeriesKinds))
+                .WithSummary("Update list series kinds");
+
             return list;
         }
     }
@@ -57,7 +69,7 @@ public static class ListEndpoints
         CancellationToken token) =>
         TypedResults.Ok(await listService.GetList(principal.ListId, token));
 
-    public static async Task<Ok<OffsettableData<ListItemModel>>> GetListItems(
+    public static async Task<Ok<OffsettableDataModel<ListItemModel>>> GetListItems(
         int offset,
         int size,
         ListService listService,
@@ -94,4 +106,20 @@ public static class ListEndpoints
         CancellationToken token) =>
         TypedResults.Ok(await listSettingsService.UpdateListConfiguration(
             principal.ListId, request.Validated(), token));
+
+    public static async Task<Ok<DataModel<ListKindModel>>> UpdateListMovieKinds(
+        ListKindsRequest request,
+        ListSettingsService listSettingsService,
+        ClaimsPrincipal principal,
+        CancellationToken token) =>
+        TypedResults.Ok(new DataModel<ListKindModel>(await listSettingsService.UpdateListMovieKinds(
+            principal.ListId, request.Validated(), token)));
+
+    public static async Task<Ok<DataModel<ListKindModel>>> UpdateListSeriesKinds(
+        ListKindsRequest request,
+        ListSettingsService listSettingsService,
+        ClaimsPrincipal principal,
+        CancellationToken token) =>
+        TypedResults.Ok(new DataModel<ListKindModel>(await listSettingsService.UpdateListSeriesKinds(
+            principal.ListId, request.Validated(), token)));
 }

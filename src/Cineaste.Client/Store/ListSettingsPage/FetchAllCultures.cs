@@ -2,8 +2,8 @@ namespace Cineaste.Client.Store.ListSettingsPage;
 
 public sealed record FetchAllCulturesAction;
 
-public sealed record FetchAllCulturesResultAction(ApiResult<ImmutableList<SimpleCultureModel>> Result)
-    : ResultAction<ImmutableList<SimpleCultureModel>>(Result);
+public sealed record FetchAllCulturesResultAction(ApiResult<DataModel<SimpleCultureModel>> Result)
+    : ResultAction<DataModel<SimpleCultureModel>>(Result);
 
 public static class FetchAllCulturesReducers
 {
@@ -16,7 +16,7 @@ public static class FetchAllCulturesReducers
         ListSettingsPageState state,
         FetchAllCulturesResultAction action) =>
         action.Handle(
-            onSuccess: cultures => state with { AllCultures = cultures, FetchCultures = ApiCall.Success() },
+            onSuccess: cultures => state with { AllCultures = cultures.Items, FetchCultures = ApiCall.Success() },
             onFailure: problem => new() { FetchCultures = ApiCall.Failure(problem) });
 }
 

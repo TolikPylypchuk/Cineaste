@@ -10,7 +10,7 @@ public interface IListApi
     Task<IApiResponse<ListModel>> GetList();
 
     [Get("/list/items")]
-    Task<IApiResponse<OffsettableData<ListItemModel>>> GetListItems(
+    Task<IApiResponse<OffsettableDataModel<ListItemModel>>> GetListItems(
         [Query] int offset, [Query] int size, CancellationToken token);
 
     [Get("/list/items/standalone")]
@@ -43,6 +43,6 @@ public interface IListApi
 [JsonSerializable(typeof(ListKindTarget))]
 [JsonSerializable(typeof(ListModel))]
 [JsonSerializable(typeof(ListSortOrder))]
-[JsonSerializable(typeof(OffsettableData<ListItemModel>))]
+[JsonSerializable(typeof(OffsettableDataModel<ListItemModel>))]
 [JsonSerializable(typeof(OffsetMetadata))]
 public sealed partial class ListApiContext : JsonSerializerContext;

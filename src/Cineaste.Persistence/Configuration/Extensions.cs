@@ -77,11 +77,11 @@ internal static class Extensions
         public void HasColor(Expression<Func<T, Color?>> propertyExpression, string tableName, string columnName)
         {
             builder.Property(propertyExpression)
-                .HasMaxLength(Color.Length)
+                .HasMaxLength(ColorLength)
                 .IsFixedLength();
 
             builder.ToTable(t => t.HasCheckConstraint(
-                $"ch_{tableName}_{columnName}_valid", $"{columnName} ~ '{Color.RegexPattern}'"));
+                $"ch_{tableName}_{columnName}_valid", $"{columnName} ~ '{ColorHexRegexPattern}'"));
         }
     }
 

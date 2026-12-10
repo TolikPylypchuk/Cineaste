@@ -13,15 +13,15 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 [DbContext(typeof(CineasteDbContext))]
-[Migration("20261203211833_Initial")]
-partial class _20261203211833_Initial
+[Migration("20261209215612_Initial")]
+partial class _20261209215612_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -448,7 +448,7 @@ partial class _20261203211833_Initial
 
                 b.ToTable("list_items", t =>
                     {
-                        t.HasCheckConstraint("ch_list_items_active_color_valid", "active_color ~ '#[0-9A-Fa-f]{6}'");
+                        t.HasCheckConstraint("ch_list_items_active_color_valid", "active_color ~ '^#[0-9A-Fa-f]{6}$'");
 
                         t.HasCheckConstraint("ch_list_items_sequence_number_non_negative", "sequence_number >= 0");
                     });
@@ -569,11 +569,11 @@ partial class _20261203211833_Initial
                     {
                         t.HasCheckConstraint("ch_movie_kinds_name_not_empty", "name <> ''");
 
-                        t.HasCheckConstraint("ch_movie_kinds_not_released_color_valid", "not_released_color ~ '#[0-9A-Fa-f]{6}'");
+                        t.HasCheckConstraint("ch_movie_kinds_not_released_color_valid", "not_released_color ~ '^#[0-9A-Fa-f]{6}$'");
 
-                        t.HasCheckConstraint("ch_movie_kinds_not_watched_color_valid", "not_watched_color ~ '#[0-9A-Fa-f]{6}'");
+                        t.HasCheckConstraint("ch_movie_kinds_not_watched_color_valid", "not_watched_color ~ '^#[0-9A-Fa-f]{6}$'");
 
-                        t.HasCheckConstraint("ch_movie_kinds_watched_color_valid", "watched_color ~ '#[0-9A-Fa-f]{6}'");
+                        t.HasCheckConstraint("ch_movie_kinds_watched_color_valid", "watched_color ~ '^#[0-9A-Fa-f]{6}$'");
                     });
             });
 
@@ -880,11 +880,11 @@ partial class _20261203211833_Initial
                     {
                         t.HasCheckConstraint("ch_series_kinds_name_not_empty", "name <> ''");
 
-                        t.HasCheckConstraint("ch_series_kinds_not_released_color_valid", "not_released_color ~ '#[0-9A-Fa-f]{6}'");
+                        t.HasCheckConstraint("ch_series_kinds_not_released_color_valid", "not_released_color ~ '^#[0-9A-Fa-f]{6}$'");
 
-                        t.HasCheckConstraint("ch_series_kinds_not_watched_color_valid", "not_watched_color ~ '#[0-9A-Fa-f]{6}'");
+                        t.HasCheckConstraint("ch_series_kinds_not_watched_color_valid", "not_watched_color ~ '^#[0-9A-Fa-f]{6}$'");
 
-                        t.HasCheckConstraint("ch_series_kinds_watched_color_valid", "watched_color ~ '#[0-9A-Fa-f]{6}'");
+                        t.HasCheckConstraint("ch_series_kinds_watched_color_valid", "watched_color ~ '^#[0-9A-Fa-f]{6}$'");
                     });
             });
 
@@ -1083,7 +1083,7 @@ partial class _20261203211833_Initial
 
                         t.HasCheckConstraint("ch_tag_name_not_empty", "name <> ''");
 
-                        t.HasCheckConstraint("ch_tags_color_valid", "color ~ '#[0-9A-Fa-f]{6}'");
+                        t.HasCheckConstraint("ch_tags_color_valid", "color ~ '^#[0-9A-Fa-f]{6}$'");
                     });
             });
 

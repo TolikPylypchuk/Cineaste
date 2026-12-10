@@ -42,6 +42,9 @@ public static class EndpointExtensions
         public RouteHandlerBuilder ProducesListConfigurationRequestValidationProblem() =>
             endpoint.ProducesValidationProblem("List configuration request is invalid");
 
+        public RouteHandlerBuilder ProducesListKindsRequestValidationProblem() =>
+            endpoint.ProducesValidationProblem("List kinds request is invalid");
+
         public RouteHandlerBuilder ProducesListNotFoundProblem() =>
             endpoint.ProducesProblem(() => new ListNotFoundException(Id.Create<CineasteList>()));
 

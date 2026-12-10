@@ -23,6 +23,22 @@ public sealed partial class ListSettingsService(CineasteDbContext dbContext, ILo
         return list.Configuration.ToListConfigurationModel();
     }
 
+    public async Task<ImmutableList<ListKindModel>> UpdateListMovieKinds(
+        Id<CineasteList> listId,
+        Validated<ListKindsRequest> request,
+        CancellationToken token)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<ImmutableList<ListKindModel>> UpdateListSeriesKinds(
+        Id<CineasteList> listId,
+        Validated<ListKindsRequest> request,
+        CancellationToken token)
+    {
+        throw new NotImplementedException();
+    }
+
     [LoggerMessage(Level = LogLevel.Debug, Message = "Updating list {ListId} configuration")]
     private partial void LogUpdateListConfiguration(Id<CineasteList> listId);
 }

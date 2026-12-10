@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace Cineaste.Shared.Validation.TestData;
+namespace Cineaste.Shared.TestData;
 
 internal class SeriesTestData : IEnumerable<TheoryDataRow<SeriesWatchStatus, SeriesReleaseStatus, bool>>
 {

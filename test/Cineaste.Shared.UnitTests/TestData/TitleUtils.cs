@@ -1,6 +1,6 @@
 using Cineaste.Shared.Models.Shared;
 
-namespace Cineaste.Shared.Validation.TestData;
+namespace Cineaste.Shared.TestData;
 
 internal class TitleUtils
 {

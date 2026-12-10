@@ -17,6 +17,6 @@ public static class CultureEndpoints
         }
     }
 
-    public static Ok<List<SimpleCultureModel>> GetAllCultures(CultureProvider cultureProvider) =>
-        TypedResults.Ok(cultureProvider.GetAllCultures());
+    public static Ok<DataModel<SimpleCultureModel>> GetAllCultures(CultureProvider cultureProvider) =>
+        TypedResults.Ok(new DataModel<SimpleCultureModel>(cultureProvider.GetAllCultures()));
 }

@@ -1,5 +1,5 @@
 using Cineaste.Shared.Models.Series;
-using Cineaste.Shared.Validation.TestData;
+using Cineaste.Shared.TestData;
 
 namespace Cineaste.Shared.Validation.Series;
 

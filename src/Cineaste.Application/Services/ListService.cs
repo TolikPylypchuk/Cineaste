@@ -22,7 +22,7 @@ public sealed partial class ListService(CineasteDbContext dbContext, ILogger<Lis
         return list.ToListModel();
     }
 
-    public async Task<OffsettableData<ListItemModel>> GetListItems(
+    public async Task<OffsettableDataModel<ListItemModel>> GetListItems(
         Id<CineasteList> listId,
         int offset,
         int size,

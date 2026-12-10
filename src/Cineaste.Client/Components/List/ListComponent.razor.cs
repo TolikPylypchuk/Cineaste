@@ -7,7 +7,7 @@ using Cineaste.Client.Store.Forms.SeriesForm;
 using Cineaste.Client.Store.ListPage;
 
 using ListItemModelSource = System.Threading.Tasks.TaskCompletionSource<
-    Cineaste.Shared.Models.OffsettableData<Cineaste.Shared.Models.List.ListItemModel>?>;
+    Cineaste.Shared.Models.OffsettableDataModel<Cineaste.Shared.Models.List.ListItemModel>?>;
 
 namespace Cineaste.Client.Components.List;
 
@@ -96,7 +96,7 @@ public partial class ListComponent
         }
     }
 
-    private void TrySetResult(OffsettableData<ListItemModel>? data, CancellationToken token)
+    private void TrySetResult(OffsettableDataModel<ListItemModel>? data, CancellationToken token)
     {
         if (this.dataSources.TryRemove(token, out var dataSource))
         {

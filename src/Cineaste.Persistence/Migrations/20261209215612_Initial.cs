@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261203211833_Initial : Migration
+public partial class _20261209215612_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -90,9 +90,9 @@ public partial class _20261203211833_Initial : Migration
             {
                 table.PrimaryKey("pk_movie_kinds", x => x.id);
                 table.CheckConstraint("ch_movie_kinds_name_not_empty", "name <> ''");
-                table.CheckConstraint("ch_movie_kinds_not_released_color_valid", "not_released_color ~ '#[0-9A-Fa-f]{6}'");
-                table.CheckConstraint("ch_movie_kinds_not_watched_color_valid", "not_watched_color ~ '#[0-9A-Fa-f]{6}'");
-                table.CheckConstraint("ch_movie_kinds_watched_color_valid", "watched_color ~ '#[0-9A-Fa-f]{6}'");
+                table.CheckConstraint("ch_movie_kinds_not_released_color_valid", "not_released_color ~ '^#[0-9A-Fa-f]{6}$'");
+                table.CheckConstraint("ch_movie_kinds_not_watched_color_valid", "not_watched_color ~ '^#[0-9A-Fa-f]{6}$'");
+                table.CheckConstraint("ch_movie_kinds_watched_color_valid", "watched_color ~ '^#[0-9A-Fa-f]{6}$'");
                 table.ForeignKey(
                     name: "fk_movie_kinds_lists_list_id",
                     column: x => x.list_id,
@@ -117,9 +117,9 @@ public partial class _20261203211833_Initial : Migration
             {
                 table.PrimaryKey("pk_series_kinds", x => x.id);
                 table.CheckConstraint("ch_series_kinds_name_not_empty", "name <> ''");
-                table.CheckConstraint("ch_series_kinds_not_released_color_valid", "not_released_color ~ '#[0-9A-Fa-f]{6}'");
-                table.CheckConstraint("ch_series_kinds_not_watched_color_valid", "not_watched_color ~ '#[0-9A-Fa-f]{6}'");
-                table.CheckConstraint("ch_series_kinds_watched_color_valid", "watched_color ~ '#[0-9A-Fa-f]{6}'");
+                table.CheckConstraint("ch_series_kinds_not_released_color_valid", "not_released_color ~ '^#[0-9A-Fa-f]{6}$'");
+                table.CheckConstraint("ch_series_kinds_not_watched_color_valid", "not_watched_color ~ '^#[0-9A-Fa-f]{6}$'");
+                table.CheckConstraint("ch_series_kinds_watched_color_valid", "watched_color ~ '^#[0-9A-Fa-f]{6}$'");
                 table.ForeignKey(
                     name: "fk_series_kinds_lists_list_id",
                     column: x => x.list_id,
@@ -146,7 +146,7 @@ public partial class _20261203211833_Initial : Migration
                 table.PrimaryKey("pk_tags", x => x.id);
                 table.CheckConstraint("ch_tag_category_not_empty", "category <> ''");
                 table.CheckConstraint("ch_tag_name_not_empty", "name <> ''");
-                table.CheckConstraint("ch_tags_color_valid", "color ~ '#[0-9A-Fa-f]{6}'");
+                table.CheckConstraint("ch_tags_color_valid", "color ~ '^#[0-9A-Fa-f]{6}$'");
                 table.ForeignKey(
                     name: "fk_tags_lists_list_id",
                     column: x => x.list_id,
@@ -707,7 +707,7 @@ public partial class _20261203211833_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("pk_list_items", x => x.id);
-                table.CheckConstraint("ch_list_items_active_color_valid", "active_color ~ '#[0-9A-Fa-f]{6}'");
+                table.CheckConstraint("ch_list_items_active_color_valid", "active_color ~ '^#[0-9A-Fa-f]{6}$'");
                 table.CheckConstraint("ch_list_items_sequence_number_non_negative", "sequence_number >= 0");
                 table.ForeignKey(
                     name: "fk_list_items_franchises_franchise_id",

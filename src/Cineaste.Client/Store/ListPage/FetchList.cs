@@ -7,8 +7,8 @@ public sealed record FetchListItemsAction(int Offset, int Size, CancellationToke
 public sealed record FetchListResultAction(ApiResult<ListModel> Result) : ResultAction<ListModel>(Result);
 
 public sealed record FetchListItemsResultAction(
-    ApiResult<OffsettableData<ListItemModel>> Result, CancellationToken Token)
-    : ResultAction<OffsettableData<ListItemModel>>(Result);
+    ApiResult<OffsettableDataModel<ListItemModel>> Result, CancellationToken Token)
+    : ResultAction<OffsettableDataModel<ListItemModel>>(Result);
 
 public static class FetchListReducers
 {

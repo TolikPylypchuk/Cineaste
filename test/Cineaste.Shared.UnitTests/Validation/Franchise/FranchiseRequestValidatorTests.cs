@@ -1,6 +1,6 @@
 using Cineaste.Shared.Models.Franchise;
 
-using static Cineaste.Shared.Validation.TestData.TitleUtils;
+using static Cineaste.Shared.TestData.TitleUtils;
 
 namespace Cineaste.Shared.Validation.Franchise;
 

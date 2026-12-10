@@ -19,7 +19,7 @@ public abstract class CineasteValidator<T>(string errorCodePrefix) : AbstractVal
     protected static readonly string IndexPlaceholder = "{CollectionIndex}";
 
     protected string ErrorCode<TProp>(Expression<Func<T, TProp>> property, params string?[] errorComponents) =>
-        $"{errorCodePrefix}.{property.GetMemberName()}." +
+        $"{errorCodePrefix}.{property.MemberName}." +
         $"{String.Join(".", errorComponents.Where(c => !String.IsNullOrWhiteSpace(c)))}";
 
     protected string ErrorCode(params string?[] errorComponents) =>

@@ -1,4 +1,4 @@
-namespace Cineaste.Shared.Validation.TestData;
+namespace Cineaste.Shared.TestData;
 
 public class ArbitraryValidYear : Arbitrary<int>
 {

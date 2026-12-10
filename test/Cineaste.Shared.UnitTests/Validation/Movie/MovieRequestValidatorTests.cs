@@ -1,7 +1,7 @@
 using Cineaste.Shared.Models.Movie;
-using Cineaste.Shared.Validation.TestData;
+using Cineaste.Shared.TestData;
 
-using static Cineaste.Shared.Validation.TestData.TitleUtils;
+using static Cineaste.Shared.TestData.TitleUtils;
 
 namespace Cineaste.Shared.Validation.Movie;
 

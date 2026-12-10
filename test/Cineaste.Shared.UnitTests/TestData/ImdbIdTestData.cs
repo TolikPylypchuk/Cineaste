@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace Cineaste.Shared.Validation.TestData;
+namespace Cineaste.Shared.TestData;
 
 internal class ImdbIdTestData : IEnumerable<TheoryDataRow<string?, bool>>
 {

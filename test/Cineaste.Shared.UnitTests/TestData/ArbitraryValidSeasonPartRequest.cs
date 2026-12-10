@@ -1,6 +1,6 @@
 using Cineaste.Shared.Models.Series;
 
-namespace Cineaste.Shared.Validation.TestData;
+namespace Cineaste.Shared.TestData;
 
 public class ArbitraryValidSeasonPartRequest : Arbitrary<SeasonPartRequest>
 {

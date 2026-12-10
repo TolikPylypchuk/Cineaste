@@ -2,6 +2,7 @@ global using System.Collections.Immutable;
 
 global using Cineaste.Common;
 global using Cineaste.Shared.Collections;
+global using Cineaste.Shared.TestData;
 
 global using FluentValidation;
 global using FluentValidation.TestHelper;

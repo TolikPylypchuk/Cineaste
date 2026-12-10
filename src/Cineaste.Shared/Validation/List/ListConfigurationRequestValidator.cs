@@ -10,6 +10,8 @@ public sealed class ListConfigurationRequestValidator : CineasteValidator<ListCo
         : base("ListConfiguration")
     {
         this.RuleFor(req => req.Culture)
+            .NotNull()
+            .WithErrorCode(this.ErrorCode(req => req.Culture, Null))
             .Must(IsCultureValid)
             .WithErrorCode(this.ErrorCode(req => req.Culture, Invalid));
 
@@ -39,11 +41,16 @@ public sealed class ListConfigurationRequestValidator : CineasteValidator<ListCo
             .WithErrorCode(this.ErrorCode(req => req.SortDirection, Invalid));
     }
 
-    private bool IsCultureValid(string culture)
+    private bool IsCultureValid(string? culture)
     {
+        if (culture is null)
+        {
+            return true;
+        }
+
         try
         {
-            _ = new CultureInfo(culture);
+            CultureInfo.GetCultureInfo(culture, predefinedOnly: true);
             return true;
         } catch (CultureNotFoundException)
         {
