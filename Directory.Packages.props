@@ -50,8 +50,8 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
     <PackageVersion Include="PropertyChanged.Fody" Version="4.1.0" />
-    <PackageVersion Include="Refit" Version="18.1.0" />
-    <PackageVersion Include="Refit.HttpClientFactory" Version="18.1.0" />
+    <PackageVersion Include="Refit" Version="18.2.1" />
+    <PackageVersion Include="Refit.HttpClientFactory" Version="18.2.1" />
     <PackageVersion Include="Scalar.AspNetCore" Version="3.5.0" />
     <PackageVersion Include="System.Interactive" Version="7.0.1" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />

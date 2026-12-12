@@ -47,6 +47,18 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Status = Status400BadRequest;
                 problemDetails.Extensions[Props.SeriesId] = ex.SeriesId;
                 break;
+            case MovieKindsUsedException ex:
+                problemDetails.Type = this.CreateProblemType(Types.Movie, Types.Kind, Types.Used);
+                problemDetails.Title = "Movie kind is used and cannot be deleted";
+                problemDetails.Status = Status400BadRequest;
+                problemDetails.Extensions[Props.KindIds] = ex.KindIds;
+                break;
+            case SeriesKindsUsedException ex:
+                problemDetails.Type = this.CreateProblemType(Types.Series, Types.Kind, Types.Used);
+                problemDetails.Title = "Series kind is used and cannot be deleted";
+                problemDetails.Status = Status400BadRequest;
+                problemDetails.Extensions[Props.KindIds] = ex.KindIds;
+                break;
             default:
                 this.CustomizeDefaultProblemDetails(problemDetails);
                 break;
@@ -265,6 +277,8 @@ file static class Types
     public const string ImdbMedia = "imdb-media";
     public const string Invalid = "invalid";
 
+    public const string Kind = "kind";
+
     public const string Length = "length";
     public const string LimitedSeries = "limited-series";
     public const string List = "list";
@@ -290,6 +304,7 @@ file static class Types
 
     public const string Unhandled = "unhandled";
     public const string Unsupported = "unsupported";
+    public const string Used = "used";
 
     public const string Validation = "validation";
 }
@@ -307,6 +322,8 @@ file static class Props
 
     public const string Id = "id";
     public const string ItemType = "itemType";
+
+    public const string KindIds = "kindIds";
 
     public const string LimitedSeriesId = "limitedSeriesId";
 

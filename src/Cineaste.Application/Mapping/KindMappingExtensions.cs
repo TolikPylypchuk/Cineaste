@@ -13,5 +13,32 @@ public static class KindMappingExtensions
                 kind.NotWatchedColor.HexValue,
                 kind.NotReleasedColor.HexValue,
                 kind is MovieKind ? ListKindTarget.Movie : ListKindTarget.Series);
+
+        public void Update(Validated<ListKindRequest> request)
+        {
+            kind.Name = request.Value.Name;
+            kind.WatchedColor = new Color(request.Value.WatchedColor);
+            kind.NotWatchedColor = new Color(request.Value.NotWatchedColor);
+            kind.NotReleasedColor = new Color(request.Value.NotReleasedColor);
+        }
+    }
+
+    extension(Validated<ListKindRequest> request)
+    {
+        public MovieKind ToMovieKind(Id<MovieKind> id) =>
+            new(
+                id,
+                request.Value.Name,
+                new Color(request.Value.WatchedColor),
+                new Color(request.Value.NotWatchedColor),
+                new Color(request.Value.NotReleasedColor));
+
+        public SeriesKind ToSeriesKind(Id<SeriesKind> id) =>
+            new(
+                id,
+                request.Value.Name,
+                new Color(request.Value.WatchedColor),
+                new Color(request.Value.NotWatchedColor),
+                new Color(request.Value.NotReleasedColor));
     }
 }

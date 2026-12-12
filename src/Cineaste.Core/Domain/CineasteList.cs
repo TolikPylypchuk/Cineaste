@@ -96,6 +96,9 @@ public sealed class CineasteList : Entity<CineasteList>
         }
     }
 
+    public void ClearMovieKinds() =>
+        this.movieKinds.Clear();
+
     public void AddSeriesKind(SeriesKind seriesKind)
     {
         this.seriesKinds.Add(seriesKind);
@@ -111,6 +114,9 @@ public sealed class CineasteList : Entity<CineasteList>
             kind.SequenceNumber--;
         }
     }
+
+    public void ClearSeriesKinds() =>
+        this.seriesKinds.Clear();
 
     public void AddTag(Tag tag) =>
         this.tags.Add(tag);
