@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 
 using PropertyChanged;
@@ -57,7 +56,7 @@ public abstract partial class FormModelBase<TRequest, TModel> : INotifyPropertyC
     protected void FinishInitialization()
     {
         this.isInitialized = true;
-        this.PropertyChanged += (sender, e) => this.UpdateRequest();
+        this.PropertyChanged += (_, _) => this.UpdateRequest();
         this.UpdateRequest();
     }
 

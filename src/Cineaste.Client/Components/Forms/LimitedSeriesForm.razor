@@ -170,7 +170,7 @@
                         <ErrorPresenter ErrorCode="LimitedSeries.Channel.*" Trigger="@this.FormModel.Channel" />
                     </div>
 
-                    <ReleasePeriodForm FormModel="this.FormModel.Period" />
+                    <ReleasePeriodForm FormModel="this.FormModel.Period" Changed="() => { }" />
 
                     <div>
                         <MudTextField

@@ -91,12 +91,10 @@ public partial class SeasonForm
     private void OnPartRemoved(SeasonPartFormModel period) =>
         this.FormModel.RemovePart(period);
 
-    private void OnPartChanged()
-    {
+    private void OnPartChanged() =>
         this.PartValidationTrigger = this.FormModel.Parts.Select(part => part.Period).Aggregate(
             String.Empty,
             (acc, period) => $"{acc}{period.StartMonth}{period.StartYear}{period.EndMonth}{period.EndYear}");
-    }
 
     private void UpdateFormTitle()
     {

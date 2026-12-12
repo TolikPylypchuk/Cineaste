@@ -1,5 +1,3 @@
-using System.ComponentModel;
-
 namespace Cineaste.Client.FormModels;
 
 public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRequest, LimitedSeriesModel>
@@ -34,7 +32,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
         this.Kind = this.defaultKind;
         this.ParentFranchiseId = parentFranchiseId;
 
-        this.Period.PropertyChanged += this.OnPeriodUpdated;
+        this.Period.PropertyChanged += (_, _) => this.OnPropertyChanged(nameof(this.Period));
 
         this.FinishInitialization();
     }
@@ -77,7 +75,4 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
             this.IsLast = franchiseItem.IsLastInFranchise;
         }
     }
-
-    private void OnPeriodUpdated(object? sender, PropertyChangedEventArgs e) =>
-        this.UpdateRequest();
 }

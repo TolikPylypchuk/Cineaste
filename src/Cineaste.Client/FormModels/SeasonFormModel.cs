@@ -56,10 +56,10 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         Func<bool> canSetPoster)
         : base(getSequenceNumber, lastSequenceNumber, canSetPoster)
     {
-        var period = new SeasonPartFormModel(date);
-        period.PropertyChanged += this.OnPartUpdated;
+        var part = new SeasonPartFormModel(date);
+        part.PropertyChanged += this.OnPartUpdated;
 
-        this.parts = [period];
+        this.parts = [part];
         this.Parts = new(this.parts);
 
         this.defaultTitle = title;
@@ -162,9 +162,6 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         }
     }
 
-    private void OnPartUpdated(object? sender, PropertyChangedEventArgs e)
-    {
-        this.UpdateRequest();
+    private void OnPartUpdated(object? sender, PropertyChangedEventArgs e) =>
         this.OnPropertyChanged(nameof(this.Parts));
-    }
 }

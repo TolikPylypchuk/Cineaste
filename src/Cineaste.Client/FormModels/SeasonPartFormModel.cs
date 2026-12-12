@@ -32,9 +32,6 @@ public sealed class SeasonPartFormModel : IdentifyableFormModelBase<SeasonPartRe
         this.RottenTomatoesId = part?.RottenTomatoesId ?? String.Empty;
     }
 
-    private void OnPeriodUpdated(object? sender, PropertyChangedEventArgs e)
-    {
-        this.UpdateRequest();
+    private void OnPeriodUpdated(object? sender, PropertyChangedEventArgs e) =>
         this.OnPropertyChanged(nameof(this.Period));
-    }
 }
