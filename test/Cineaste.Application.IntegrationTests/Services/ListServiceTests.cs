@@ -14,8 +14,8 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
     {
         // Arrange
 
-        var data = await this.CreateDataFixture();
-        var dbContext = data.CreateDbContext();
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
         var listService = this.CreateListService(dbContext);
 
         var list = await data.GetList(dbContext);
@@ -32,13 +32,32 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         Assert.Equal(list.Configuration.DefaultSeasonOriginalTitle, model.Config.DefaultSeasonOriginalTitle);
     }
 
+    [Fact(DisplayName = "GetList should throw if the list is not found")]
+    public async Task GetListShouldThrowIfListNotFound()
+    {
+        // Arrange
+
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
+        var listService = this.CreateListService(dbContext);
+
+        var listId = Id.Create<CineasteList>();
+
+        // Act + Assert
+
+        var exception = await Assert.ThrowsAsync<ListNotFoundException>(() =>
+            listService.GetList(listId, TestContext.Current.CancellationToken));
+
+        Assert.Equal(listId, exception.ListId);
+    }
+
     [Fact(DisplayName = "GetListItems should return correct items")]
     public async Task GetListItemsShouldReturnCorrectItems()
     {
         // Arrange
 
-        var data = await this.CreateDataFixture();
-        var dbContext = data.CreateDbContext();
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
         var listService = this.CreateListService(dbContext);
 
         var list = await data.GetList(dbContext);
@@ -80,13 +99,32 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         }
     }
 
+    [Fact(DisplayName = "GetListItems should throw if the list is not found")]
+    public async Task GetListItemsShouldThrowIfListNotFound()
+    {
+        // Arrange
+
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
+        var listService = this.CreateListService(dbContext);
+
+        var listId = Id.Create<CineasteList>();
+
+        // Act + Assert
+
+        var exception = await Assert.ThrowsAsync<ListNotFoundException>(() =>
+            listService.GetListItems(listId, 0, 10, TestContext.Current.CancellationToken));
+
+        Assert.Equal(listId, exception.ListId);
+    }
+
     [Fact(DisplayName = "GetListItem should return correct item")]
     public async Task GetListItemShouldReturnCorrectItem()
     {
         // Arrange
 
-        var data = await this.CreateDataFixture();
-        var dbContext = data.CreateDbContext();
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
         var listService = this.CreateListService(dbContext);
 
         var movie = await data.CreateMovie(dbContext);
@@ -127,13 +165,51 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         }
     }
 
+    [Fact(DisplayName = "GetListItem should throw if the list is not found")]
+    public async Task GetListItemShouldThrowIfListNotFound()
+    {
+        // Arrange
+
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
+        var listService = this.CreateListService(dbContext);
+
+        var listId = Id.Create<CineasteList>();
+
+        // Act + Assert
+
+        var exception = await Assert.ThrowsAsync<ListNotFoundException>(() =>
+            listService.GetListItem(listId, Guid.CreateVersion7(), TestContext.Current.CancellationToken));
+
+        Assert.Equal(listId, exception.ListId);
+    }
+
+    [Fact(DisplayName = "GetListItem should throw if the list item is not found")]
+    public async Task GetListItemShouldThrowIfListItemNotFound()
+    {
+        // Arrange
+
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
+        var listService = this.CreateListService(dbContext);
+
+        var itemId = Guid.CreateVersion7();
+
+        // Act + Assert
+
+        var exception = await Assert.ThrowsAsync<ListItemNotFoundException>(() =>
+            listService.GetListItem(data.ListId, itemId, TestContext.Current.CancellationToken));
+
+        Assert.Equal(itemId, exception.ItemId);
+    }
+
     [Fact(DisplayName = "GetListItemByParentFranchise should return correct item")]
     public async Task GetListItemByParentFranchiseShouldReturnCorrectItem()
     {
         // Arrange
 
-        var data = await this.CreateDataFixture();
-        var dbContext = data.CreateDbContext();
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
         var listService = this.CreateListService(dbContext);
 
         var movie = await data.CreateMovie(dbContext);
@@ -177,6 +253,81 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         {
             Assert.Null(model.FranchiseItem);
         }
+    }
+
+    [Fact(DisplayName = "GetListItemByParentFranchise should throw if list is not found")]
+    public async Task GetListItemByParentFranchiseShouldThrowIfListNotFound()
+    {
+        // Arrange
+
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
+        var listService = this.CreateListService(dbContext);
+
+        var listId = Id.Create<CineasteList>();
+
+        // Act + Assert
+
+        var exception = await Assert.ThrowsAsync<ListNotFoundException>(() =>
+            listService.GetListItemByParentFranchise(
+                listId, Id.Create<Franchise>(), 1, TestContext.Current.CancellationToken));
+
+        Assert.Equal(listId, exception.ListId);
+    }
+
+    [Fact(DisplayName = "GetListItemByParentFranchise should throw if franchise is not found")]
+    public async Task GetListItemByParentFranchiseShouldThrowIfFranchiseNotFound()
+    {
+        // Arrange
+
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
+        var listService = this.CreateListService(dbContext);
+
+        var franchiseId = Id.Create<Franchise>();
+
+        // Act + Assert
+
+        var exception = await Assert.ThrowsAsync<FranchiseNotFoundException>(() =>
+            listService.GetListItemByParentFranchise(
+                data.ListId, franchiseId, 1, TestContext.Current.CancellationToken));
+
+        Assert.Equal(franchiseId, exception.FranchiseId);
+    }
+
+    [Fact(DisplayName = "GetListItemByParentFranchise should throw if item is not found")]
+    public async Task GetListItemByParentFranchiseShouldThrowIfItemNotFound()
+    {
+        // Arrange
+
+        await using var data = await this.CreateDataFixture();
+        await using var dbContext = data.CreateDbContext();
+        var listService = this.CreateListService(dbContext);
+
+        var movie = await data.CreateMovie(dbContext);
+        await data.CreateMovie(dbContext);
+        await data.CreateSeries(dbContext);
+        await data.CreateSeries(dbContext);
+
+        var franchise = await data.CreateFranchise(dbContext);
+        franchise.AttachMovie(movie, true);
+
+        await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
+
+        await dbContext.ListItems.ToListAsync(TestContext.Current.CancellationToken);
+        await dbContext.FranchiseItems.ToListAsync(TestContext.Current.CancellationToken);
+        await dbContext.Franchises.ToListAsync(TestContext.Current.CancellationToken);
+
+        int sequenceNumber = franchise.Children.Count + 1;
+
+        // Act + Assert
+
+        var exception = await Assert.ThrowsAsync<FranchiseItemWithNumberNotFoundException>(() =>
+            listService.GetListItemByParentFranchise(
+                data.ListId, franchise.Id, sequenceNumber, TestContext.Current.CancellationToken));
+
+        Assert.Equal(franchise.Id, exception.FranchiseId);
+        Assert.Equal(sequenceNumber, exception.SequenceNumber);
     }
 
     private async ValueTask<DataFixture> CreateDataFixture()
