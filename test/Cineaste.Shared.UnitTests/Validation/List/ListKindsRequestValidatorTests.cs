@@ -33,6 +33,15 @@ public class ListKindsRequestValidatorTests
             .WithErrorCode("Kind.Name.Empty");
     }
 
+    [Fact(DisplayName = "Validator should validate that kinds are unique")]
+    public void ValidatorShouldValidateKindsUnique()
+    {
+        var result = validator.TestValidate(this.Request([this.Request(name: "Kind"), this.Request(name: "Kind")]));
+
+        result.ShouldHaveValidationErrors()
+            .WithErrorCode("Kinds.Kinds.Overlap");
+    }
+
     private ListKindsRequest Request(ImmutableList<ListKindRequest> kinds) =>
         new(kinds);
 

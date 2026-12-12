@@ -90,10 +90,12 @@ public sealed class DataFixture : IAsyncLifetime
                 "Season #",
                 ListSortingConfiguration.CreateDefault()));
 
-    public async Task<Movie> CreateMovie(CineasteDbContext dbContext)
+    public async Task<Movie> CreateMovie(CineasteDbContext dbContext) =>
+        await this.CreateMovie(dbContext, await this.GetMovieKind(dbContext));
+
+    public async Task<Movie> CreateMovie(CineasteDbContext dbContext, MovieKind kind)
     {
         var list = await this.GetList(dbContext);
-        var kind = await this.GetMovieKind(dbContext);
 
         var movie = new Movie(Id.Create<Movie>(), this.CreateTitles(), 2000, true, true, kind);
         list.AddMovie(movie);
@@ -109,10 +111,18 @@ public sealed class DataFixture : IAsyncLifetime
         CineasteDbContext dbContext,
         int numSeasons = 2,
         int numParts = 1,
+        int numSpecialEpisodes = 1) =>
+        await this.CreateSeries(
+            dbContext, await this.GetSeriesKind(dbContext), numSeasons, numParts, numSpecialEpisodes);
+
+    public async Task<Series> CreateSeries(
+        CineasteDbContext dbContext,
+        SeriesKind kind,
+        int numSeasons = 2,
+        int numParts = 1,
         int numSpecialEpisodes = 1)
     {
         var list = await this.GetList(dbContext);
-        var kind = await this.GetSeriesKind(dbContext);
 
         var seasons = Enumerable.Range(1, numSeasons)
             .Select(num => this.CreateSeason(num * numParts, numParts))
@@ -155,10 +165,12 @@ public sealed class DataFixture : IAsyncLifetime
     public SpecialEpisode CreateSpecialEpisode(int num) =>
         new(Id.Create<SpecialEpisode>(), this.CreateTitles(), Month.January, 2000 + num, false, true, "Test", num);
 
-    public async Task<LimitedSeries> CreateLimitedSeries(CineasteDbContext dbContext)
+    public async Task<LimitedSeries> CreateLimitedSeries(CineasteDbContext dbContext) =>
+        await this.CreateLimitedSeries(dbContext, await this.GetSeriesKind(dbContext));
+
+    public async Task<LimitedSeries> CreateLimitedSeries(CineasteDbContext dbContext, SeriesKind kind)
     {
         var list = await this.GetList(dbContext);
-        var kind = await this.GetSeriesKind(dbContext);
 
         var limitedSeries = new LimitedSeries(
             Id.Create<LimitedSeries>(),
@@ -178,7 +190,33 @@ public sealed class DataFixture : IAsyncLifetime
         return limitedSeries;
     }
 
-    public async Task<Franchise> CreateFranchise(CineasteDbContext dbContext)
+    public async Task<Franchise> CreateFranchise(CineasteDbContext dbContext) =>
+        await this.CreateFranchise(dbContext, await this.GetMovieKind(dbContext));
+
+    public async Task<Franchise> CreateFranchise(CineasteDbContext dbContext, MovieKind movieKind)
+    {
+        var list = await this.GetList(dbContext);
+
+        var franchise = new Franchise(
+            Id.Create<Franchise>(),
+            this.CreateTitles(),
+            movieKind,
+            await this.GetSeriesKind(dbContext),
+            FranchiseKindSource.Movie,
+            showTitles: true,
+            isLooselyConnected: false,
+            continueNumbering: false);
+
+        list.AddFranchise(franchise);
+        list.SortItems();
+
+        dbContext.Franchises.Add(franchise);
+        await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
+
+        return franchise;
+    }
+
+    public async Task<Franchise> CreateFranchise(CineasteDbContext dbContext, SeriesKind seriesKind)
     {
         var list = await this.GetList(dbContext);
 
@@ -186,8 +224,8 @@ public sealed class DataFixture : IAsyncLifetime
             Id.Create<Franchise>(),
             this.CreateTitles(),
             await this.GetMovieKind(dbContext),
-            await this.GetSeriesKind(dbContext),
-            FranchiseKindSource.Movie,
+            seriesKind,
+            FranchiseKindSource.Series,
             showTitles: true,
             isLooselyConnected: false,
             continueNumbering: false);
