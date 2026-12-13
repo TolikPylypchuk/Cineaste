@@ -1,10 +1,12 @@
+using System.Collections.Specialized;
+using System.ComponentModel;
 using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.Localization;
 
 namespace Cineaste.Client.Components.Error;
 
-public sealed partial class ErrorPresenter : ComponentBase
+public sealed partial class ErrorPresenter : ComponentBase, IDisposable
 {
     private bool isTriggerUpdated = false;
     private bool isInitialized = false;
@@ -39,6 +41,7 @@ public sealed partial class ErrorPresenter : ComponentBase
         if (parameters.TryGetValue(nameof(this.Trigger), out object? trigger) && !Equals(trigger, this.Trigger))
         {
             this.isTriggerUpdated = true;
+            this.UnsetTriggerChangedEvents();
         }
 
         if (parameters.TryGetValue(nameof(this.ErrorCode), out string? errorCode) && errorCode != this.ErrorCode)
@@ -68,11 +71,15 @@ public sealed partial class ErrorPresenter : ComponentBase
         if (this.isTriggerUpdated)
         {
             this.UpdateCurrentErrors();
+            this.SetTriggerChangedEvents();
             this.isTriggerUpdated = false;
         }
 
         this.isInitialized = true;
     }
+
+    public void Dispose() =>
+        this.UnsetTriggerChangedEvents();
 
     private void UpdateCurrentErrors()
     {
@@ -82,4 +89,36 @@ public sealed partial class ErrorPresenter : ComponentBase
             this.CurrentErrors = [.. errorCodes.Distinct().Where(errorCode => this.errorCodeRegex.IsMatch(errorCode))];
         }
     }
+
+    private void SetTriggerChangedEvents()
+    {
+        if (this.Trigger is INotifyPropertyChanged propertyChangedTrigger)
+        {
+            propertyChangedTrigger.PropertyChanged += this.OnTriggerPropertyChanged;
+        }
+
+        if (this.Trigger is INotifyCollectionChanged collectionChangedTrigger)
+        {
+            collectionChangedTrigger.CollectionChanged += this.OnTriggerCollectionChanged;
+        }
+    }
+
+    private void UnsetTriggerChangedEvents()
+    {
+        if (this.Trigger is INotifyPropertyChanged propertyChangedTrigger)
+        {
+            propertyChangedTrigger.PropertyChanged -= this.OnTriggerPropertyChanged;
+        }
+
+        if (this.Trigger is INotifyCollectionChanged collectionChangedTrigger)
+        {
+            collectionChangedTrigger.CollectionChanged -= this.OnTriggerCollectionChanged;
+        }
+    }
+
+    private void OnTriggerPropertyChanged(object? sender, PropertyChangedEventArgs e) =>
+        this.UpdateCurrentErrors();
+
+    private void OnTriggerCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) =>
+        this.UpdateCurrentErrors();
 }

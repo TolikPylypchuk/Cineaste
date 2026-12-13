@@ -1,0 +1,21 @@
+.title {
+  font: var(--font-header-medium);
+}
+
+.kinds-container {
+  display: flex;
+  flex-direction: row;
+  gap: var(--s4);
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-block: var(--s2);
+  gap: var(--s2);
+}
+
+.form-actions.hidden {
+  display: none;
+}

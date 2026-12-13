@@ -1,0 +1,39 @@
+@inherits StatefulCineasteForm<
+    ListKindFormModel,
+    ListKindRequest,
+    ListKindModel,
+    ListSettingsPageState>
+
+<div class="container">
+    <div>
+        <MudTextField
+            Value="this.FormModel.Name"
+            ValueChanged="@((string name) => this.OnNameChanged(name))"
+            Label="@this.Loc["ListKindForm.Name"]"
+            Immediate="true"
+        />
+
+        <ErrorPresenter ErrorCode="Kind.Name.*" Trigger="@this.FormModel.Name" />
+    </div>
+
+    <MudColorPicker
+        Text="@this.FormModel.WatchedColor"
+        TextChanged="@(color => this.OnWatchedColorChanged(color))"
+        Label="@this.Loc["ListKindForm.WatchedColor"]"
+        Style="@($"color: {this.FormModel.WatchedColor}")"
+    />
+
+    <MudColorPicker
+        Text="@this.FormModel.NotWatchedColor"
+        TextChanged="@(color => this.OnNotWatchedColorChanged(color))"
+        Label="@this.Loc["ListKindForm.NotWatchedColor"]"
+        Style="@($"color: {this.FormModel.NotWatchedColor}")"
+    />
+
+    <MudColorPicker
+        Text="@this.FormModel.NotReleasedColor"
+        TextChanged="@(color => this.OnNotReleasedColorChanged(color))"
+        Label="@this.Loc["ListKindForm.NotReleasedColor"]"
+        Style="@($"color: {this.FormModel.NotReleasedColor}")"
+    />
+</div>

@@ -36,7 +36,3 @@
   margin-block-start: var(--s3);
   margin-inline: var(--s1);
 }
-
-.section-title {
-  font: var(--font-header-medium);
-}

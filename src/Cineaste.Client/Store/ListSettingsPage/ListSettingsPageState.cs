@@ -12,7 +12,12 @@ public record class ListSettingsPageState
     public ImmutableList<ListKindModel> MovieKinds { get; init; } = [];
     public ImmutableList<ListKindModel> SeriesKinds { get; init; } = [];
 
+    public ListModel ListModel =>
+        new(this.ListId, this.ListConfiguration, this.MovieKinds, this.SeriesKinds);
+
     public ApiCall Fetch { get; init; } = ApiCall.NotStarted();
     public ApiCall FetchCultures { get; init; } = ApiCall.NotStarted();
     public ApiCall UpdateConfiguration { get; init; } = ApiCall.NotStarted();
+    public ApiCall UpdateMovieKinds { get; init; } = ApiCall.NotStarted();
+    public ApiCall UpdateSeriesKinds { get; init; } = ApiCall.NotStarted();
 }

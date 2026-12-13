@@ -1357,6 +1357,42 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string ListKindForm_Name {
+            get {
+                return ResourceManager.GetString("ListKindForm.Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Color for not-released items.
+        /// </summary>
+        public static string ListKindForm_NotReleasedColor {
+            get {
+                return ResourceManager.GetString("ListKindForm.NotReleasedColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Color for not-watched items.
+        /// </summary>
+        public static string ListKindForm_NotWatchedColor {
+            get {
+                return ResourceManager.GetString("ListKindForm.NotWatchedColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Color for watched items.
+        /// </summary>
+        public static string ListKindForm_WatchedColor {
+            get {
+                return ResourceManager.GetString("ListKindForm.WatchedColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to List.
         /// </summary>
         public static string ListNavMenu_List {
@@ -2964,6 +3000,24 @@ namespace Cineaste.Client.Localization {
         public static string Validation_CreateList_Name_TooLong {
             get {
                 return ResourceManager.GetString("Validation.CreateList.Name.TooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The kind name is empty.
+        /// </summary>
+        public static string Validation_Kind_Name_Empty {
+            get {
+                return ResourceManager.GetString("Validation.Kind.Name.Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kinds&apos; names must be unique.
+        /// </summary>
+        public static string Validation_Kinds_Kinds_Overlap {
+            get {
+                return ResourceManager.GetString("Validation.Kinds.Kinds.Overlap", resourceCulture);
             }
         }
         

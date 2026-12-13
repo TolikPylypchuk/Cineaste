@@ -1263,4 +1263,22 @@
   <data name="ListConfigurationForm.Hint.DefaultSeasonOriginalTitle" xml:space="preserve">
     <value>Use the # character as a substitute for the season number</value>
   </data>
+  <data name="ListKindForm.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ListKindForm.WatchedColor" xml:space="preserve">
+    <value>Color for watched items</value>
+  </data>
+  <data name="ListKindForm.NotWatchedColor" xml:space="preserve">
+    <value>Color for not-watched items</value>
+  </data>
+  <data name="ListKindForm.NotReleasedColor" xml:space="preserve">
+    <value>Color for not-released items</value>
+  </data>
+  <data name="Validation.Kinds.Kinds.Overlap" xml:space="preserve">
+    <value>Kinds' names must be unique</value>
+  </data>
+  <data name="Validation.Kind.Name.Empty" xml:space="preserve">
+    <value>The kind name is empty</value>
+  </data>
 </root>

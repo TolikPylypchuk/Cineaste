@@ -32,25 +32,21 @@
         {
             <ListConfigurationForm />
 
-            <MudCard>
-                <MudCardHeader>
-                    <CardHeaderContent>
-                        <h2 class="section-title">@this.Loc["ListSettingsPage.Section.MovieKinds"]</h2>
-                    </CardHeaderContent>
-                </MudCardHeader>
-                <MudCardContent>
-                </MudCardContent>
-            </MudCard>
-            
-            <MudCard>
-                <MudCardHeader>
-                    <CardHeaderContent>
-                        <h2 class="section-title">@this.Loc["ListSettingsPage.Section.SeriesKinds"]</h2>
-                    </CardHeaderContent>
-                </MudCardHeader>
-                <MudCardContent>
-                </MudCardContent>
-            </MudCard>
+            <ListKindsForm
+                TResultAction="UpdateListMovieKindsResultAction"
+                Title="@this.Loc["ListSettingsPage.Section.MovieKinds"]"
+                GetKinds="@(list => list.MovieKinds)"
+                UpdateKindsAction="@(request => new UpdateListMovieKindsAction(request))"
+                ApiCall="this.State.Value.UpdateMovieKinds"
+            />
+
+            <ListKindsForm
+                TResultAction="UpdateListSeriesKindsResultAction"
+                Title="@this.Loc["ListSettingsPage.Section.SeriesKinds"]"
+                GetKinds="@(list => list.SeriesKinds)"
+                UpdateKindsAction="@(request => new UpdateListSeriesKindsAction(request))"
+                ApiCall="this.State.Value.UpdateSeriesKinds"
+            />
         }
     </div>
 </div>

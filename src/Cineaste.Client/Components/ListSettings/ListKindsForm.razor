@@ -1,0 +1,48 @@
+@typeparam TResultAction
+@inherits StatefulCineasteForm<
+    ListKindsFormModel,
+    ListKindsRequest,
+    ListModel,
+    ListSettingsPageState>
+
+<FormParamsProvider For="this">
+    <MudCard>
+        <MudCardHeader>
+            <CardHeaderContent>
+                <h2 class="title">@this.Title</h2>
+            </CardHeaderContent>
+        </MudCardHeader>
+        <MudCardContent>
+            <div class="kinds-container">
+                @foreach (var kind in this.FormModel.Kinds)
+                {
+                    <ListKindForm FormModel="kind" Changed="@(() => { })" />
+                }
+            </div>
+        </MudCardContent>
+
+        <MudCardActions>
+            <div class="@($"form-actions{(this.FormModel.HasChanges ? "" : " hidden")}")">
+                <MudButton
+                    Color="Color.Primary"
+                    Variant="Variant.Filled"
+                    Disabled="@this.IsSaving"
+                    @onclick="@this.Save"
+                >
+                    @this.Loc[this.IsSaving ? "Button.Save.Busy" : "Button.Save"]
+                </MudButton>
+
+                <MudButton
+                    Color="Color.Surface"
+                    Variant="Variant.Filled"
+                    Disabled="@this.IsSaving"
+                    @onclick="@this.Cancel"
+                >
+                    @this.Loc["Button.Cancel"]
+                </MudButton>
+
+                <ErrorPresenter ErrorCode="Kinds.*" Trigger="@this.FormModel" />
+            </div>
+        </MudCardActions>
+    </MudCard>
+</FormParamsProvider>

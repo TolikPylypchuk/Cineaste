@@ -25,10 +25,19 @@ public interface IListApi
 
     [Put("/list/settings/configuration")]
     Task<IApiResponse<ListConfigurationModel>> UpdateListConfiguration([Body] ListConfigurationRequest request);
+
+    [Put("/list/settings/kinds/movies")]
+    Task<IApiResponse<DataModel<ListKindModel>>> UpdateListMovieKinds([Body] ListKindsRequest request);
+
+    [Put("/list/settings/kinds/series")]
+    Task<IApiResponse<DataModel<ListKindModel>>> UpdateListSeriesKinds([Body] ListKindsRequest request);
 }
 
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]
+[JsonSerializable(typeof(DataModel<ListKindModel>))]
+[JsonSerializable(typeof(IEnumerable<ListKindModel>))]
 [JsonSerializable(typeof(IEnumerable<ListKindRequest>))]
+[JsonSerializable(typeof(ImmutableList<ListKindModel>))]
 [JsonSerializable(typeof(ImmutableList<ListKindRequest>))]
 [JsonSerializable(typeof(ImmutableList<TitleModel>))]
 [JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
