@@ -2,7 +2,8 @@ namespace Cineaste.Client.Store.ListSettingsPage;
 
 public sealed record FetchListSettingsAction;
 
-public sealed record FetchListSettingsResultAction(ApiResult<ListModel> Result) : ResultAction<ListModel>(Result);
+public sealed record FetchListSettingsResultAction(ApiResult<ListSettingsModel> Result)
+    : ResultAction<ListSettingsModel>(Result);
 
 public static class FetchListSettingsReducers
 {
@@ -15,16 +16,8 @@ public static class FetchListSettingsReducers
         ListSettingsPageState state,
         FetchListSettingsResultAction action) =>
         action.Handle(
-            onSuccess: list =>
-                state with
-                {
-                    ListId = list.Id,
-                    MovieKinds = list.MovieKinds,
-                    SeriesKinds = list.SeriesKinds,
-                    ListConfiguration = list.Config,
-                    Fetch = ApiCall.Success()
-                },
-            onFailure: problem => new() { Fetch = ApiCall.Failure(problem) });
+            onSuccess: list => state with { ListSettingsModel = list, Fetch = ApiCall.Success() },
+            onFailure: problem => state with { Fetch = ApiCall.Failure(problem) });
 }
 
 public sealed class FetchListSettingsEffects(IListApi api)
@@ -32,7 +25,7 @@ public sealed class FetchListSettingsEffects(IListApi api)
     [EffectMethod(typeof(FetchListSettingsAction))]
     public async Task HandleFetchListSettingsAction(IDispatcher dispatcher)
     {
-        var result = await api.GetList().ToApiResultAsync();
+        var result = await api.GetListSettings().ToApiResultAsync();
         dispatcher.Dispatch(new FetchListSettingsResultAction(result));
     }
 }

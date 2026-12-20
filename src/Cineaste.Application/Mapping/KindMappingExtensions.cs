@@ -14,6 +14,16 @@ public static class KindMappingExtensions
                 kind.NotReleasedColor.HexValue,
                 kind is MovieKind ? ListKindTarget.Movie : ListKindTarget.Series);
 
+        public ListKindWithUsageModel ToListKindWithUsageModel(bool used) =>
+            new(
+                kind.Id.Value,
+                kind.Name,
+                kind.WatchedColor.HexValue,
+                kind.NotWatchedColor.HexValue,
+                kind.NotReleasedColor.HexValue,
+                kind is MovieKind ? ListKindTarget.Movie : ListKindTarget.Series,
+                used);
+
         public void Update(Validated<ListKindRequest> request)
         {
             kind.Name = request.Value.Name;

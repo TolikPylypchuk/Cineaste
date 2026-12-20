@@ -42,7 +42,7 @@ public class ListKindsRequestValidatorTests
             .WithErrorCode("Kinds.Kinds.Overlap");
     }
 
-    private ListKindsRequest Request(ImmutableList<ListKindRequest> kinds) =>
+    private ListKindsRequest Request(ImmutableValueList<ListKindRequest> kinds) =>
         new(kinds);
 
     private ListKindRequest Request(

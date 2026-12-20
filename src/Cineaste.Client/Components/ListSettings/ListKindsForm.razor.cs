@@ -10,7 +10,7 @@ public partial class ListKindsForm<TResultAction>
     public string Title { get; set; } = String.Empty;
 
     [Parameter]
-    public Func<ListModel, ImmutableList<ListKindModel>> GetKinds { get; set; } = null!;
+    public Func<ListSettingsModel, ImmutableList<ListKindWithUsageModel>> GetKinds { get; set; } = null!;
 
     [Parameter]
     public Func<ListKindsRequest, UpdateListKindsAction> UpdateKindsAction { get; set; } = null!;
@@ -32,6 +32,9 @@ public partial class ListKindsForm<TResultAction>
         base.OnInitialized();
     }
 
+    private void AddKind() =>
+        this.FormModel.AddKind();
+
     private void Save() =>
         this.WithValidation(request => this.Dispatcher.Dispatch(this.UpdateKindsAction(request)));
 
@@ -42,5 +45,14 @@ public partial class ListKindsForm<TResultAction>
     }
 
     private void SetPropertyValues() =>
-        this.FormModel.CopyFrom(this.State.Value.ListModel);
+        this.FormModel.CopyFrom(this.State.Value.ListSettingsModel);
+
+    private void OnKindMovedPrevious(ListKindFormModel kind) =>
+        this.FormModel.MoveKindUp(kind);
+
+    private void OnKindMovedNext(ListKindFormModel kind) =>
+        this.FormModel.MoveKindDown(kind);
+
+    private void OnKindRemoved(ListKindFormModel kind) =>
+        this.FormModel.RemoveKind(kind);
 }

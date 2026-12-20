@@ -62,10 +62,10 @@ public sealed partial class ErrorPresenter : ComponentBase, IDisposable
 
         if (!this.isInitialized && this.ValidationExecutor is not null)
         {
-            this.ValidationExecutor.ValidationExecuted += (s, e) => this.UpdateCurrentErrors();
-            this.ValidationExecutor.ValidationCleared += (s, e) => this.CurrentErrors = [];
-            this.ValidationExecutor.ValidationSuspended += (s, e) => this.isSuspended = true;
-            this.ValidationExecutor.ValidationResumed += (s, e) => this.isSuspended = false;
+            this.ValidationExecutor.ValidationExecuted += this.OnValidationExecuted;
+            this.ValidationExecutor.ValidationCleared += this.OnValidationCleared;
+            this.ValidationExecutor.ValidationSuspended += this.OnValidationSuspended;
+            this.ValidationExecutor.ValidationResumed += this.OnValidationResumed;
         }
 
         if (this.isTriggerUpdated)
@@ -80,6 +80,30 @@ public sealed partial class ErrorPresenter : ComponentBase, IDisposable
 
     public void Dispose() =>
         this.UnsetTriggerChangedEvents();
+
+    private void OnValidationExecuted(object? sender, EventArgs e)
+    {
+        this.UpdateCurrentErrors();
+        this.StateHasChanged();
+    }
+
+    private void OnValidationCleared(object? sender, EventArgs e)
+    {
+        this.CurrentErrors = [];
+        this.StateHasChanged();
+    }
+
+    private void OnValidationSuspended(object? sender, EventArgs e)
+    {
+        this.isSuspended = true;
+        this.StateHasChanged();
+    }
+
+    private void OnValidationResumed(object? sender, EventArgs e)
+    {
+        this.isSuspended = false;
+        this.StateHasChanged();
+    }
 
     private void UpdateCurrentErrors()
     {

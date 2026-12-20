@@ -63,7 +63,7 @@ public partial class ListConfigurationForm
     private void SetPropertyValues()
     {
         this.FormModel.AllCultures = this.State.Value.AllCultures.ToImmutableDictionary(culture => culture.Id);
-        this.FormModel.CopyFrom(this.State.Value.ListModel?.Config);
+        this.FormModel.CopyFrom(this.State.Value.ListSettingsModel?.Config);
     }
 
     private Task<IEnumerable<SimpleCultureModel>> SearchCultures(string value, CancellationToken token)
@@ -81,5 +81,4 @@ public partial class ListConfigurationForm
 
         return Task.FromResult(result);
     }
-
 }

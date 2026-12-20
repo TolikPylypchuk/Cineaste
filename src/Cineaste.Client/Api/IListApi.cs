@@ -23,23 +23,30 @@ public interface IListApi
     Task<IApiResponse<ListItemModel>> GetListItemByParentFranchise(
         Guid parentFranchiseId, int sequenceNumber);
 
+    [Get("/list/settings")]
+    Task<IApiResponse<ListSettingsModel>> GetListSettings();
+
     [Put("/list/settings/configuration")]
     Task<IApiResponse<ListConfigurationModel>> UpdateListConfiguration([Body] ListConfigurationRequest request);
 
     [Put("/list/settings/kinds/movies")]
-    Task<IApiResponse<DataModel<ListKindModel>>> UpdateListMovieKinds([Body] ListKindsRequest request);
+    Task<IApiResponse<DataModel<ListKindWithUsageModel>>> UpdateListMovieKinds([Body] ListKindsRequest request);
 
     [Put("/list/settings/kinds/series")]
-    Task<IApiResponse<DataModel<ListKindModel>>> UpdateListSeriesKinds([Body] ListKindsRequest request);
+    Task<IApiResponse<DataModel<ListKindWithUsageModel>>> UpdateListSeriesKinds([Body] ListKindsRequest request);
 }
 
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]
 [JsonSerializable(typeof(DataModel<ListKindModel>))]
+[JsonSerializable(typeof(DataModel<ListKindWithUsageModel>))]
 [JsonSerializable(typeof(IEnumerable<ListKindModel>))]
+[JsonSerializable(typeof(IEnumerable<ListKindWithUsageModel>))]
 [JsonSerializable(typeof(IEnumerable<ListKindRequest>))]
 [JsonSerializable(typeof(ImmutableList<ListKindModel>))]
+[JsonSerializable(typeof(ImmutableList<ListKindWithUsageModel>))]
 [JsonSerializable(typeof(ImmutableList<ListKindRequest>))]
 [JsonSerializable(typeof(ImmutableList<TitleModel>))]
+[JsonSerializable(typeof(ImmutableValueList<ListKindRequest>))]
 [JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
 [JsonSerializable(typeof(ListConfigurationModel))]
 [JsonSerializable(typeof(ListConfigurationRequest))]
@@ -50,7 +57,9 @@ public interface IListApi
 [JsonSerializable(typeof(ListKindsRequest))]
 [JsonSerializable(typeof(ListKindModel))]
 [JsonSerializable(typeof(ListKindTarget))]
+[JsonSerializable(typeof(ListKindWithUsageModel))]
 [JsonSerializable(typeof(ListModel))]
+[JsonSerializable(typeof(ListSettingsModel))]
 [JsonSerializable(typeof(ListSortOrder))]
 [JsonSerializable(typeof(OffsettableDataModel<ListItemModel>))]
 [JsonSerializable(typeof(OffsetMetadata))]

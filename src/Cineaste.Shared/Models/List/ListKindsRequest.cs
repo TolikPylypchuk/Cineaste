@@ -2,7 +2,7 @@ using Cineaste.Shared.Validation.List;
 
 namespace Cineaste.Shared.Models.List;
 
-public sealed record ListKindsRequest(ImmutableList<ListKindRequest> Kinds) : IValidatable<ListKindsRequest>
+public sealed record ListKindsRequest(ImmutableValueList<ListKindRequest> Kinds) : IValidatable<ListKindsRequest>
 {
     public static IValidator<ListKindsRequest> Validator { get; } = new ListKindsRequestValidator();
 }

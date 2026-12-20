@@ -8,27 +8,18 @@ public partial class ListKindForm
     [Parameter]
     public EventCallback Changed { get; set; }
 
-    public async Task OnNameChanged(string name)
+    [Parameter]
+    public EventCallback MovedPrevious { get; set; }
+
+    [Parameter]
+    public EventCallback MovedNext { get; set; }
+
+    [Parameter]
+    public EventCallback Removed { get; set; }
+
+    private async Task OnNameChanged(string name)
     {
         this.FormModel.Name = name;
-        await this.Changed.InvokeAsync();
-    }
-
-    public async Task OnWatchedColorChanged(string color)
-    {
-        this.FormModel.WatchedColor = color;
-        await this.Changed.InvokeAsync();
-    }
-
-    public async Task OnNotWatchedColorChanged(string color)
-    {
-        this.FormModel.NotWatchedColor = color;
-        await this.Changed.InvokeAsync();
-    }
-
-    public async Task OnNotReleasedColorChanged(string color)
-    {
-        this.FormModel.NotReleasedColor = color;
         await this.Changed.InvokeAsync();
     }
 }

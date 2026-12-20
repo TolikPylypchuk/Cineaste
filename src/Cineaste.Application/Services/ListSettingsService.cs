@@ -4,6 +4,22 @@ public sealed partial class ListSettingsService(CineasteDbContext dbContext, ILo
 {
     private readonly CineasteDbContext dbContext = dbContext;
 
+    public async Task<ListSettingsModel> GetListSettings(Id<CineasteList> listId, CancellationToken token)
+    {
+        this.LogGetListSettings(listId);
+
+        var list = await this.dbContext.Lists
+            .Include(list => list.Configuration)
+            .Include(list => list.MovieKinds)
+            .Include(list => list.SeriesKinds)
+            .AsSplitQuery()
+            .AsNoTracking()
+            .SingleOrDefaultAsync(list => list.Id == listId, token)
+            ?? throw new ListNotFoundException(listId);
+
+        return list.ToListSettingsModel(await this.GetUsedKindIds(list, token));
+    }
+
     public async Task<ListConfigurationModel> UpdateListConfiguration(
         Id<CineasteList> listId,
         Validated<ListConfigurationRequest> request,
@@ -23,14 +39,14 @@ public sealed partial class ListSettingsService(CineasteDbContext dbContext, ILo
         return list.Configuration.ToListConfigurationModel();
     }
 
-    public async Task<ImmutableList<ListKindModel>> UpdateListMovieKinds(
+    public async Task<ImmutableList<ListKindWithUsageModel>> UpdateListMovieKinds(
         Id<CineasteList> listId,
         Validated<ListKindsRequest> request,
         CancellationToken token)
     {
         this.LogUpdateMovieKinds(listId);
 
-        var list = await this.GetListForMovieKinds(listId, token);
+        var list = await this.GetListForKinds(listId, token);
 
         var allKinds = list.MovieKinds.ToImmutableDictionary(kind => kind.Id);
 
@@ -56,17 +72,21 @@ public sealed partial class ListSettingsService(CineasteDbContext dbContext, ILo
         this.dbContext.MovieKinds.RemoveRange(deletedKinds);
         await this.dbContext.SaveChangesAsync(token);
 
-        return [.. list.MovieKinds.Select(kind => kind.ToListKindModel())];
+        var usedKindIds = await this.GetUsedMovieKindIds(list, token);
+
+        return list.MovieKinds
+            .Select(kind => kind.ToListKindWithUsageModel(usedKindIds.Contains(kind.Id)))
+            .ToImmutableList();
     }
 
-    public async Task<ImmutableList<ListKindModel>> UpdateListSeriesKinds(
+    public async Task<ImmutableList<ListKindWithUsageModel>> UpdateListSeriesKinds(
         Id<CineasteList> listId,
         Validated<ListKindsRequest> request,
         CancellationToken token)
     {
         this.LogUpdateSeriesKinds(listId);
 
-        var list = await this.GetListForSeriesKinds(listId, token);
+        var list = await this.GetListForKinds(listId, token);
 
         var allKinds = list.SeriesKinds.ToImmutableDictionary(kind => kind.Id);
 
@@ -92,18 +112,59 @@ public sealed partial class ListSettingsService(CineasteDbContext dbContext, ILo
         this.dbContext.SeriesKinds.RemoveRange(deletedKinds);
         await this.dbContext.SaveChangesAsync(token);
 
-        return [.. list.SeriesKinds.Select(kind => kind.ToListKindModel())];
+        var usedKindIds = await this.GetUsedSeriesKindIds(list, token);
+
+        return list.SeriesKinds
+            .Select(kind => kind.ToListKindWithUsageModel(usedKindIds.Contains(kind.Id)))
+            .ToImmutableList();
     }
 
-    private async Task<CineasteList> GetListForMovieKinds(Id<CineasteList> listId, CancellationToken token) =>
+    private async Task<HashSet<Id<MovieKind>>> GetUsedMovieKindIds(
+        CineasteList list,
+        CancellationToken token) =>
+        await this.dbContext.Movies
+            .Where(movie => movie.ListItem!.List.Id == list.Id)
+            .Select(movie => movie.Kind.Id)
+            .Distinct()
+            .ToHashSetAsync(token);
+
+    private async Task<HashSet<Id<SeriesKind>>> GetUsedSeriesKindIds(
+        CineasteList list,
+        CancellationToken token) =>
+        await this.dbContext.Series
+            .Where(series => series.ListItem!.List.Id == list.Id)
+            .Select(series => series.Kind.Id)
+            .Distinct()
+            .ToHashSetAsync(token);
+
+    private async Task<ImmutableHashSet<Guid>> GetUsedKindIds(CineasteList list, CancellationToken token)
+    {
+        var movieKindIds = await this.GetUsedMovieKindIds(list, token);
+        var seriesKindIds = await this.GetUsedSeriesKindIds(list, token);
+
+        return movieKindIds.Select(id => id.Value)
+            .Concat(seriesKindIds.Select(id => id.Value))
+            .ToImmutableHashSet();
+    }
+
+    private async Task<CineasteList> GetListForKinds(Id<CineasteList> listId, CancellationToken token) =>
         await this.dbContext.Lists
             .Include(list => list.MovieKinds)
             .Include(list => list.Items)
                 .ThenInclude(item => item.Movie!)
                     .ThenInclude(movie => movie.Kind)
             .Include(list => list.Items)
+                .ThenInclude(item => item.Series!)
+                    .ThenInclude(series => series.Kind)
+            .Include(list => list.Items)
+                .ThenInclude(item => item.LimitedSeries!)
+                    .ThenInclude(limitedSeries => limitedSeries.Kind)
+            .Include(list => list.Items)
                 .ThenInclude(item => item.Franchise!)
                     .ThenInclude(franchise => franchise.MovieKind)
+            .Include(list => list.Items)
+                .ThenInclude(item => item.Franchise!)
+                    .ThenInclude(franchise => franchise.SeriesKind)
             .SingleOrDefaultAsync(list => list.Id == listId, token)
             ?? throw new ListNotFoundException(listId);
 
@@ -189,21 +250,6 @@ public sealed partial class ListSettingsService(CineasteDbContext dbContext, ILo
         }
     }
 
-    private async Task<CineasteList> GetListForSeriesKinds(Id<CineasteList> listId, CancellationToken token) =>
-        await this.dbContext.Lists
-            .Include(list => list.SeriesKinds)
-            .Include(list => list.Items)
-                .ThenInclude(item => item.Series!)
-                    .ThenInclude(series => series.Kind)
-            .Include(list => list.Items)
-                .ThenInclude(item => item.LimitedSeries!)
-                    .ThenInclude(limitedSeries => limitedSeries.Kind)
-            .Include(list => list.Items)
-                .ThenInclude(item => item.Franchise!)
-                    .ThenInclude(franchise => franchise.MovieKind)
-            .SingleOrDefaultAsync(list => list.Id == listId, token)
-            ?? throw new ListNotFoundException(listId);
-
     private void EnsureSeriesKindsBelongToList(ListKindsRequest request, IEnumerable<Id<SeriesKind>> listKinds)
     {
         var missingKindIdsToUpdate = request.Kinds
@@ -285,6 +331,9 @@ public sealed partial class ListSettingsService(CineasteDbContext dbContext, ILo
             franchise.SeriesKind = list.SeriesKinds.First();
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Getting settings for list {ListId}")]
+    private partial void LogGetListSettings(Id<CineasteList> listId);
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Updating list {ListId} configuration")]
     private partial void LogUpdateListConfiguration(Id<CineasteList> listId);

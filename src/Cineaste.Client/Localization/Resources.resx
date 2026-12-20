@@ -1281,4 +1281,13 @@
   <data name="Validation.Kind.Name.Empty" xml:space="preserve">
     <value>The kind name is empty</value>
   </data>
+  <data name="ListKindsForm.AddKind" xml:space="preserve">
+    <value>Add kind</value>
+  </data>
+  <data name="ListKindForm.MovePrevious" xml:space="preserve">
+    <value>Move to previous position</value>
+  </data>
+  <data name="ListKindForm.MoveNext" xml:space="preserve">
+    <value>Move to next position</value>
+  </data>
 </root>

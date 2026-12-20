@@ -2,21 +2,36 @@
 @inherits StatefulCineasteForm<
     ListKindsFormModel,
     ListKindsRequest,
-    ListModel,
+    ListSettingsModel,
     ListSettingsPageState>
 
 <FormParamsProvider For="this">
     <MudCard>
         <MudCardHeader>
             <CardHeaderContent>
-                <h2 class="title">@this.Title</h2>
+                <div class="header-panel">
+                    <h2 class="title">@this.Title</h2>
+
+                    <MudIconButton
+                        Icon="@Icons.Material.Filled.Add"
+                        OnClick="this.AddKind"
+                        aria-label="@this.Loc["ListKindsForm.AddKind"]"
+                    />
+                </div>
             </CardHeaderContent>
         </MudCardHeader>
+
         <MudCardContent>
             <div class="kinds-container">
                 @foreach (var kind in this.FormModel.Kinds)
                 {
-                    <ListKindForm FormModel="kind" Changed="@(() => { })" />
+                    <ListKindForm
+                        FormModel="kind"
+                        Changed="@(() => { })"
+                        MovedPrevious="@(() => this.OnKindMovedPrevious(kind))"
+                        MovedNext="@(() => this.OnKindMovedNext(kind))"
+                        Removed="@(() => this.OnKindRemoved(kind))"
+                    />
                 }
             </div>
         </MudCardContent>

@@ -1,39 +1,73 @@
 @inherits StatefulCineasteForm<
     ListKindFormModel,
     ListKindRequest,
-    ListKindModel,
+    ListKindWithUsageModel,
     ListSettingsPageState>
 
-<div class="container">
-    <div>
-        <MudTextField
-            Value="this.FormModel.Name"
-            ValueChanged="@((string name) => this.OnNameChanged(name))"
-            Label="@this.Loc["ListKindForm.Name"]"
-            Immediate="true"
+<FormParamsProvider For="this">
+    <div class="container">
+        <div>
+            <MudTextField
+                Value="this.FormModel.Name"
+                ValueChanged="@((string name) => this.OnNameChanged(name))"
+                Label="@this.Loc["ListKindForm.Name"]"
+                Immediate="true"
+            />
+
+            <ErrorPresenter ErrorCode="Kind.Name.*" Trigger="@this.FormModel.Name" />
+        </div>
+
+        <MudColorPicker
+            @bind-Text="this.FormModel.WatchedColor"
+            ValueChanged="this.Changed"
+            Editable="true"
+            ShowAlpha="false"
+            Label="@this.Loc["ListKindForm.WatchedColor"]"
+            Style="@($"color: {this.FormModel.WatchedColor}")"
         />
 
-        <ErrorPresenter ErrorCode="Kind.Name.*" Trigger="@this.FormModel.Name" />
+        <MudColorPicker
+            @bind-Text="this.FormModel.NotWatchedColor"
+            ValueChanged="this.Changed"
+            Editable="true"
+            ShowAlpha="false"
+            Label="@this.Loc["ListKindForm.NotWatchedColor"]"
+            Style="@($"color: {this.FormModel.NotWatchedColor}")"
+        />
+
+        <MudColorPicker
+            @bind-Text="this.FormModel.NotReleasedColor"
+            ValueChanged="this.Changed"
+            Editable="true"
+            ShowAlpha="false"
+            Label="@this.Loc["ListKindForm.NotReleasedColor"]"
+            Style="@($"color: {this.FormModel.NotReleasedColor}")"
+        />
+
+        <div class="actions-panel">
+            <MudIconButton
+                Icon="@Icons.Material.Filled.KeyboardArrowLeft"
+                Size="Size.Small"
+                Disabled="this.FormModel.IsFirst"
+                @onclick="this.MovedPrevious"
+                aria-label="@this.Loc["ListKindForm.MovePrevious"]"
+            />
+
+            <MudIconButton
+                Icon="@Icons.Material.Filled.KeyboardArrowRight"
+                Size="Size.Small"
+                Disabled="this.FormModel.IsLast"
+                @onclick="this.MovedNext"
+                aria-label="@this.Loc["ListKindForm.MoveNext"]"
+            />
+
+            <MudIconButton
+                Icon="@Icons.Material.Filled.Close"
+                Size="Size.Small"
+                Disabled="this.FormModel.IsUsed"
+                @onclick="this.Removed"
+                aria-label="@this.Loc["AriaLabel.Remove"]"
+            />
+        </div>
     </div>
-
-    <MudColorPicker
-        Text="@this.FormModel.WatchedColor"
-        TextChanged="@(color => this.OnWatchedColorChanged(color))"
-        Label="@this.Loc["ListKindForm.WatchedColor"]"
-        Style="@($"color: {this.FormModel.WatchedColor}")"
-    />
-
-    <MudColorPicker
-        Text="@this.FormModel.NotWatchedColor"
-        TextChanged="@(color => this.OnNotWatchedColorChanged(color))"
-        Label="@this.Loc["ListKindForm.NotWatchedColor"]"
-        Style="@($"color: {this.FormModel.NotWatchedColor}")"
-    />
-
-    <MudColorPicker
-        Text="@this.FormModel.NotReleasedColor"
-        TextChanged="@(color => this.OnNotReleasedColorChanged(color))"
-        Label="@this.Loc["ListKindForm.NotReleasedColor"]"
-        Style="@($"color: {this.FormModel.NotReleasedColor}")"
-    />
-</div>
+</FormParamsProvider>

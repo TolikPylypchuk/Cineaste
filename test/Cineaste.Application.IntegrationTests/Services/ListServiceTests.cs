@@ -30,6 +30,30 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         Assert.Equal(list.Configuration.Culture.ToString(), model.Config.Culture);
         Assert.Equal(list.Configuration.DefaultSeasonTitle, model.Config.DefaultSeasonTitle);
         Assert.Equal(list.Configuration.DefaultSeasonOriginalTitle, model.Config.DefaultSeasonOriginalTitle);
+
+        Assert.Equal(list.MovieKinds.Count, model.MovieKinds.Count);
+
+        foreach (var (kind, kindModel) in list.MovieKinds.OrderBy(kind => kind.SequenceNumber).Zip(model.MovieKinds))
+        {
+            Assert.Equal(kind.Id.Value, kindModel.Id);
+            Assert.Equal(kind.Name, kindModel.Name);
+            Assert.Equal(kind.WatchedColor.HexValue, kindModel.WatchedColor);
+            Assert.Equal(kind.NotWatchedColor.HexValue, kindModel.NotWatchedColor);
+            Assert.Equal(kind.NotReleasedColor.HexValue, kindModel.NotReleasedColor);
+            Assert.Equal(ListKindTarget.Movie, kindModel.Target);
+        }
+
+        Assert.Equal(list.SeriesKinds.Count, model.SeriesKinds.Count);
+
+        foreach (var (kind, kindModel) in list.SeriesKinds.OrderBy(kind => kind.SequenceNumber).Zip(model.SeriesKinds))
+        {
+            Assert.Equal(kind.Id.Value, kindModel.Id);
+            Assert.Equal(kind.Name, kindModel.Name);
+            Assert.Equal(kind.WatchedColor.HexValue, kindModel.WatchedColor);
+            Assert.Equal(kind.NotWatchedColor.HexValue, kindModel.NotWatchedColor);
+            Assert.Equal(kind.NotReleasedColor.HexValue, kindModel.NotReleasedColor);
+            Assert.Equal(ListKindTarget.Series, kindModel.Target);
+        }
     }
 
     [Fact(DisplayName = "GetList should throw if the list is not found")]

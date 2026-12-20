@@ -1,9 +1,11 @@
 // Based on this GitHub Gist: https://gist.github.com/jhgbrt/4bf2cf7e5c077f7326c8b82160a9c59a
 
 using System.Collections;
+using System.Runtime.CompilerServices;
 
 namespace Cineaste.Shared.Collections;
 
+[CollectionBuilder(typeof(ImmutableValueList), nameof(ImmutableValueList.Create))]
 public sealed class ImmutableValueList<T>(IImmutableList<T> list) : IImmutableList<T>, IEquatable<IImmutableList<T>>
 {
     private readonly IImmutableList<T> list = list;
@@ -11,6 +13,10 @@ public sealed class ImmutableValueList<T>(IImmutableList<T> list) : IImmutableLi
     public T this[int index] => list[index];
 
     public int Count => list.Count;
+
+    public ImmutableValueList(params ReadOnlySpan<T> values)
+        : this(ImmutableList.Create(values))
+    { }
 
     public IImmutableList<T> Add(T value) =>
         list.Add(value).AsValue();
@@ -55,7 +61,7 @@ public sealed class ImmutableValueList<T>(IImmutableList<T> list) : IImmutableLi
         list.Replace(oldValue, newValue, equalityComparer).AsValue();
 
     public IImmutableList<T> SetItem(int index, T value) =>
-        list.SetItem(index, value);
+        list.SetItem(index, value).AsValue();
 
     public override bool Equals(object? obj) =>
         obj is IImmutableList<T> list && this.Equals(list);
@@ -67,7 +73,7 @@ public sealed class ImmutableValueList<T>(IImmutableList<T> list) : IImmutableLi
     {
         unchecked
         {
-            return this.Aggregate(19, (h, i) => h * 19 + i?.GetHashCode() ?? 0);
+            return this.Aggregate(19, (h, i) => h * 19 + (i?.GetHashCode() ?? 0));
         }
     }
 
@@ -77,6 +83,9 @@ public sealed class ImmutableValueList<T>(IImmutableList<T> list) : IImmutableLi
 
 public static class ImmutableValueList
 {
+    public static ImmutableValueList<T> Create<T>(params ReadOnlySpan<T> values) =>
+        new(values);
+
     extension<T>(IImmutableList<T> list)
     {
         public ImmutableValueList<T> AsValue() =>

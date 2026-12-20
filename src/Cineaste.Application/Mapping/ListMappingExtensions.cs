@@ -8,8 +8,19 @@ public static class ListMappingExtensions
             new(
                 list.Id.Value,
                 list.Configuration.ToConfigurationModel(),
-                [.. list.MovieKinds.Select(kind => kind.ToListKindModel())],
-                [.. list.SeriesKinds.Select(kind => kind.ToListKindModel())]);
+                list.MovieKinds.Select(kind => kind.ToListKindModel()).ToImmutableList(),
+                list.SeriesKinds.Select(kind => kind.ToListKindModel()).ToImmutableList());
+
+        public ListSettingsModel ToListSettingsModel(IReadOnlySet<Guid> usedKindIds) =>
+            new(
+                list.Id.Value,
+                list.Configuration.ToConfigurationModel(),
+                list.MovieKinds
+                    .Select(kind => kind.ToListKindWithUsageModel(usedKindIds.Contains(kind.Id.Value)))
+                    .ToImmutableList(),
+                list.SeriesKinds
+                    .Select(kind => kind.ToListKindWithUsageModel(usedKindIds.Contains(kind.Id.Value)))
+                    .ToImmutableList());
     }
 
     extension(ListConfiguration config)

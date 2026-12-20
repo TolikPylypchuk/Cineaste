@@ -41,6 +41,11 @@ public static class ListEndpoints
                 .WithName(nameof(GetListItemByParentFranchise))
                 .WithSummary("Get list item by parent franchise and sequence number");
 
+            list.MapGet("/settings", GetListSettings)
+                .ProducesListNotFoundProblem()
+                .WithName(nameof(GetListSettings))
+                .WithSummary("Get list settings");
+
             list.MapPut("/settings/configuration", UpdateListConfiguration)
                 .ProducesListNotFoundProblem()
                 .ProducesListConfigurationRequestValidationProblem()
@@ -99,6 +104,12 @@ public static class ListEndpoints
         TypedResults.Ok(await listService.GetListItemByParentFranchise(
             principal.ListId, Id.For<Franchise>(parentFranchiseId), sequenceNumber, token));
 
+    public static async Task<Ok<ListSettingsModel>> GetListSettings(
+        ListSettingsService listSettingsService,
+        ClaimsPrincipal principal,
+        CancellationToken token) =>
+        TypedResults.Ok(await listSettingsService.GetListSettings(principal.ListId, token));
+
     public static async Task<Ok<ListConfigurationModel>> UpdateListConfiguration(
         ListConfigurationRequest request,
         ListSettingsService listSettingsService,
@@ -107,19 +118,19 @@ public static class ListEndpoints
         TypedResults.Ok(await listSettingsService.UpdateListConfiguration(
             principal.ListId, request.Validated(), token));
 
-    public static async Task<Ok<DataModel<ListKindModel>>> UpdateListMovieKinds(
+    public static async Task<Ok<DataModel<ListKindWithUsageModel>>> UpdateListMovieKinds(
         ListKindsRequest request,
         ListSettingsService listSettingsService,
         ClaimsPrincipal principal,
         CancellationToken token) =>
-        TypedResults.Ok(new DataModel<ListKindModel>(await listSettingsService.UpdateListMovieKinds(
+        TypedResults.Ok(DataModel.Create(await listSettingsService.UpdateListMovieKinds(
             principal.ListId, request.Validated(), token)));
 
-    public static async Task<Ok<DataModel<ListKindModel>>> UpdateListSeriesKinds(
+    public static async Task<Ok<DataModel<ListKindWithUsageModel>>> UpdateListSeriesKinds(
         ListKindsRequest request,
         ListSettingsService listSettingsService,
         ClaimsPrincipal principal,
         CancellationToken token) =>
-        TypedResults.Ok(new DataModel<ListKindModel>(await listSettingsService.UpdateListSeriesKinds(
+        TypedResults.Ok(DataModel.Create(await listSettingsService.UpdateListSeriesKinds(
             principal.ListId, request.Validated(), token)));
 }

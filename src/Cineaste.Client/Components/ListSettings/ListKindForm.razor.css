@@ -1,5 +1,18 @@
 .container {
+  min-width: 200px;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   gap: var(--s2);
+}
+
+.actions-panel {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+
+::deep .invisible {
+  display: none;
 }

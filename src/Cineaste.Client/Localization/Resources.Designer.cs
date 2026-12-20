@@ -1357,6 +1357,24 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Move to next position.
+        /// </summary>
+        public static string ListKindForm_MoveNext {
+            get {
+                return ResourceManager.GetString("ListKindForm.MoveNext", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move to previous position.
+        /// </summary>
+        public static string ListKindForm_MovePrevious {
+            get {
+                return ResourceManager.GetString("ListKindForm.MovePrevious", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
         public static string ListKindForm_Name {
@@ -1389,6 +1407,15 @@ namespace Cineaste.Client.Localization {
         public static string ListKindForm_WatchedColor {
             get {
                 return ResourceManager.GetString("ListKindForm.WatchedColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add kind.
+        /// </summary>
+        public static string ListKindsForm_AddKind {
+            get {
+                return ResourceManager.GetString("ListKindsForm.AddKind", resourceCulture);
             }
         }
         

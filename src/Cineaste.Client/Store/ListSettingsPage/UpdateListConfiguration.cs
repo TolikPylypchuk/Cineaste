@@ -16,8 +16,13 @@ public static class UpdateListConfigurationReducers
         ListSettingsPageState state,
         UpdateListConfigurationResultAction action) =>
         action.Handle(
-            onSuccess: config => state with { ListConfiguration = config, UpdateConfiguration = ApiCall.Success() },
-            onFailure: problem => new() { UpdateConfiguration = ApiCall.Failure(problem) });
+            onSuccess: config =>
+                state with
+                {
+                    ListSettingsModel = state.ListSettingsModel with { Config = config },
+                    UpdateConfiguration = ApiCall.Success()
+                },
+            onFailure: problem => state with { UpdateConfiguration = ApiCall.Failure(problem) });
 }
 
 public sealed class UpdateListConfigurationEffects(IListApi api)

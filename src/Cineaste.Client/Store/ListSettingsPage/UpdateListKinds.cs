@@ -6,13 +6,13 @@ public sealed record UpdateListMovieKindsAction(ListKindsRequest Request) : Upda
 
 public sealed record UpdateListSeriesKindsAction(ListKindsRequest Request) : UpdateListKindsAction(Request);
 
-public closed record UpdateListKindsResultAction(ApiResult<DataModel<ListKindModel>> Result)
-    : ResultAction<DataModel<ListKindModel>>(Result);
+public closed record UpdateListKindsResultAction(ApiResult<DataModel<ListKindWithUsageModel>> Result)
+    : ResultAction<DataModel<ListKindWithUsageModel>>(Result);
 
-public sealed record UpdateListMovieKindsResultAction(ApiResult<DataModel<ListKindModel>> Result)
+public sealed record UpdateListMovieKindsResultAction(ApiResult<DataModel<ListKindWithUsageModel>> Result)
     : UpdateListKindsResultAction(Result);
 
-public sealed record UpdateListSeriesKindsResultAction(ApiResult<DataModel<ListKindModel>> Result)
+public sealed record UpdateListSeriesKindsResultAction(ApiResult<DataModel<ListKindWithUsageModel>> Result)
     : UpdateListKindsResultAction(Result);
 
 public static class UpdateListKindsReducers
@@ -30,16 +30,26 @@ public static class UpdateListKindsReducers
         ListSettingsPageState state,
         UpdateListMovieKindsResultAction action) =>
         action.Handle(
-            onSuccess: kinds => state with { MovieKinds = kinds.Items, UpdateMovieKinds = ApiCall.Success() },
-            onFailure: problem => new() { UpdateMovieKinds = ApiCall.Failure(problem) });
+            onSuccess: kinds =>
+                state with
+                {
+                    ListSettingsModel = state.ListSettingsModel with { MovieKinds = kinds.Items },
+                    UpdateMovieKinds = ApiCall.Success()
+                },
+            onFailure: problem => state with { UpdateMovieKinds = ApiCall.Failure(problem) });
 
     [ReducerMethod]
     public static ListSettingsPageState ReduceUpdateListSeriesKindsResultAction(
         ListSettingsPageState state,
         UpdateListMovieKindsResultAction action) =>
         action.Handle(
-            onSuccess: kinds => state with { SeriesKinds = kinds.Items, UpdateSeriesKinds = ApiCall.Success() },
-            onFailure: problem => new() { UpdateSeriesKinds = ApiCall.Failure(problem) });
+            onSuccess: kinds =>
+                state with
+                {
+                    ListSettingsModel = state.ListSettingsModel with { SeriesKinds = kinds.Items },
+                    UpdateSeriesKinds = ApiCall.Success()
+                },
+            onFailure: problem => state with { UpdateSeriesKinds = ApiCall.Failure(problem) });
 }
 
 public sealed class UpdateListKindsEffects(IListApi api)
