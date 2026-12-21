@@ -1,6 +1,6 @@
 # Use Microsoft SQL Server as the Database
 
-**Status:** Implemented
+**Status:** Superseded by [ADR-0016](0016-use-postgresql.md)
 
 **Date:** 2022-07-05
 
