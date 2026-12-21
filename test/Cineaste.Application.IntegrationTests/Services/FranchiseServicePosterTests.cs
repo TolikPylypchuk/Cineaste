@@ -180,69 +180,6 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
             .FetchPoster(request, TestContext.Current.CancellationToken);
     }
 
-    [Fact(DisplayName = "SetFranchisePoster should set the franchise poster from IMDb media")]
-    public async Task SetFranchisePosterImdbMovieMedia()
-    {
-        // Arrange
-
-        var dbContext = this.data.CreateDbContext();
-        var franchiseService = this.CreateFranchiseService(dbContext);
-
-        var franchise = await this.data.CreateFranchise(dbContext);
-        var poster = await this.data.CreateFranchisePoster(franchise, dbContext);
-
-        var posterData = this.data.CreatePosterContent();
-        var posterContent = await posterData.ReadDataAsync(TestContext.Current.CancellationToken);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-
-        this.data.PosterProvider
-            .FetchPoster(request, TestContext.Current.CancellationToken)
-            .Returns(Task.FromResult(posterData));
-
-        // Act
-
-        var posterHash = await franchiseService.SetFranchisePoster(
-            this.data.ListId, franchise.Id, request, TestContext.Current.CancellationToken);
-
-        // Assert
-
-        Assert.Equal(SHA256.HashData(posterContent.Data), Convert.FromHexString(posterHash.Value));
-
-        Assert.False(dbContext.FranchisePosters.Any(p => p.Id == poster.Id));
-
-        var dbPoster = dbContext.FranchisePosters.FirstOrDefault(p => p.Franchise == franchise);
-
-        Assert.NotNull(dbPoster);
-        Assert.Equal(posterContent.Data, dbPoster.Data);
-        Assert.Equal(posterContent.Type, dbPoster.ContentType);
-    }
-
-    [Fact(DisplayName = "SetFranchisePoster from IMDb media should throw if the franchise isn't found")]
-    public async Task SetFranchisePosterImdbMediaFranchiseNotFound()
-    {
-        // Arrange
-
-        var dbContext = this.data.CreateDbContext();
-        var franchiseService = this.CreateFranchiseService(dbContext);
-
-        var dummyId = Id.Create<Franchise>();
-        var posterData = this.data.CreatePosterContent();
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-
-        // Act + Assert
-
-        var exception = await Assert.ThrowsAsync<FranchiseNotFoundException>(() =>
-            franchiseService.SetFranchisePoster(this.data.ListId, dummyId, request, TestContext.Current.CancellationToken));
-
-        Assert.Equal(dummyId, exception.FranchiseId);
-
-        await this.data.PosterProvider
-            .DidNotReceive()
-            .FetchPoster(request, TestContext.Current.CancellationToken);
-    }
-
     [Fact(DisplayName = "RemoveFranchisePoster should remove the franchise poster")]
     public async Task RemoveFranchisePoster()
     {

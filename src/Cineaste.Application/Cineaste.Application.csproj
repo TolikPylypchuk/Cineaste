@@ -1,10 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <PackageReference Include="AngleSharp" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Cineaste.Core\Cineaste.Core.csproj" />
     <ProjectReference Include="..\Cineaste.Identity\Cineaste.Identity.csproj" />
     <ProjectReference Include="..\Cineaste.Persistence\Cineaste.Persistence.csproj" />

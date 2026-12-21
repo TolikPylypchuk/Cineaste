@@ -183,9 +183,6 @@
   <data name="/problem/poster/fetch" xml:space="preserve">
     <value>Unsuccessful response when fetching a poster</value>
   </data>
-  <data name="/problem/poster/imdb-media/image/not-found" xml:space="preserve">
-    <value>The image URL is not found in the IMDb media page</value>
-  </data>
   <data name="/problem/poster/length/missing" xml:space="preserve">
     <value>Missing poster content length</value>
   </data>

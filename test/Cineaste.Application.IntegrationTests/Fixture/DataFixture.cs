@@ -17,11 +17,6 @@ public sealed class DataFixture : IAsyncLifetime
 
     public const string PosterType = "image/jpeg";
 
-    public const string ImdbMediaId = "rm12345678";
-    public const string ImdbImageSelector = $"img[data-image-id=\"{ImdbMediaId}-curr\"]";
-    public const string Img = "img";
-    public const string Src = "src";
-
     private readonly DbFixture db;
 
     private readonly CineasteList list;
@@ -329,7 +324,4 @@ public sealed class DataFixture : IAsyncLifetime
 
     public Validated<PosterUrlRequest> CreatePosterUrlRequest() =>
         new PosterUrlRequest("https://tolik.io").Validated();
-
-    public Validated<PosterImdbMediaRequest> CreatePosterImdbMediaRequest() =>
-        new PosterImdbMediaRequest($"https://tolik.io/{ImdbMediaId}").Validated();
 }

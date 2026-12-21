@@ -179,69 +179,6 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
             .FetchPoster(request, TestContext.Current.CancellationToken);
     }
 
-    [Fact(DisplayName = "SetMoviePoster should set the movie poster from IMDb media")]
-    public async Task SetMoviePosterImdbMovieMedia()
-    {
-        // Arrange
-
-        var dbContext = this.data.CreateDbContext();
-        var movieService = this.CreateMovieService(dbContext);
-
-        var movie = await this.data.CreateMovie(dbContext);
-        var poster = await this.data.CreateMoviePoster(movie, dbContext);
-
-        var posterData = this.data.CreatePosterContent();
-        var posterContent = await posterData.ReadDataAsync(TestContext.Current.CancellationToken);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-
-        this.data.PosterProvider
-            .FetchPoster(request, TestContext.Current.CancellationToken)
-            .Returns(Task.FromResult(posterData));
-
-        // Act
-
-        var posterHash = await movieService.SetMoviePoster(
-            this.data.ListId, movie.Id, request, TestContext.Current.CancellationToken);
-
-        // Assert
-
-        Assert.Equal(SHA256.HashData(posterContent.Data), Convert.FromHexString(posterHash.Value));
-
-        Assert.False(dbContext.MoviePosters.Any(p => p.Id == poster.Id));
-
-        var dbPoster = dbContext.MoviePosters.FirstOrDefault(p => p.Movie == movie);
-
-        Assert.NotNull(dbPoster);
-        Assert.Equal(posterContent.Data, dbPoster.Data);
-        Assert.Equal(posterContent.Type, dbPoster.ContentType);
-    }
-
-    [Fact(DisplayName = "SetMoviePoster from IMDb media should throw if the movie isn't found")]
-    public async Task SetMoviePosterImdbMediaMovieNotFound()
-    {
-        // Arrange
-
-        var dbContext = this.data.CreateDbContext();
-        var movieService = this.CreateMovieService(dbContext);
-
-        var dummyId = Id.Create<Movie>();
-        var posterData = this.data.CreatePosterContent();
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-
-        // Act + Assert
-
-        var exception = await Assert.ThrowsAsync<MovieNotFoundException>(() =>
-            movieService.SetMoviePoster(this.data.ListId, dummyId, request, TestContext.Current.CancellationToken));
-
-        Assert.Equal(dummyId, exception.MovieId);
-
-        await this.data.PosterProvider
-            .DidNotReceive()
-            .FetchPoster(request, TestContext.Current.CancellationToken);
-    }
-
     [Fact(DisplayName = "RemoveMoviePoster should remove the movie poster")]
     public async Task RemoveMoviePoster()
     {

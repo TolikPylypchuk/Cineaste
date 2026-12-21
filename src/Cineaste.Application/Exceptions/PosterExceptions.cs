@@ -36,9 +36,3 @@ public sealed class NoPosterContentLengthException(string url, Exception? innerE
 {
     public string Url { get; } = url;
 }
-
-public sealed class ImdbMediaImageNotFoundException(string url, Exception? innerException = null)
-    : PosterException("The image URL is not found in the IMDb media page", innerException)
-{
-    public string Url { get; } = url;
-}

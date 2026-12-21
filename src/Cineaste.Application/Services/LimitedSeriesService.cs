@@ -189,14 +189,6 @@ public sealed partial class LimitedSeriesService(
         this.SetLimitedSeriesPoster(
             listId, limitedSeriesId, () => this.posterProvider.FetchPoster(request, token), token);
 
-    public Task<PosterHash> SetLimitedSeriesPoster(
-        Id<CineasteList> listId,
-        Id<LimitedSeries> limitedSeriesId,
-        Validated<PosterImdbMediaRequest> request,
-        CancellationToken token) =>
-        this.SetLimitedSeriesPoster(
-            listId, limitedSeriesId, () => this.posterProvider.FetchPoster(request, token), token);
-
     public async Task RemoveLimitedSeriesPoster(
         Id<CineasteList> listId, Id<LimitedSeries> limitedSeriesId, CancellationToken token)
     {

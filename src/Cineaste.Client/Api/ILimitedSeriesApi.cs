@@ -26,7 +26,7 @@ public interface ILimitedSeriesApi
     public Task<IApiResponse> SetLimitedSeriesPoster(Guid id, StreamPart file);
 
     [Put("/limited-series/{id}/poster")]
-    public Task<IApiResponse> SetLimitedSeriesPoster(Guid id, [Body] PosterRequestBase request);
+    public Task<IApiResponse> SetLimitedSeriesPoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/limited-series/{id}/poster")]
     public Task<IApiResponse> RemoveLimitedSeriesPoster(Guid id);
@@ -39,7 +39,7 @@ public interface ILimitedSeriesApi
 [JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
 [JsonSerializable(typeof(LimitedSeriesModel))]
 [JsonSerializable(typeof(LimitedSeriesRequest))]
-[JsonSerializable(typeof(PosterRequestBase))]
+[JsonSerializable(typeof(PosterUrlRequest))]
 [JsonSerializable(typeof(ReleasePeriodModel))]
 [JsonSerializable(typeof(ReleasePeriodRequest))]
 [JsonSerializable(typeof(SeriesReleaseStatus))]

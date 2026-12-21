@@ -124,14 +124,6 @@ public sealed partial class FranchiseService(
         await this.SetFranchisePoster(
             listId, franchiseId, () => this.posterProvider.FetchPoster(request, token), token);
 
-    public async Task<PosterHash> SetFranchisePoster(
-        Id<CineasteList> listId,
-        Id<Franchise> franchiseId,
-        Validated<PosterImdbMediaRequest> request,
-        CancellationToken token) =>
-        await this.SetFranchisePoster(
-            listId, franchiseId, () => this.posterProvider.FetchPoster(request, token), token);
-
     public async Task RemoveFranchisePoster(Id<CineasteList> listId, Id<Franchise> franchiseId, CancellationToken token)
     {
         this.LogRemoveFranchisePoster(franchiseId, listId);
@@ -322,7 +314,7 @@ public sealed partial class FranchiseService(
         var (franchises, missingFranchiseIds) = await this.GetItems<Franchise>(
             request, FranchiseItemType.Franchise, token);
 
-        if (missingMovieIds.Any() || missingSeriesIds.Any() || missingFranchiseIds.Any())
+        if (missingMovieIds.Count != 0 || missingSeriesIds.Count != 0 || missingFranchiseIds.Count != 0)
         {
             throw new FranchiseItemsNotFoundException(missingMovieIds, missingSeriesIds, missingFranchiseIds);
         }

@@ -120,13 +120,6 @@ public sealed partial class MovieService(
         CancellationToken token) =>
         this.SetMoviePoster(listId, movieId, () => this.posterProvider.FetchPoster(request, token), token);
 
-    public Task<PosterHash> SetMoviePoster(
-        Id<CineasteList> listId,
-        Id<Movie> movieId,
-        Validated<PosterImdbMediaRequest> request,
-        CancellationToken token) =>
-        this.SetMoviePoster(listId, movieId, () => this.posterProvider.FetchPoster(request, token), token);
-
     public async Task RemoveMoviePoster(Id<CineasteList> listId, Id<Movie> movieId, CancellationToken token)
     {
         this.LogRemoveMoviePoster(movieId, listId);

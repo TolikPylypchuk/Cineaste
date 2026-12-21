@@ -2,7 +2,7 @@ namespace Cineaste.Client.FormModels;
 
 public enum PosterSelectionMode
 {
-    File, Url, ImdbMediaUrl
+    File, Url
 }
 
 public class PosterDialogModel
@@ -15,10 +15,8 @@ public class PosterDialogModel
     private IBrowserFile? selectedFile;
 
     private string posterUrl = String.Empty;
-    private string imdbMediaUrl = String.Empty;
 
     private PosterUrlRequest? urlRequest;
-    private PosterImdbMediaRequest? imdbMediaRequest;
 
     public PosterSelectionMode SelectionMode
     {
@@ -28,7 +26,6 @@ public class PosterDialogModel
             this.selectionMode = value;
             this.selectedFile = null;
             this.posterUrl = String.Empty;
-            this.imdbMediaUrl = String.Empty;
             this.IsPreviewEnabled = false;
             this.ValidationErrors = [];
         }
@@ -79,36 +76,6 @@ public class PosterDialogModel
         }
     }
 
-    public string ImdbMediaUrl
-    {
-        get => this.imdbMediaUrl;
-        set
-        {
-            this.imdbMediaUrl = value;
-            this.ValidationErrors = [];
-
-            var request = new PosterImdbMediaRequest(value);
-
-            var result = PosterImdbMediaRequest.Validator.Validate(request);
-
-            if (result.IsValid)
-            {
-                this.imdbMediaRequest = request;
-            } else
-            {
-                var errors = this.ValidationErrors.ToBuilder();
-                foreach (var error in result.Errors)
-                {
-                    errors.Add(error.ErrorCode);
-                }
-
-                this.ValidationErrors = errors.ToImmutable();
-
-                this.IsPreviewEnabled = false;
-            }
-        }
-    }
-
     public bool IsPreviewEnabled { get; set; } = false;
 
     public ImmutableHashSet<string> ValidationErrors { get; private set; } = [];
@@ -119,7 +86,6 @@ public class PosterDialogModel
             {
                 PosterSelectionMode.File => this.SelectedFile is not null,
                 PosterSelectionMode.Url => !String.IsNullOrWhiteSpace(this.PosterUrl),
-                PosterSelectionMode.ImdbMediaUrl => !String.IsNullOrWhiteSpace(this.ImdbMediaUrl),
                 _ => false
             };
 
@@ -138,10 +104,6 @@ public class PosterDialogModel
 
             PosterSelectionMode.Url => this.urlRequest is not null
                 ? new PosterRequest(this.urlRequest)
-                : null,
-
-            PosterSelectionMode.ImdbMediaUrl => this.imdbMediaRequest is not null
-                ? new PosterRequest(this.imdbMediaRequest)
                 : null,
 
             _ => null

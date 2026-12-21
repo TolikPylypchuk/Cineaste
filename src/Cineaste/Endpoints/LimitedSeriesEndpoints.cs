@@ -66,7 +66,6 @@ public static class LimitedSeriesEndpoints
                 .WithSummary("Set a poster for a limited series");
 
             limitedSeries.MapPut("/{id}/poster", SetIndirectLimitedSeriesPoster)
-                .ProducesImdbPosterProblems()
                 .ProducesLimitedSeriesNotFoundProblem()
                 .ProducesListNotFoundProblem()
                 .WithName(nameof(SetIndirectLimitedSeriesPoster))
@@ -160,7 +159,7 @@ public static class LimitedSeriesEndpoints
 
     public static async Task<Created> SetIndirectLimitedSeriesPoster(
         Guid id,
-        PosterRequestBase request,
+        PosterUrlRequest request,
         LimitedSeriesService limitedSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -168,14 +167,8 @@ public static class LimitedSeriesEndpoints
     {
         var limitedSeriesId = Id.For<LimitedSeries>(id);
 
-        var posterHash = request switch
-        {
-            PosterUrlRequest urlRequest => await limitedSeriesService.SetLimitedSeriesPoster(
-                principal.ListId, limitedSeriesId, urlRequest.Validated(), token),
-
-            PosterImdbMediaRequest imdbMediaRequest => await limitedSeriesService.SetLimitedSeriesPoster(
-                principal.ListId, limitedSeriesId, imdbMediaRequest.Validated(), token)
-        };
+        var posterHash = await limitedSeriesService.SetLimitedSeriesPoster(
+                principal.ListId, limitedSeriesId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(limitedSeriesId, posterHash));
     }

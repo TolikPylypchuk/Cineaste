@@ -17,10 +17,6 @@
                         <MudRadio Value="PosterSelectionMode.Url" Color="Color.Primary">
                             @this.Loc["PosterDialog.SelectionMode.Url"]
                         </MudRadio>
-
-                        <MudRadio Value="PosterSelectionMode.ImdbMediaUrl" Color="Color.Primary">
-                            @this.Loc["PosterDialog.SelectionMode.ImdbMediaUrl"]
-                        </MudRadio>
                     </MudRadioGroup>
 
                     <div class="form-container">
@@ -76,20 +72,6 @@
 
                                 <ErrorPresenter ErrorCode="Poster.Url.*" Trigger="@this.FormModel.PosterUrl" />
                                 break;
-
-                            case PosterSelectionMode.ImdbMediaUrl:
-                                <MudTextField
-                                    @bind-Value="this.FormModel.ImdbMediaUrl"
-                                    Label="@this.Loc["PosterDialog.Url"]"
-                                    Immediate="true"
-                                    Sizing="InputSizing.Auto"
-                                />
-
-                                <ErrorPresenter
-                                    ErrorCode="Poster.ImdbMedia.Url.*"
-                                    Trigger="@this.FormModel.ImdbMediaUrl"
-                                />
-                                break;
                         }
                     </div>
                 </FormParamsProvider>
@@ -102,19 +84,7 @@
                         string imageTitle = $"Poster preview for {this.ItemTitle}";
                     }
 
-                    @switch (this.FormModel.SelectionMode)
-                    {
-                        case PosterSelectionMode.Url:
-                            <img src="@this.FormModel.PosterUrl" alt="@imageTitle" title="@imageTitle" />
-                            break;
-
-                        case PosterSelectionMode.ImdbMediaUrl:
-                            string imageSrouce =
-                                $"/api/posters/imdb-media?url={Uri.EscapeDataString(this.FormModel.ImdbMediaUrl)}";
-
-                            <img src="@imageSrouce" alt="@imageTitle" title="@imageTitle" />
-                            break;
-                    }
+                    <img src="@this.FormModel.PosterUrl" alt="@imageTitle" title="@imageTitle" />
                 </div>
             }
         </div>

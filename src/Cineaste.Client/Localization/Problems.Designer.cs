@@ -29,7 +29,7 @@ namespace Cineaste.Client.Localization {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        public Problems() {
+        internal Problems() {
         }
         
         /// <summary>
@@ -255,15 +255,6 @@ namespace Cineaste.Client.Localization {
         public static string _problem_poster_fetch {
             get {
                 return ResourceManager.GetString("/problem/poster/fetch", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The image URL is not found in the IMDb media page.
-        /// </summary>
-        public static string _problem_poster_imdb_media_image_not_found {
-            get {
-                return ResourceManager.GetString("/problem/poster/imdb-media/image/not-found", resourceCulture);
             }
         }
         

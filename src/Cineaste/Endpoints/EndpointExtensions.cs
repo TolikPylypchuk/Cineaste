@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 using Cineaste.Problems;
 
 using FluentValidation.Results;
@@ -94,19 +96,18 @@ public static class EndpointExtensions
         public RouteHandlerBuilder ProducesFranchisePosterNotFoundProblem() =>
             endpoint.ProducesProblem(() => new FranchisePosterNotFoundException(Id.Create<Franchise>()));
 
-        public RouteHandlerBuilder ProducesPosterProblems() =>
-            endpoint
+        public RouteHandlerBuilder ProducesPosterProblems()
+        {
+            var headers = ImmutableDictionary.Create<string, object>()
+                .Add("Content-Type", ExampleContentType);
+
+            return endpoint
                 .ProducesProblem(() => new PosterFetchException())
                 .ProducesProblem(() => new PosterFetchResponseException(
-                    ExamplePosterUrl,
-                    new(404, new() { ["Content-Type"] = ExampleContentType }, """{ "error": "Not found" }""")))
+                    ExamplePosterUrl, new(404, headers, """{ "error": "Not found" }""")))
                 .ProducesProblem(() => new UnsupportedPosterTypeException(ExampleContentType, ExamplePosterUrl))
                 .ProducesProblem(() => new NoPosterContentTypeException(ExamplePosterUrl))
                 .ProducesProblem(() => new NoPosterContentLengthException(ExamplePosterUrl));
-
-        public RouteHandlerBuilder ProducesImdbPosterProblems() =>
-            endpoint
-                .ProducesPosterProblems()
-                .ProducesProblem(() => new ImdbMediaImageNotFoundException("https://imdb.com/media"));
+        }
     }
 }

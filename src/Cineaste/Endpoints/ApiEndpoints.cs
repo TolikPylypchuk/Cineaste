@@ -14,7 +14,6 @@ public static class ApiEndpoints
             api.MapSeriesEndpoints();
             api.MapLimitedSeriesEndpoints();
             api.MapFranchiseEndpoints();
-            api.MapPosterEndpoints();
 
             return api;
         }

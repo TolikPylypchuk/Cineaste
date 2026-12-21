@@ -58,7 +58,6 @@ public static class MovieEndpoints
                 .WithSummary("Set a poster for a movie");
 
             movies.MapPut("/{id}/poster", SetIndirectMoviePoster)
-                .ProducesImdbPosterProblems()
                 .ProducesMovieNotFoundProblem()
                 .ProducesListNotFoundProblem()
                 .WithName(nameof(SetIndirectMoviePoster))
@@ -140,7 +139,7 @@ public static class MovieEndpoints
 
     public static async Task<Created> SetIndirectMoviePoster(
         Guid id,
-        PosterRequestBase request,
+        PosterUrlRequest request,
         MovieService movieService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -148,14 +147,7 @@ public static class MovieEndpoints
     {
         var movieId = Id.For<Movie>(id);
 
-        var posterHash = request switch
-        {
-            PosterUrlRequest urlRequest =>
-                await movieService.SetMoviePoster(principal.ListId, movieId, urlRequest.Validated(), token),
-
-            PosterImdbMediaRequest imdbMediaRequest =>
-                await movieService.SetMoviePoster(principal.ListId, movieId, imdbMediaRequest.Validated(), token)
-        };
+        var posterHash = await movieService.SetMoviePoster(principal.ListId, movieId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(movieId, posterHash));
     }

@@ -23,7 +23,7 @@ public interface IFranchiseApi
     public Task<IApiResponse> SetFranchisePoster(Guid id, StreamPart file);
 
     [Put("/franchises/{id}/poster")]
-    public Task<IApiResponse> SetFranchisePoster(Guid id, [Body] PosterRequestBase request);
+    public Task<IApiResponse> SetFranchisePoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/franchises/{id}/poster")]
     public Task<IApiResponse> RemoveFranchisePoster(Guid id);
@@ -45,6 +45,7 @@ public interface IFranchiseApi
 [JsonSerializable(typeof(ImmutableList<TitleModel>))]
 [JsonSerializable(typeof(ImmutableList<FranchiseItemRequest>))]
 [JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
+[JsonSerializable(typeof(PosterUrlRequest))]
 [JsonSerializable(typeof(TitleModel))]
 [JsonSerializable(typeof(TitleRequest))]
 public sealed partial class FranchiseApiContext : JsonSerializerContext;

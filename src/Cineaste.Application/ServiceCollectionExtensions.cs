@@ -22,7 +22,6 @@ public static class ServiceCollectionExtensions
             services.AddScoped<FranchiseService>();
 
             services.AddScoped<IPosterProvider, PosterProvider>();
-            services.AddScoped<IHtmlDocumentProvider, HtmlDocumentProvider>();
 
             services.AddScoped<IUserRegistrationService, UserRegistrationService>();
 

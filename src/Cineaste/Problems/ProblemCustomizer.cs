@@ -111,13 +111,6 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Status = Status503ServiceUnavailable;
                 problemDetails.Extensions[Props.Url] = ex.Url;
                 break;
-            case ImdbMediaImageNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(
-                    Types.Poster, Types.ImdbMedia, Types.Image, Types.NotFound);
-                problemDetails.Title = "The image URL is not found in the IMDb media page";
-                problemDetails.Status = Status503ServiceUnavailable;
-                problemDetails.Extensions[Props.Url] = ex.Url;
-                break;
             default:
                 this.CustomizeDefaultProblemDetails(problemDetails);
                 break;
@@ -273,8 +266,6 @@ file static class Types
     public const string FranchiseItem = "franchise-item";
     public const string FranchiseItems = "franchise-items";
 
-    public const string Image = "image";
-    public const string ImdbMedia = "imdb-media";
     public const string Invalid = "invalid";
 
     public const string Kind = "kind";
@@ -331,9 +322,7 @@ file static class Props
     public const string MovieIds = "movieIds";
 
     public const string PartId = "partId";
-    public const string Properties = "properties";
 
-    public const string Resource = "resource";
     public const string Response = "response";
 
     public const string SequenceNumber = "sequenceNumber";

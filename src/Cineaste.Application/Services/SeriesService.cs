@@ -178,13 +178,6 @@ public sealed partial class SeriesService(
         CancellationToken token) =>
         await this.SetSeriesPoster(listId, seriesId, () => this.posterProvider.FetchPoster(request, token), token);
 
-    public async Task<PosterHash> SetSeriesPoster(
-        Id<CineasteList> listId,
-        Id<Series> seriesId,
-        Validated<PosterImdbMediaRequest> request,
-        CancellationToken token) =>
-        await this.SetSeriesPoster(listId, seriesId, () => this.posterProvider.FetchPoster(request, token), token);
-
     public async Task RemoveSeriesPoster(Id<CineasteList> listId, Id<Series> seriesId, CancellationToken token)
     {
         this.LogRemoveSeriesPoster(seriesId, listId);
@@ -238,15 +231,6 @@ public sealed partial class SeriesService(
         Id<Series> seriesId,
         Id<SeasonPart> partId,
         Validated<PosterUrlRequest> request,
-        CancellationToken token) =>
-        await this.SetSeasonPoster(
-            listId, seriesId, partId, () => this.posterProvider.FetchPoster(request, token), token);
-
-    public async Task<PosterHash> SetSeasonPoster(
-        Id<CineasteList> listId,
-        Id<Series> seriesId,
-        Id<SeasonPart> partId,
-        Validated<PosterImdbMediaRequest> request,
         CancellationToken token) =>
         await this.SetSeasonPoster(
             listId, seriesId, partId, () => this.posterProvider.FetchPoster(request, token), token);
@@ -309,15 +293,6 @@ public sealed partial class SeriesService(
         Id<Series> seriesId,
         Id<SpecialEpisode> episodeId,
         Validated<PosterUrlRequest> request,
-        CancellationToken token) =>
-        await this.SetSpecialEpisodePoster(
-            listId, seriesId, episodeId, () => this.posterProvider.FetchPoster(request, token), token);
-
-    public async Task<PosterHash> SetSpecialEpisodePoster(
-        Id<CineasteList> listId,
-        Id<Series> seriesId,
-        Id<SpecialEpisode> episodeId,
-        Validated<PosterImdbMediaRequest> request,
         CancellationToken token) =>
         await this.SetSpecialEpisodePoster(
             listId, seriesId, episodeId, () => this.posterProvider.FetchPoster(request, token), token);

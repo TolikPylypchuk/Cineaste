@@ -65,7 +65,6 @@ public static class SeriesEndpoints
                 .WithSummary("Set a poster for a series");
 
             series.MapPut("/{id}/poster", SetIndirectSeriesPoster)
-                .ProducesImdbPosterProblems()
                 .ProducesSeriesNotFoundProblem()
                 .ProducesListNotFoundProblem()
                 .WithName(nameof(SetIndirectSeriesPoster))
@@ -96,7 +95,6 @@ public static class SeriesEndpoints
                 .WithSummary("Set a poster for a season");
 
             series.MapPut("/{seriesId}/seasons/periods/{periodId}/poster", SetIndirectSeasonPoster)
-                .ProducesImdbPosterProblems()
                 .ProducesSeriesNotFoundProblem()
                 .ProducesSeasonPartNotFoundProblem()
                 .ProducesListNotFoundProblem()
@@ -129,7 +127,6 @@ public static class SeriesEndpoints
                 .WithSummary("Set a poster for a special episode");
 
             series.MapPut("/{seriesId}/special-episodes/{episodeId}/poster", SetIndirectSpecialEpisodePoster)
-                .ProducesImdbPosterProblems()
                 .ProducesSeriesNotFoundProblem()
                 .ProducesSpecialEpisodeNotFoundProblem()
                 .ProducesListNotFoundProblem()
@@ -220,7 +217,7 @@ public static class SeriesEndpoints
 
     public static async Task<Created> SetIndirectSeriesPoster(
         Guid id,
-        PosterRequestBase request,
+        PosterUrlRequest request,
         SeriesService seriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -228,14 +225,7 @@ public static class SeriesEndpoints
     {
         var seriesId = Id.For<Series>(id);
 
-        var posterHash = request switch
-        {
-            PosterUrlRequest urlRequest =>
-                await seriesService.SetSeriesPoster(principal.ListId, seriesId, urlRequest.Validated(), token),
-
-            PosterImdbMediaRequest imdbMediaRequest =>
-                await seriesService.SetSeriesPoster(principal.ListId, seriesId, imdbMediaRequest.Validated(), token)
-        };
+        var posterHash = await seriesService.SetSeriesPoster(principal.ListId, seriesId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(seriesId, posterHash));
     }
@@ -286,7 +276,7 @@ public static class SeriesEndpoints
     public static async Task<Created> SetIndirectSeasonPoster(
         Guid seriesId,
         Guid periodId,
-        PosterRequestBase request,
+        PosterUrlRequest request,
         SeriesService seriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -295,16 +285,8 @@ public static class SeriesEndpoints
         var typedSeriesId = Id.For<Series>(seriesId);
         var typedPeriodId = Id.For<SeasonPart>(periodId);
 
-        var posterHash = request switch
-        {
-            PosterUrlRequest urlRequest =>
-                await seriesService.SetSeasonPoster(
-                    principal.ListId, typedSeriesId, typedPeriodId, urlRequest.Validated(), token),
-
-            PosterImdbMediaRequest imdbMediaRequest =>
-                await seriesService.SetSeasonPoster(
-                    principal.ListId, typedSeriesId, typedPeriodId, imdbMediaRequest.Validated(), token)
-        };
+        var posterHash = await seriesService.SetSeasonPoster(
+            principal.ListId, typedSeriesId, typedPeriodId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedPeriodId, posterHash));
     }
@@ -357,7 +339,7 @@ public static class SeriesEndpoints
     public static async Task<Created> SetIndirectSpecialEpisodePoster(
         Guid seriesId,
         Guid episodeId,
-        PosterRequestBase request,
+        PosterUrlRequest request,
         SeriesService seriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -366,14 +348,8 @@ public static class SeriesEndpoints
         var typedSeriesId = Id.For<Series>(seriesId);
         var typedEpisodeId = Id.For<SpecialEpisode>(episodeId);
 
-        var posterHash = request switch
-        {
-            PosterUrlRequest urlRequest => await seriesService.SetSpecialEpisodePoster(
-                principal.ListId, typedSeriesId, typedEpisodeId, urlRequest.Validated(), token),
-
-            PosterImdbMediaRequest imdbMediaRequest => await seriesService.SetSpecialEpisodePoster(
-                principal.ListId, typedSeriesId, typedEpisodeId, imdbMediaRequest.Validated(), token)
-        };
+        var posterHash = await seriesService.SetSpecialEpisodePoster(
+            principal.ListId, typedSeriesId, typedEpisodeId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedEpisodeId, posterHash));
     }

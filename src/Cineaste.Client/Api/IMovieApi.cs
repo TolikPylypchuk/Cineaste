@@ -23,7 +23,7 @@ public interface IMovieApi
     public Task<IApiResponse> SetMoviePoster(Guid id, StreamPart file);
 
     [Put("/movies/{id}/poster")]
-    public Task<IApiResponse> SetMoviePoster(Guid id, [Body] PosterRequestBase request);
+    public Task<IApiResponse> SetMoviePoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/movies/{id}/poster")]
     public Task<IApiResponse> RemoveMoviePoster(Guid id);
@@ -36,7 +36,7 @@ public interface IMovieApi
 [JsonSerializable(typeof(ImmutableValueList<TitleRequest>))]
 [JsonSerializable(typeof(MovieModel))]
 [JsonSerializable(typeof(MovieRequest))]
-[JsonSerializable(typeof(PosterRequestBase))]
+[JsonSerializable(typeof(PosterUrlRequest))]
 [JsonSerializable(typeof(TitleModel))]
 [JsonSerializable(typeof(TitleRequest))]
 public sealed partial class MovieApiContext : JsonSerializerContext;

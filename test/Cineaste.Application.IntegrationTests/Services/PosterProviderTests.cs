@@ -1,10 +1,7 @@
 using System.Net;
 
-using AngleSharp.Dom;
-
 using Cineaste.Application.Models;
 using Cineaste.Application.Services.Poster;
-using Cineaste.Shared.Models.Poster;
 
 using RichardSzalay.MockHttp;
 
@@ -21,9 +18,8 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
         // Arrange
 
         var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
 
-        var provider = this.CreatePosterProvider(mockHttp, html);
+        var provider = this.CreatePosterProvider(mockHttp);
 
         var request = this.data.CreatePosterUrlRequest();
 
@@ -55,9 +51,8 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
         // Arrange
 
         var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
 
-        var provider = this.CreatePosterProvider(mockHttp, html);
+        var provider = this.CreatePosterProvider(mockHttp);
 
         var request = this.data.CreatePosterUrlRequest();
 
@@ -79,9 +74,8 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
         // Arrange
 
         var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
 
-        var provider = this.CreatePosterProvider(mockHttp, html);
+        var provider = this.CreatePosterProvider(mockHttp);
 
         var request = this.data.CreatePosterUrlRequest();
 
@@ -101,9 +95,8 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
         // Arrange
 
         var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
 
-        var provider = this.CreatePosterProvider(mockHttp, html);
+        var provider = this.CreatePosterProvider(mockHttp);
 
         var request = this.data.CreatePosterUrlRequest();
 
@@ -128,9 +121,8 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
         // Arrange
 
         var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
 
-        var provider = this.CreatePosterProvider(mockHttp, html);
+        var provider = this.CreatePosterProvider(mockHttp);
 
         var request = this.data.CreatePosterUrlRequest();
 
@@ -155,9 +147,8 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
         // Arrange
 
         var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
 
-        var provider = this.CreatePosterProvider(mockHttp, html);
+        var provider = this.CreatePosterProvider(mockHttp);
 
         var request = this.data.CreatePosterUrlRequest();
 
@@ -178,9 +169,8 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
         // Arrange
 
         var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
 
-        var provider = this.CreatePosterProvider(mockHttp, html);
+        var provider = this.CreatePosterProvider(mockHttp);
 
         var request = this.data.CreatePosterUrlRequest();
 
@@ -195,215 +185,8 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
         Assert.Same(expectedException, actualException.InnerException);
     }
 
-    [Fact(DisplayName = "GetPosterUrl should get a poster URL")]
-    public async Task GetPosterUrlShouldGetPosterUrl()
-    {
-        // Arrange
-
-        var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
-
-        var provider = this.CreatePosterProvider(mockHttp, html);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-        var expectedUrl = this.data.CreatePosterUrlRequest().Value.Url;
-
-        var document = this.MockDocument(html, request);
-
-        var image = Substitute.For<IElement>();
-        document.QuerySelector(DataFixture.ImdbImageSelector).Returns(image);
-
-        image.LocalName.Returns(DataFixture.Img);
-        image.GetAttribute(DataFixture.Src).Returns(expectedUrl);
-
-        // Act
-
-        var actualUrl = await provider.GetPosterUrl(request, TestContext.Current.CancellationToken);
-
-        // Assert
-
-        Assert.Equal(expectedUrl, actualUrl);
-    }
-
-    [Fact(DisplayName = "GetPosterUrl should throw if the image element is not found")]
-    public async Task GetPosterUrlShouldThrowIfImageElementNotFound()
-    {
-        // Arrange
-
-        var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
-
-        var provider = this.CreatePosterProvider(mockHttp, html);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-        var expectedUrl = this.data.CreatePosterUrlRequest().Value.Url;
-
-        var document = this.MockDocument(html, request);
-
-        document.QuerySelector(DataFixture.ImdbImageSelector).Returns((IElement?)null);
-
-        // Act
-
-        var exception = await Assert.ThrowsAsync<ImdbMediaImageNotFoundException>(() => provider.GetPosterUrl(
-            request, TestContext.Current.CancellationToken));
-
-        // Assert
-
-        Assert.Equal(request.Value.Url, exception.Url);
-    }
-
-    [Fact(DisplayName = "GetPosterUrl should throw if the element is not an image")]
-    public async Task GetPosterUrlShouldThrowIfNotImageElement()
-    {
-        // Arrange
-
-        var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
-
-        var provider = this.CreatePosterProvider(mockHttp, html);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-        var expectedUrl = this.data.CreatePosterUrlRequest().Value.Url;
-
-        var document = this.MockDocument(html, request);
-
-        var image = Substitute.For<IElement>();
-        document.QuerySelector(DataFixture.ImdbImageSelector).Returns(image);
-
-        image.LocalName.Returns("p");
-
-        // Act
-
-        var exception = await Assert.ThrowsAsync<ImdbMediaImageNotFoundException>(() => provider.GetPosterUrl(
-            request, TestContext.Current.CancellationToken));
-
-        // Assert
-
-        Assert.Equal(request.Value.Url, exception.Url);
-    }
-
-    [Fact(DisplayName = "GetPosterUrl should throw if the image has no source")]
-    public async Task GetPosterUrlShouldThrowIfImageHasNoSource()
-    {
-        // Arrange
-
-        var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
-
-        var provider = this.CreatePosterProvider(mockHttp, html);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-        var expectedUrl = this.data.CreatePosterUrlRequest().Value.Url;
-
-        var document = this.MockDocument(html, request);
-
-        var image = Substitute.For<IElement>();
-        document.QuerySelector(DataFixture.ImdbImageSelector).Returns(image);
-
-        image.LocalName.Returns(DataFixture.Img);
-        image.GetAttribute(DataFixture.Src).Returns((string?)null);
-
-        // Act
-
-        var exception = await Assert.ThrowsAsync<ImdbMediaImageNotFoundException>(() => provider.GetPosterUrl(
-            request, TestContext.Current.CancellationToken));
-
-        // Assert
-
-        Assert.Equal(request.Value.Url, exception.Url);
-    }
-
-    [Fact(DisplayName = "GetPosterUrl should throw is the HTML provider cancels")]
-    public async Task GetPosterUrlShouldThrowIfHtmlProviderCancels()
-    {
-        // Arrange
-
-        var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
-
-        var provider = this.CreatePosterProvider(mockHttp, html);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-
-        var expectedException = new OperationCanceledException();
-        html.GetDocument(request.Value.Url, TestContext.Current.CancellationToken).ThrowsAsync(expectedException);
-
-        // Act + Assert
-
-        var actualException = await Assert.ThrowsAsync<OperationCanceledException>(() => provider.GetPosterUrl(
-            request, TestContext.Current.CancellationToken));
-
-        Assert.Same(expectedException, actualException);
-    }
-
-    [Fact(DisplayName = "GetPosterUrl should throw is the HTML provider throws")]
-    public async Task GetPosterUrlShouldThrowIfHtmlProviderThrows()
-    {
-        // Arrange
-
-        var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
-
-        var provider = this.CreatePosterProvider(mockHttp, html);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-
-        var expectedException = new InvalidOperationException();
-        html.GetDocument(request.Value.Url, TestContext.Current.CancellationToken).ThrowsAsync(expectedException);
-
-        // Act + Assert
-
-        var actualException = await Assert.ThrowsAsync<PosterFetchException>(() => provider.GetPosterUrl(
-            request, TestContext.Current.CancellationToken));
-
-        Assert.Same(expectedException, actualException.InnerException);
-    }
-
-    [Fact(DisplayName = "FetchPoster should fetch a poster from IMDb media")]
-    public async Task FetchPosterShouldFetchPosterFromImdbMedia()
-    {
-        // Arrange
-
-        var mockHttp = new MockHttpMessageHandler();
-        var html = Substitute.For<IHtmlDocumentProvider>();
-
-        var provider = this.CreatePosterProvider(mockHttp, html);
-
-        var request = this.data.CreatePosterImdbMediaRequest();
-
-        var expectedContent = this.data.CreatePosterContent();
-        var expectedUrl = this.data.CreatePosterUrlRequest().Value.Url;
-
-        this.SetUpHttp(mockHttp, expectedUrl, HttpStatusCode.OK, expectedContent);
-
-        var document = this.MockDocument(html, request);
-
-        var image = Substitute.For<IElement>();
-        document.QuerySelector(DataFixture.ImdbImageSelector).Returns(image);
-
-        image.LocalName.Returns(DataFixture.Img);
-        image.GetAttribute(DataFixture.Src).Returns(expectedUrl);
-
-        // Act
-
-        var actualContent = await provider.FetchPoster(request, TestContext.Current.CancellationToken);
-
-        // Assert
-
-        Assert.Equal(expectedContent.Type, actualContent.Type);
-        Assert.Equal(expectedContent.Length, actualContent.Length);
-
-        var expectedData = new byte[expectedContent.Length];
-        expectedContent.GetStream().ReadExactly(expectedData);
-
-        var actualData = new byte[actualContent.Length];
-        expectedContent.GetStream().ReadExactly(actualData);
-
-        Assert.Equal(expectedData, actualData);
-    }
-
-    private PosterProvider CreatePosterProvider(MockHttpMessageHandler mockHttp, IHtmlDocumentProvider html) =>
-        new(mockHttp.ToHttpClient(), html, this.logger);
+    private PosterProvider CreatePosterProvider(MockHttpMessageHandler mockHttp) =>
+        new(mockHttp.ToHttpClient(), this.logger);
 
     private void SetUpHttp(
         MockHttpMessageHandler mockHttp,
@@ -440,14 +223,4 @@ public sealed class PosterProviderTests(DbFixture dbFixture, ITestOutputHelper o
             {
                 throw exception;
             });
-
-    private IDocument MockDocument(IHtmlDocumentProvider html, Validated<PosterImdbMediaRequest> request)
-    {
-        var document = Substitute.For<IDocument>();
-
-        html.GetDocument(request.Value.Url, TestContext.Current.CancellationToken)
-            .Returns(Task.FromResult(document));
-
-        return document;
-    }
 }

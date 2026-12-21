@@ -2032,15 +2032,6 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fetch from an IMDb media URL.
-        /// </summary>
-        public static string PosterDialog_SelectionMode_ImdbMediaUrl {
-            get {
-                return ResourceManager.GetString("PosterDialog.SelectionMode.ImdbMediaUrl", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Fetch from a URL.
         /// </summary>
         public static string PosterDialog_SelectionMode_Url {
@@ -3207,33 +3198,6 @@ namespace Cineaste.Client.Localization {
         public static string Validation_Poster_File_TooLarge {
             get {
                 return ResourceManager.GetString("Validation.Poster.File.TooLarge", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The IMDb media URL is empty.
-        /// </summary>
-        public static string Validation_Poster_ImdbMedia_Url_Empty {
-            get {
-                return ResourceManager.GetString("Validation.Poster.ImdbMedia.Url.Empty", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The IMDb media URL is invalid.
-        /// </summary>
-        public static string Validation_Poster_ImdbMedia_Url_Invalid {
-            get {
-                return ResourceManager.GetString("Validation.Poster.ImdbMedia.Url.Invalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The IMDb media URL must contain a path.
-        /// </summary>
-        public static string Validation_Poster_ImdbMedia_Url_NoPath {
-            get {
-                return ResourceManager.GetString("Validation.Poster.ImdbMedia.Url.NoPath", resourceCulture);
             }
         }
         

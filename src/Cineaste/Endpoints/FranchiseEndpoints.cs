@@ -61,7 +61,6 @@ public static class FranchiseEndpoints
                 .WithSummary("Set a poster for a franchise");
 
             franchises.MapPut("/{id}/poster", SetIndirectFranchisePoster)
-                .ProducesImdbPosterProblems()
                 .ProducesFranchiseNotFoundProblem()
                 .ProducesListNotFoundProblem()
                 .WithName(nameof(SetIndirectFranchisePoster))
@@ -143,7 +142,7 @@ public static class FranchiseEndpoints
 
     private static async Task<Created> SetIndirectFranchisePoster(
         Guid id,
-        PosterRequestBase request,
+        PosterUrlRequest request,
         FranchiseService franchiseService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -151,15 +150,8 @@ public static class FranchiseEndpoints
     {
         var franchiseId = Id.For<Franchise>(id);
 
-        var posterHash = request switch
-        {
-            PosterUrlRequest urlRequest =>
-                await franchiseService.SetFranchisePoster(principal.ListId, franchiseId, urlRequest.Validated(), token),
-
-            PosterImdbMediaRequest imdbMediaRequest =>
-                await franchiseService.SetFranchisePoster(
-                    principal.ListId, franchiseId, imdbMediaRequest.Validated(), token)
-        };
+        var posterHash = await franchiseService.SetFranchisePoster(
+            principal.ListId, franchiseId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(franchiseId, posterHash));
     }
