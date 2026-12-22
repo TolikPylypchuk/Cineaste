@@ -637,6 +637,15 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to TMDB ID.
+        /// </summary>
+        public static string FranchiseForm_TmdbId {
+            get {
+                return ResourceManager.GetString("FranchiseForm.TmdbId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Movie.
         /// </summary>
         public static string FranchiseKindSource_Movie {
@@ -988,6 +997,15 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to TMDB ID.
+        /// </summary>
+        public static string LimitedSeriesForm_TmdbId {
+            get {
+                return ResourceManager.GetString("LimitedSeriesForm.TmdbId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Upload poster.
         /// </summary>
         public static string LimitedSeriesForm_UploadPoster {
@@ -1092,6 +1110,42 @@ namespace Cineaste.Client.Localization {
         public static string Link_RottenTomatoesWithPartFormat {
             get {
                 return ResourceManager.GetString("Link.RottenTomatoesWithPartFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TMDB.
+        /// </summary>
+        public static string Link_Tmdb {
+            get {
+                return ResourceManager.GetString("Link.Tmdb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to https://www.themoviedb.org/collection/{0}.
+        /// </summary>
+        public static string Link_TmdbUrlFormat_Collection {
+            get {
+                return ResourceManager.GetString("Link.TmdbUrlFormat.Collection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to https://www.themoviedb.org/movie/{0}.
+        /// </summary>
+        public static string Link_TmdbUrlFormat_Movie {
+            get {
+                return ResourceManager.GetString("Link.TmdbUrlFormat.Movie", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to https://www.themoviedb.org/tv/{0}.
+        /// </summary>
+        public static string Link_TmdbUrlFormat_Tv {
+            get {
+                return ResourceManager.GetString("Link.TmdbUrlFormat.Tv", resourceCulture);
             }
         }
         
@@ -1951,6 +2005,15 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to TMDB ID.
+        /// </summary>
+        public static string MovieForm_TmdbId {
+            get {
+                return ResourceManager.GetString("MovieForm.TmdbId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Upload poster.
         /// </summary>
         public static string MovieForm_UploadPoster {
@@ -2757,6 +2820,15 @@ namespace Cineaste.Client.Localization {
         public static string SeriesForm_Title {
             get {
                 return ResourceManager.GetString("SeriesForm.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TMDB ID.
+        /// </summary>
+        public static string SeriesForm_TmdbId {
+            get {
+                return ResourceManager.GetString("SeriesForm.TmdbId", resourceCulture);
             }
         }
         

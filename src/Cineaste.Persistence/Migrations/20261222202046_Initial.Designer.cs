@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 [DbContext(typeof(CineasteDbContext))]
-[Migration("20261209215612_Initial")]
-partial class _20261209215612_Initial
+[Migration("20261222202046_Initial")]
+partial class _20261222202046_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -79,6 +79,10 @@ partial class _20261209215612_Initial
                 b.Property<bool>("ShowTitles")
                     .HasColumnType("boolean")
                     .HasColumnName("show_titles");
+
+                b.Property<long?>("TmdbId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("tmdb_id");
 
                 b.HasKey("Id")
                     .HasName("pk_franchises");
@@ -210,6 +214,10 @@ partial class _20261209215612_Initial
                     .HasMaxLength(50)
                     .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_sub_id");
+
+                b.Property<long?>("TmdbId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("tmdb_id");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
@@ -491,6 +499,10 @@ partial class _20261209215612_Initial
                     .HasMaxLength(50)
                     .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
+
+                b.Property<long?>("TmdbId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("tmdb_id");
 
                 b.Property<int>("Year")
                     .HasColumnType("integer")
@@ -802,6 +814,10 @@ partial class _20261209215612_Initial
                     .HasMaxLength(50)
                     .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
+
+                b.Property<long?>("TmdbId")
+                    .HasColumnType("bigint")
+                    .HasColumnName("tmdb_id");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()

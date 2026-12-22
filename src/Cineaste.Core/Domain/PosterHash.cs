@@ -22,6 +22,7 @@ public readonly partial record struct PosterHash
             ? new(Convert.ToHexStringLower(SHA256.HashData(poster)))
             : throw new ArgumentNullException(nameof(poster));
 
+    [return: NotNullIfNotNull(nameof(value))]
     public static PosterHash? Nullable(string? value) =>
         value is not null ? new(value) : null;
 

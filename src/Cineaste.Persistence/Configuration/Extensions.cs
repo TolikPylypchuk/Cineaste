@@ -1,7 +1,5 @@
 using System.Linq.Expressions;
 
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-
 namespace Cineaste.Persistence.Configuration;
 
 internal static class Extensions

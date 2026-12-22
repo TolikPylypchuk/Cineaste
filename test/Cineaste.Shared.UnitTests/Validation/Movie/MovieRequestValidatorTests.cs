@@ -155,6 +155,21 @@ public sealed class MovieRequestValidatorTests
         }
     }
 
+    [Property(DisplayName = "Validator should validate TMDb ID")]
+    public void ValidatorShouldValidateTmdbId(long? tmdbId)
+    {
+        var result = validator.TestValidate(this.Request(tmdbId: tmdbId));
+
+        if (!tmdbId.HasValue || tmdbId.Value > 0)
+        {
+            result.ShouldNotHaveValidationErrorFor(req => req.TmdbId);
+        } else
+        {
+            result.ShouldHaveValidationErrorFor(req => req.TmdbId)
+                .WithErrorCode("Movie.TmdbId.Invalid");
+        }
+    }
+
     [ClassData(typeof(RottenTomatoesIdTestData))]
     [Theory(DisplayName = "Validator should validate Rotten Tomatoes ID")]
     public void ValidatorShouldValidateRottenTomatoesId(string? rottenTomatoesId, bool isValid)
@@ -180,6 +195,7 @@ public sealed class MovieRequestValidatorTests
         bool isWatched = false,
         bool isReleased = true,
         string? imdbId = null,
+        long? tmdbId = null,
         string? rottenTomatoesId = null) =>
         new(
             TitleRequests(titles, differentTitleSequenceNumbers),
@@ -189,6 +205,7 @@ public sealed class MovieRequestValidatorTests
             isReleased,
             Guid.CreateVersion7(),
             imdbId,
+            tmdbId,
             rottenTomatoesId,
             null);
 }

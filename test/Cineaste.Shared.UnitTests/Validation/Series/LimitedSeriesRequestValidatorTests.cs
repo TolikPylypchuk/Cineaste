@@ -234,6 +234,7 @@ public class LimitedSeriesRequestValidatorTests
         bool isSingleDayRelease = false,
         string? channel = "Test",
         string? imdbId = null,
+        long? tmdbId = null,
         string? rottenTomatoesId = null,
         string? rottenTomatoesSubId = null) =>
         new(
@@ -245,6 +246,7 @@ public class LimitedSeriesRequestValidatorTests
             channel!,
             Guid.CreateVersion7(),
             imdbId,
+            tmdbId,
             rottenTomatoesId,
             rottenTomatoesSubId,
             null);

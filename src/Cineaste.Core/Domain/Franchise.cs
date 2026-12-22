@@ -32,6 +32,8 @@ public sealed class Franchise : FranchiseItemEntity<Franchise>
         set => field = Require.ValidEnum(value);
     }
 
+    public TmdbId? TmdbId { get; set; }
+
     public PosterHash? PosterHash { get; set; }
 
     public IReadOnlyCollection<FranchiseItem> Children =>

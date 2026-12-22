@@ -10,6 +10,7 @@ public sealed record LimitedSeriesModel(
     string Channel,
     ListKindModel Kind,
     string? ImdbId,
+    long? TmdbId,
     string? RottenTomatoesId,
     string? RottenTomatoesSubId,
     string ListItemColor,

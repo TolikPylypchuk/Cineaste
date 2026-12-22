@@ -18,6 +18,7 @@ public static class FranchiseMappingExtensions
                 franchise.IsLooselyConnected,
                 franchise.ContinueNumbering,
                 franchise.ActiveColor.HexValue,
+                franchise.TmdbId?.Value,
                 franchise.ListItem?.SequenceNumber ?? 0,
                 posterUrlProvider.GetPosterUrl(franchise.Id, franchise.PosterHash),
                 franchise.FranchiseItem.ToFranchiseItemInfoModel());
@@ -33,6 +34,8 @@ public static class FranchiseMappingExtensions
             franchise.MovieKind = movieKind;
             franchise.SeriesKind = seriesKind;
             franchise.KindSource = request.Value.KindSource;
+
+            franchise.TmdbId = TmdbId.Nullable(request.Value.TmdbId);
 
             franchise.ShowTitles = request.Value.ShowTitles;
             franchise.IsLooselyConnected = request.Value.IsLooselyConnected;
@@ -141,7 +144,10 @@ public static class FranchiseMappingExtensions
                 request.Value.KindSource,
                 request.Value.ShowTitles,
                 request.Value.IsLooselyConnected,
-                request.Value.ContinueNumbering);
+                request.Value.ContinueNumbering)
+            {
+                TmdbId = TmdbId.Nullable(request.Value.TmdbId)
+            };
 
             foreach (var item in request.Value.Items.OrderBy(item => item.SequenceNumber))
             {

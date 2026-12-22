@@ -42,6 +42,10 @@ public sealed class LimitedSeriesRequestValidator : TitledRequestValidator<Limit
             .Matches(ImdbIdRegex)
             .WithErrorCode(this.ErrorCode(req => req.ImdbId, Invalid));
 
+        this.RuleFor(req => req.TmdbId)
+            .Must(id => !id.HasValue || id.Value > 0)
+            .WithErrorCode(this.ErrorCode(req => req.TmdbId, Invalid));
+
         this.RuleFor(req => req.RottenTomatoesId)
             .Matches(RottenTomatoesIdRegex)
             .WithErrorCode(this.ErrorCode(req => req.RottenTomatoesId, Invalid));

@@ -9,6 +9,7 @@ public readonly partial record struct Color
             ? hexValue
             : throw new ArgumentOutOfRangeException(nameof(hexValue));
 
+    [return: NotNullIfNotNull(nameof(value))]
     public static Color? Nullable(string? value) =>
         value is not null ? new(value) : null;
 }

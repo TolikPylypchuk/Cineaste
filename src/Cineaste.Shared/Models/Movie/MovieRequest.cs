@@ -10,6 +10,7 @@ public sealed record MovieRequest(
     bool IsReleased,
     Guid KindId,
     string? ImdbId,
+    long? TmdbId,
     string? RottenTomatoesId,
     Guid? ParentFranchiseId) : IValidatable<MovieRequest>, ITitledRequest
 {

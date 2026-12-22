@@ -12,6 +12,7 @@ public sealed record SeriesModel(
     ImmutableList<SeasonModel> Seasons,
     ImmutableList<SpecialEpisodeModel> SpecialEpisodes,
     string? ImdbId,
+    long? TmdbId,
     string? RottenTomatoesId,
     string ListItemColor,
     int ListSequenceNumber,

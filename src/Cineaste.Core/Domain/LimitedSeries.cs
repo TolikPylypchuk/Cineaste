@@ -39,6 +39,8 @@ public sealed class LimitedSeries : FranchiseItemEntity<LimitedSeries>
 
     public ImdbId? ImdbId { get; set; }
 
+    public TmdbId? TmdbId { get; set; }
+
     public RottenTomatoesId? RottenTomatoesId { get; set; }
 
     public RottenTomatoesId? RottenTomatoesSubId { get; set; }

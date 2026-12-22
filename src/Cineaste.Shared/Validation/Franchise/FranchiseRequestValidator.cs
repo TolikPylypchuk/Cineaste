@@ -20,5 +20,9 @@ public sealed class FranchiseRequestValidator : TitledRequestValidator<Franchise
                 .Select((num, index) => num == index + 1)
                 .All(isValid => isValid))
             .WithErrorCode(this.ErrorCode(req => req.Items, Sequence, Invalid));
+
+        this.RuleFor(req => req.TmdbId)
+            .Must(id => !id.HasValue || id.Value > 0)
+            .WithErrorCode(this.ErrorCode(req => req.TmdbId, Invalid));
     }
 }

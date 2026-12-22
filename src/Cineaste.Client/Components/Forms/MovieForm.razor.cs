@@ -136,6 +136,9 @@ public partial class MovieForm
     private bool HasImdbId() =>
         !String.IsNullOrEmpty(this.FormModel.ImdbId);
 
+    private bool HasTmdbId() =>
+        this.FormModel.TmdbId is not null;
+
     private bool HasRottenTomatoesId() =>
         !String.IsNullOrEmpty(this.FormModel.RottenTomatoesId);
 

@@ -15,6 +15,7 @@ public static class SeriesMappingExtensions
                 [.. series.Seasons.Select(season => season.ToSeasonModel(series, posterUrlProvider))],
                 [.. series.SpecialEpisodes.Select(episode => episode.ToSpecialEpisodeModel(series, posterUrlProvider))],
                 series.ImdbId?.Value,
+                series.TmdbId?.Value,
                 series.RottenTomatoesId?.Value,
                 series.ActiveColor.HexValue,
                 series.ListItem?.SequenceNumber ?? 0,
@@ -35,6 +36,7 @@ public static class SeriesMappingExtensions
             series.ReleaseStatus = request.Value.ReleaseStatus;
             series.Kind = kind;
             series.ImdbId = ImdbId.Nullable(request.Value.ImdbId);
+            series.TmdbId = TmdbId.Nullable(request.Value.TmdbId);
             series.RottenTomatoesId = RottenTomatoesId.Nullable(request.Value.RottenTomatoesId);
 
             series.UpdateSeasons(request.Value.Seasons);
@@ -97,6 +99,7 @@ public static class SeriesMappingExtensions
                 kind)
             {
                 ImdbId = ImdbId.Nullable(request.Value.ImdbId),
+                TmdbId = TmdbId.Nullable(request.Value.TmdbId),
                 RottenTomatoesId = RottenTomatoesId.Nullable(request.Value.RottenTomatoesId)
             };
     }

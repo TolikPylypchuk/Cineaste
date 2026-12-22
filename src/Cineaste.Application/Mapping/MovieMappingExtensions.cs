@@ -14,6 +14,7 @@ public static class MovieMappingExtensions
                 movie.IsReleased,
                 movie.Kind.ToListKindModel(),
                 movie.ImdbId?.Value,
+                movie.TmdbId?.Value,
                 movie.RottenTomatoesId?.Value,
                 movie.ActiveColor.HexValue,
                 movie.ListItem?.SequenceNumber ?? 0,
@@ -35,6 +36,7 @@ public static class MovieMappingExtensions
             movie.IsReleased = request.Value.IsReleased;
             movie.Kind = kind;
             movie.ImdbId = ImdbId.Nullable(request.Value.ImdbId);
+            movie.TmdbId = TmdbId.Nullable(request.Value.TmdbId);
             movie.RottenTomatoesId = RottenTomatoesId.Nullable(request.Value.RottenTomatoesId);
 
             movie.ListItem?.SetProperties(movie);
@@ -53,6 +55,7 @@ public static class MovieMappingExtensions
                 kind)
             {
                 ImdbId = ImdbId.Nullable(request.Value.ImdbId),
+                TmdbId = TmdbId.Nullable(request.Value.TmdbId),
                 RottenTomatoesId = RottenTomatoesId.Nullable(request.Value.RottenTomatoesId)
             };
     }

@@ -359,11 +359,10 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
         Assert.Equal(series.ImdbId?.Value, model.ImdbId);
         Assert.Equal(series.RottenTomatoesId?.Value, model.RottenTomatoesId);
 
-        Assert.Single(model.Seasons);
+        var seasonModel = Assert.Single(model.Seasons);
         Assert.Empty(model.SpecialEpisodes);
 
         var season = series.Seasons.First();
-        var seasonModel = model.Seasons.First();
 
         AssertTitles(season, seasonModel);
 
@@ -372,10 +371,8 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
         Assert.Equal(season.ReleaseStatus, seasonModel.ReleaseStatus);
         Assert.Equal(season.Channel, seasonModel.Channel);
 
-        Assert.Single(seasonModel.Parts);
-
+        var partModel = Assert.Single(seasonModel.Parts);
         var part = season.Parts.First();
-        var partModel = seasonModel.Parts.First();
 
         Assert.Equal(part.Period.StartMonth.Value, partModel.Period.StartMonth);
         Assert.Equal(part.Period.StartYear, partModel.Period.StartYear);
@@ -399,6 +396,7 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
             "Test",
             this.data.SeriesKindId.Value,
             "tt12345678",
+            null,
             null,
             null,
             null);

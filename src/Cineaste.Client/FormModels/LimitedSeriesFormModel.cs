@@ -14,6 +14,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
     public ListKindModel Kind { get; set; }
 
     public string ImdbId { get; set; } = String.Empty;
+    public long? TmdbId { get; set; }
     public string RottenTomatoesId { get; set; } = String.Empty;
     public string RottenTomatoesSubId { get; set; } = String.Empty;
 
@@ -47,6 +48,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
             this.Channel,
             this.Kind.Id,
             this.ImdbId,
+            this.TmdbId,
             this.RottenTomatoesId,
             this.RottenTomatoesSubId,
             this.ParentFranchiseId);
@@ -64,6 +66,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
         this.Channel = limitedSeries?.Channel ?? String.Empty;
         this.Kind = limitedSeries?.Kind ?? this.defaultKind;
         this.ImdbId = limitedSeries?.ImdbId ?? String.Empty;
+        this.TmdbId = limitedSeries?.TmdbId;
         this.RottenTomatoesId = limitedSeries?.RottenTomatoesId ?? String.Empty;
         this.RottenTomatoesSubId = limitedSeries?.RottenTomatoesSubId ?? String.Empty;
 

@@ -165,6 +165,9 @@ public partial class FranchiseForm
         await this.StandaloneItemSelect.ClearAsync();
     }
 
+    private bool HasTmdbId() =>
+        this.FormModel.TmdbId is not null;
+
     private bool CanMoveUp(FranchiseFormComponent component) =>
         component.SequenceNumber != FirstSequenceNumber;
 

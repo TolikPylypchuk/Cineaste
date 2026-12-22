@@ -9,6 +9,7 @@ public sealed record MovieModel(
     bool IsReleased,
     ListKindModel Kind,
     string? ImdbId,
+    long? TmdbId,
     string? RottenTomatoesId,
     string ListItemColor,
     int ListSequenceNumber,

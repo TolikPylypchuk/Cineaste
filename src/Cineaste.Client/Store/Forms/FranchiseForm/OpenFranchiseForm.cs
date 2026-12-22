@@ -25,6 +25,7 @@ public static class OpenFranchiseFormReducers
                 [action.Item],
                 action.Kind,
                 action.KindSource,
+                TmdbId: null,
                 ShowTitles: true,
                 IsLooselyConnected: false,
                 ContinueNumbering: false,

@@ -591,6 +591,7 @@ public class SeriesServiceTests(DbFixture dbFixture, ITestOutputHelper output)
             ImmutableList.Create(this.CreateSpecialEpisodeRequest(3)).AsValue(),
             "tt12345678",
             null,
+            null,
             null);
 
     private SeasonRequest CreateSeasonRequest(int num) =>

@@ -9,6 +9,7 @@ public readonly record struct ImdbId
             ? value
             : throw new ArgumentOutOfRangeException(nameof(value));
 
+    [return: NotNullIfNotNull(nameof(value))]
     public static ImdbId? Nullable(string? value) =>
         value is not null ? new(value) : null;
 }

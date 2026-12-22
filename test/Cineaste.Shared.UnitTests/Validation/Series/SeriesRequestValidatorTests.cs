@@ -248,6 +248,7 @@ public class SeriesRequestValidatorTests
         IEnumerable<SeasonRequest>? seasons = null,
         IEnumerable<SpecialEpisodeRequest>? specialEpisodes = null,
         string? imdbId = null,
+        long? tmdbId = null,
         string? rottenTomatoesId = null) =>
         new(
             TitleRequests(titles, differentTitleSequenceNumbers),
@@ -258,6 +259,7 @@ public class SeriesRequestValidatorTests
             seasons?.ToImmutableList().AsValue() ?? this.DefaultSeasons(),
             specialEpisodes?.ToImmutableList().AsValue() ?? ImmutableList.Create<SpecialEpisodeRequest>().AsValue(),
             imdbId,
+            tmdbId,
             rottenTomatoesId,
             null);
 

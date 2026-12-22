@@ -262,5 +262,6 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
             this.data.MovieKindId.Value,
             "tt12345678",
             null,
+            null,
             null);
 }

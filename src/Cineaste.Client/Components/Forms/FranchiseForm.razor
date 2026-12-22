@@ -70,6 +70,18 @@
                     {
                         <img src="@posterUrl" alt="@this.FormTitle" title="@this.FormTitle" class="poster" />
                     }
+                    
+                    <div class="form-links">
+                        @if (this.HasTmdbId())
+                        {
+                            string href = String.Format(
+                                this.Loc["Link.TmdbUrlFormat.Collection"], this.FormModel.TmdbId);
+
+                            <MudLink Href="@href" Target="_blank">
+                                @this.Loc["Link.Tmdb"]
+                            </MudLink>
+                        }
+                    </div>
 
                     <div class="form-checkboxes">
                         <MudCheckBox
@@ -330,6 +342,19 @@
                             </MudAutocomplete>
                         </div>
                     }
+                    
+                    <div>
+                        <MudNumericField
+                            @bind-Value="@this.FormModel.TmdbId"
+                            Label="@this.Loc["FranchiseForm.TmdbId"]"
+                            HideSpinButtons="true"
+                            Min="1"
+                            Immediate="true"
+                            Class="form-field"
+                        />
+
+                        <ErrorPresenter ErrorCode="Franchise.TmdbId.*" Trigger="@this.FormModel.TmdbId" />
+                    </div>
 
                     @if (!(this.FormModel.IsNew || this.FormModel.HasChanges))
                     {

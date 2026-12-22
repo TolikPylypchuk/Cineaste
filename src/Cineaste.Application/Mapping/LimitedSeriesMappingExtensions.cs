@@ -15,6 +15,7 @@ public static class LimitedSeriesMappingExtensions
                 limitedSeries.Channel,
                 limitedSeries.Kind.ToListKindModel(),
                 limitedSeries.ImdbId?.Value,
+                limitedSeries.TmdbId?.Value,
                 limitedSeries.RottenTomatoesId?.Value,
                 limitedSeries.RottenTomatoesSubId?.Value,
                 limitedSeries.ActiveColor.HexValue,
@@ -38,6 +39,7 @@ public static class LimitedSeriesMappingExtensions
             limitedSeries.Channel = request.Value.Channel;
             limitedSeries.Kind = kind;
             limitedSeries.ImdbId = ImdbId.Nullable(request.Value.ImdbId);
+            limitedSeries.TmdbId = TmdbId.Nullable(request.Value.TmdbId);
             limitedSeries.RottenTomatoesId = RottenTomatoesId.Nullable(request.Value.RottenTomatoesId);
             limitedSeries.RottenTomatoesSubId = RottenTomatoesId.Nullable(request.Value.RottenTomatoesSubId);
 
@@ -58,6 +60,7 @@ public static class LimitedSeriesMappingExtensions
                 kind)
             {
                 ImdbId = ImdbId.Nullable(request.Value.ImdbId),
+                TmdbId = TmdbId.Nullable(request.Value.TmdbId),
                 RottenTomatoesId = RottenTomatoesId.Nullable(request.Value.RottenTomatoesId),
                 RottenTomatoesSubId = RottenTomatoesId.Nullable(request.Value.RottenTomatoesSubId)
             };

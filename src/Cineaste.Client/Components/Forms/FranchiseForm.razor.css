@@ -84,6 +84,14 @@
   display: block;
 }
 
+.form-links {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
 .form-checkboxes {
   display: flex;
   flex-direction: row;

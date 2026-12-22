@@ -264,8 +264,20 @@
   <data name="Link.Imdb" xml:space="preserve">
     <value>IMDb</value>
   </data>
+  <data name="Link.Tmdb" xml:space="preserve">
+    <value>TMDB</value>
+  </data>
   <data name="Link.ImdbUrlFormat" xml:space="preserve">
     <value>https://www.imdb.com/title/{0}</value>
+  </data>
+  <data name="Link.TmdbUrlFormat.Movie" xml:space="preserve">
+    <value>https://www.themoviedb.org/movie/{0}</value>
+  </data>
+  <data name="Link.TmdbUrlFormat.Tv" xml:space="preserve">
+    <value>https://www.themoviedb.org/tv/{0}</value>
+  </data>
+  <data name="Link.TmdbUrlFormat.Collection" xml:space="preserve">
+    <value>https://www.themoviedb.org/collection/{0}</value>
   </data>
   <data name="Link.RottenTomatoes" xml:space="preserve">
     <value>Rotten Tomatoes</value>
@@ -401,6 +413,18 @@
   </data>
   <data name="MovieForm.ImdbId" xml:space="preserve">
     <value>IMDb ID</value>
+  </data>
+  <data name="MovieForm.TmdbId" xml:space="preserve">
+    <value>TMDB ID</value>
+  </data>
+  <data name="SeriesForm.TmdbId" xml:space="preserve">
+    <value>TMDB ID</value>
+  </data>
+  <data name="LimitedSeriesForm.TmdbId" xml:space="preserve">
+    <value>TMDB ID</value>
+  </data>
+  <data name="FranchiseForm.TmdbId" xml:space="preserve">
+    <value>TMDB ID</value>
   </data>
   <data name="LimitedSeriesForm.ImdbId" xml:space="preserve">
     <value>IMDb ID</value>

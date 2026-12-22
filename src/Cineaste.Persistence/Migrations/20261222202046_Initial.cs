@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261209215612_Initial : Migration
+public partial class _20261222202046_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -360,6 +360,7 @@ public partial class _20261209215612_Initial : Migration
                 movie_kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 series_kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 kind_source = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
+                tmdb_id = table.Column<long>(type: "bigint", nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)
             },
@@ -396,6 +397,7 @@ public partial class _20261209215612_Initial : Migration
                 channel = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                tmdb_id = table.Column<long>(type: "bigint", nullable: true),
                 rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
                 rotten_tomatoes_sub_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
@@ -441,6 +443,7 @@ public partial class _20261209215612_Initial : Migration
                 is_released = table.Column<bool>(type: "boolean", nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                tmdb_id = table.Column<long>(type: "bigint", nullable: true),
                 rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)
@@ -472,6 +475,7 @@ public partial class _20261209215612_Initial : Migration
                 release_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                tmdb_id = table.Column<long>(type: "bigint", nullable: true),
                 rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)

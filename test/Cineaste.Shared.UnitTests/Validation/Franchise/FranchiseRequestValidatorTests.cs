@@ -132,6 +132,7 @@ public class FranchiseRequestValidatorTests
         IEnumerable<FranchiseItemRequest>? items = null,
         Guid kindId = default,
         FranchiseKindSource kindSource = FranchiseKindSource.Movie,
+        long? tmdbId = null,
         bool showTitles = false,
         bool isLooselyConnected = true,
         bool continueNumbering = false) =>
@@ -143,6 +144,7 @@ public class FranchiseRequestValidatorTests
                     new FranchiseItemRequest(Guid.CreateVersion7(), FranchiseItemType.Movie, 1, true)).AsValue(),
             kindId,
             kindSource,
+            tmdbId,
             showTitles,
             isLooselyConnected,
             continueNumbering,

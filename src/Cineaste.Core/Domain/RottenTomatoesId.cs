@@ -9,6 +9,7 @@ public readonly record struct RottenTomatoesId
             ? value
             : throw new ArgumentOutOfRangeException(nameof(value));
 
+    [return: NotNullIfNotNull(nameof(value))]
     public static RottenTomatoesId? Nullable(string? value) =>
         value is not null ? new(value) : null;
 }

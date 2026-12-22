@@ -12,6 +12,7 @@ public sealed class MovieFormModel : TitledFormModelBase<MovieRequest, MovieMode
     public ListKindModel Kind { get; set; }
 
     public string ImdbId { get; set; } = String.Empty;
+    public long? TmdbId { get; set; }
     public string RottenTomatoesId { get; set; } = String.Empty;
 
     public Guid? ParentFranchiseId { get; private set; }
@@ -41,6 +42,7 @@ public sealed class MovieFormModel : TitledFormModelBase<MovieRequest, MovieMode
             this.IsReleased,
             this.Kind.Id,
             this.ImdbId,
+            this.TmdbId,
             this.RottenTomatoesId,
             this.ParentFranchiseId);
 
@@ -55,6 +57,7 @@ public sealed class MovieFormModel : TitledFormModelBase<MovieRequest, MovieMode
         this.IsReleased = movie?.IsReleased ?? true;
         this.Kind = movie?.Kind ?? this.defaultKind;
         this.ImdbId = movie?.ImdbId ?? String.Empty;
+        this.TmdbId = movie?.TmdbId;
         this.RottenTomatoesId = movie?.RottenTomatoesId ?? String.Empty;
 
         if (movie?.FranchiseItem is { } franchiseItem)

@@ -81,6 +81,15 @@
                             </MudLink>
                         }
 
+                        @if (this.HasTmdbId())
+                        {
+                            string href = String.Format(this.Loc["Link.TmdbUrlFormat.Movie"], this.FormModel.TmdbId);
+
+                            <MudLink Href="@href" Target="_blank">
+                                @this.Loc["Link.Tmdb"]
+                            </MudLink>
+                        }
+
                         @if (this.HasRottenTomatoesId())
                         {
                             string href = String.Format(
@@ -167,6 +176,19 @@
                         />
 
                         <ErrorPresenter ErrorCode="Movie.ImdbId.*" Trigger="@this.FormModel.ImdbId" />
+                    </div>
+                    
+                    <div>
+                        <MudNumericField
+                            @bind-Value="@this.FormModel.TmdbId"
+                            Label="@this.Loc["MovieForm.TmdbId"]"
+                            HideSpinButtons="true"
+                            Min="1"
+                            Immediate="true"
+                            Class="form-field"
+                        />
+
+                        <ErrorPresenter ErrorCode="Movie.TmdbId.*" Trigger="@this.FormModel.TmdbId" />
                     </div>
 
                     <div>

@@ -25,6 +25,8 @@ public sealed class Movie : FranchiseItemEntity<Movie>
 
     public ImdbId? ImdbId { get; set; }
 
+    public TmdbId? TmdbId { get; set; }
+
     public RottenTomatoesId? RottenTomatoesId { get; set; }
 
     public PosterHash? PosterHash { get; set; }

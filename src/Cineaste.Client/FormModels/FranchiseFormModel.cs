@@ -10,6 +10,8 @@ public sealed class FranchiseFormModel : TitledFormModelBase<FranchiseRequest, F
     public ListKindModel Kind { get; set; }
     public FranchiseKindSource KindSource { get; set; }
 
+    public long? TmdbId { get; set; }
+
     public bool ShowTitles { get; set; }
     public bool IsLooselyConnected { get; set; }
     public bool ContinueNumbering { get; set; }
@@ -42,6 +44,7 @@ public sealed class FranchiseFormModel : TitledFormModelBase<FranchiseRequest, F
                 .AsValue(),
             this.Kind.Id,
             this.KindSource,
+            this.TmdbId,
             this.ShowTitles,
             this.IsLooselyConnected,
             this.ContinueNumbering,
@@ -147,6 +150,8 @@ public sealed class FranchiseFormModel : TitledFormModelBase<FranchiseRequest, F
 
         this.Kind = franchise?.Kind ?? this.defaultKind;
         this.KindSource = franchise?.KindSource ?? FranchiseKindSource.Movie;
+
+        this.TmdbId = franchise?.TmdbId;
 
         this.ShowTitles = franchise?.ShowTitles ?? false;
         this.IsLooselyConnected = franchise?.IsLooselyConnected ?? false;

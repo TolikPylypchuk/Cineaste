@@ -18,6 +18,7 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
     public ReadOnlyObservableCollection<ISeriesComponentFormModel> Components { get; }
 
     public string ImdbId { get; set; } = String.Empty;
+    public long? TmdbId { get; set; }
     public string RottenTomatoesId { get; set; } = String.Empty;
 
     public Guid? ParentFranchiseId { get; private set; }
@@ -174,6 +175,7 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
                 .ToImmutableList()
                 .AsValue(),
             this.ImdbId,
+            this.TmdbId,
             this.RottenTomatoesId,
             this.ParentFranchiseId);
 
@@ -187,6 +189,7 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
         this.ReleaseStatus = series?.ReleaseStatus ?? SeriesReleaseStatus.NotStarted;
         this.Kind = series?.Kind ?? this.defaultKind;
         this.ImdbId = series?.ImdbId ?? String.Empty;
+        this.TmdbId = series?.TmdbId;
         this.RottenTomatoesId = series?.RottenTomatoesId ?? String.Empty;
 
         this.components.Clear();
