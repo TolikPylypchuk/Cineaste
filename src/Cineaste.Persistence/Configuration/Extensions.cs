@@ -62,6 +62,16 @@ internal static class Extensions
             builder.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_episode_count_positive", "episode_count > 0"));
         }
 
+        public void HasImdbRating(string tableName) =>
+            builder.HasRating(tableName, "imdb_rating");
+
+        public void HasTmdbRating(string tableName) =>
+            builder.HasRating(tableName, "tmdb_rating");
+
+        public void HasRating(string tableName, string columnName) =>
+            builder.ToTable(t => t.HasCheckConstraint(
+                $"ch_{tableName}_{columnName}_valid", $"{columnName} >= 0.0 AND {columnName} <= 10.0"));
+
         public void HasPosterHash(Expression<Func<T, PosterHash?>> posterHashProperty, string tableName)
         {
             builder.Property(posterHashProperty)

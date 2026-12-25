@@ -20,6 +20,8 @@ internal sealed class SeasonTypeConfiguration : IEntityTypeConfiguration<Season>
         season.ToTable(t => t.HasCheckConstraint("ch_seasons_channel_not_empty", "channel <> ''"));
         season.ToTable(t => t.HasCheckConstraint("ch_seasons_sequence_number_positive", "sequence_number > 0"));
 
+        season.HasTmdbRating("seasons");
+
         season.HasMany(s => s.Parts)
             .WithOne()
             .IsRequired()

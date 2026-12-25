@@ -132,7 +132,7 @@ public class FranchiseRequestValidatorTests
         IEnumerable<FranchiseItemRequest>? items = null,
         Guid kindId = default,
         FranchiseKindSource kindSource = FranchiseKindSource.Movie,
-        long? tmdbId = null,
+        int? tmdbId = null,
         bool showTitles = false,
         bool isLooselyConnected = true,
         bool continueNumbering = false) =>

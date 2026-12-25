@@ -17,6 +17,8 @@ public static class SeriesMappingExtensions
                 series.ImdbId?.Value,
                 series.TmdbId?.Value,
                 series.RottenTomatoesId?.Value,
+                series.ImdbRating?.Value,
+                series.TmdbRating?.Value,
                 series.ActiveColor.HexValue,
                 series.ListItem?.SequenceNumber ?? 0,
                 posterUrlProvider.GetPosterUrl(series.Id, series.PosterHash),
@@ -186,6 +188,9 @@ public static class SeriesMappingExtensions
                 episode.Month.Value,
                 episode.Year,
                 episode.RottenTomatoesId?.Value,
+                episode.TmdbSpecialEpisode?.SeasonNumber,
+                episode.TmdbSpecialEpisode?.EpisodeNumber,
+                episode.TmdbRating?.Value,
                 posterUrlProvider.GetPosterUrl(series.Id, episode.Id, episode.PosterHash));
 
         private void Update(SpecialEpisodeRequest request)

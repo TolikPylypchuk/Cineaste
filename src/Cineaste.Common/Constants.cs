@@ -15,6 +15,9 @@ public static partial class Constants
     public const int ColorLength = 7;
     public const string ColorHexRegexPattern = "^#[0-9A-Fa-f]{6}$";
 
+    public const decimal MinRatingValue = 0.0M;
+    public const decimal MaxRatingValue = 10.0M;
+
     public static readonly Regex ColorHexRegex = GenerateColorHexRegex();
     public static readonly Regex ImdbIdRegex = GenerateImdbIdRegex();
     public static readonly Regex RottenTomatoesIdRegex = GenerateRottenTomatoesIdRegex();

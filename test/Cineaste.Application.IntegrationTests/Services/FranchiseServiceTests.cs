@@ -394,7 +394,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         Id<Movie> movieId,
         Guid kindId,
         FranchiseKindSource kindSource,
-        long? tmdbId = null,
+        int? tmdbId = null,
         bool showTitles = false,
         bool isLooselyConnected = false,
         bool continueNumbering = false) =>
@@ -410,7 +410,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
     private FranchiseRequest CreateFranchiseRequest(
         Guid kindId,
         FranchiseKindSource kindSource,
-        long? tmdbId = null,
+        int? tmdbId = null,
         bool showTitles = false,
         bool isLooselyConnected = false,
         bool continueNumbering = false,

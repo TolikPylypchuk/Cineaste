@@ -18,6 +18,8 @@ public static class LimitedSeriesMappingExtensions
                 limitedSeries.TmdbId?.Value,
                 limitedSeries.RottenTomatoesId?.Value,
                 limitedSeries.RottenTomatoesSubId?.Value,
+                limitedSeries.ImdbRating?.Value,
+                limitedSeries.TmdbRating?.Value,
                 limitedSeries.ActiveColor.HexValue,
                 limitedSeries.ListItem?.SequenceNumber ?? 0,
                 posterUrlProvider.GetPosterUrl(limitedSeries.Id, limitedSeries.PosterHash),

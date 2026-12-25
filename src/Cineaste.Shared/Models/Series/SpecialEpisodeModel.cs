@@ -11,4 +11,7 @@ public sealed record SpecialEpisodeModel(
     int Month,
     int Year,
     string? RottenTomatoesId,
+    int? TmdbSeasonNumber,
+    int? TmdbEpisodeNumber,
+    decimal? TmdbRating,
     string? PosterUrl) : SeriesComponentModel;

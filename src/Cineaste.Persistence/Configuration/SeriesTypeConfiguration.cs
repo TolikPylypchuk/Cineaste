@@ -39,6 +39,9 @@ internal sealed class SeriesTypeConfiguration : IEntityTypeConfiguration<Series>
         series.Property(s => s.RottenTomatoesId)
             .HasMaxLength(MaxExternalIdLength);
 
+        series.HasImdbRating("series");
+        series.HasTmdbRating("series");
+
         series.HasPosterHash(s => s.PosterHash, "series");
 
         series.HasTags(s => s.Tags, "series_tags");

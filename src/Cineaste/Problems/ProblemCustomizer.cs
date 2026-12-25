@@ -59,6 +59,11 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Status = Status400BadRequest;
                 problemDetails.Extensions[Props.KindIds] = ex.KindIds;
                 break;
+            case TmdbIntegrationNotConfiguredException ex:
+                problemDetails.Type = this.CreateProblemType(Types.Integration, Types.Tmdb, Types.NotConfigured);
+                problemDetails.Title = "The TMDB integration is not configured";
+                problemDetails.Status = Status501NotImplemented;
+                break;
             default:
                 this.CustomizeDefaultProblemDetails(problemDetails);
                 break;
@@ -266,6 +271,7 @@ file static class Types
     public const string FranchiseItem = "franchise-item";
     public const string FranchiseItems = "franchise-items";
 
+    public const string Integration = "integration";
     public const string Invalid = "invalid";
 
     public const string Kind = "kind";
@@ -280,6 +286,7 @@ file static class Types
     public const string Movie = "movie";
     public const string MovieKind = "movie-kind";
 
+    public const string NotConfigured = "not-configured";
     public const string NotFound = "not-found";
     public const string NotImplemented = "not-implemented";
 
@@ -291,6 +298,7 @@ file static class Types
     public const string SeriesKind = "series-kind";
     public const string SpecialEpisode = "special-episode";
 
+    public const string Tmdb = "tmdb";
     public const string Type = "type";
 
     public const string Unhandled = "unhandled";

@@ -158,6 +158,12 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
         builder.Properties<TmdbId>()
             .HaveConversion<TmdbIdConverter>();
 
+        builder.Properties<ImdbRating>()
+            .HaveConversion<ImdbRatingConverter>();
+
+        builder.Properties<TmdbRating>()
+            .HaveConversion<TmdbRatingConverter>();
+
         builder.Properties<Month>()
             .HaveConversion<MonthConverter>();
 

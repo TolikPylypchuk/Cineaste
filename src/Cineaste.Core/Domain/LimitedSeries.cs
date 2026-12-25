@@ -45,6 +45,9 @@ public sealed class LimitedSeries : FranchiseItemEntity<LimitedSeries>
 
     public RottenTomatoesId? RottenTomatoesSubId { get; set; }
 
+    public ImdbRating? ImdbRating { get; set; }
+    public TmdbRating? TmdbRating { get; set; }
+
     public PosterHash? PosterHash { get; set; }
 
     public IReadOnlySet<TagContainer> Tags =>

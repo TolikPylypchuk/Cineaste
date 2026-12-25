@@ -12,7 +12,7 @@ public static class CineasteOpenApiExtensions
     {
         public IServiceCollection AddCineasteOpenApi(IConfiguration config) =>
             services
-                .Configure<CineasteOpenApiOptions>(config)
+                .Configure<CineasteOpenApiOptions>(config.GetSection("OpenApi"))
                 .AddOpenApi("api", options =>
                 {
                     options.AddDocumentTransformer((document, context, token) =>

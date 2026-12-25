@@ -234,7 +234,7 @@ public class LimitedSeriesRequestValidatorTests
         bool isSingleDayRelease = false,
         string? channel = "Test",
         string? imdbId = null,
-        long? tmdbId = null,
+        int? tmdbId = null,
         string? rottenTomatoesId = null,
         string? rottenTomatoesSubId = null) =>
         new(

@@ -10,7 +10,7 @@ public sealed class FranchiseFormModel : TitledFormModelBase<FranchiseRequest, F
     public ListKindModel Kind { get; set; }
     public FranchiseKindSource KindSource { get; set; }
 
-    public long? TmdbId { get; set; }
+    public int? TmdbId { get; set; }
 
     public bool ShowTitles { get; set; }
     public bool IsLooselyConnected { get; set; }

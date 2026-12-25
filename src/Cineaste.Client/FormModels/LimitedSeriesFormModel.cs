@@ -14,7 +14,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
     public ListKindModel Kind { get; set; }
 
     public string ImdbId { get; set; } = String.Empty;
-    public long? TmdbId { get; set; }
+    public int? TmdbId { get; set; }
     public string RottenTomatoesId { get; set; } = String.Empty;
     public string RottenTomatoesSubId { get; set; } = String.Empty;
 

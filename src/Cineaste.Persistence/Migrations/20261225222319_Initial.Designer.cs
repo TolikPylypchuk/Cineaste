@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 [DbContext(typeof(CineasteDbContext))]
-[Migration("20261222202046_Initial")]
-partial class _20261222202046_Initial
+[Migration("20261225222319_Initial")]
+partial class _20261225222319_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -80,8 +80,8 @@ partial class _20261222202046_Initial
                     .HasColumnType("boolean")
                     .HasColumnName("show_titles");
 
-                b.Property<long?>("TmdbId")
-                    .HasColumnType("bigint")
+                b.Property<int?>("TmdbId")
+                    .HasColumnType("integer")
                     .HasColumnName("tmdb_id");
 
                 b.HasKey("Id")
@@ -189,6 +189,10 @@ partial class _20261222202046_Initial
                     .HasColumnType("character varying(50)")
                     .HasColumnName("imdb_id");
 
+                b.Property<decimal?>("ImdbRating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("imdb_rating");
+
                 b.Property<Guid>("KindId")
                     .HasColumnType("uuid")
                     .HasColumnName("kind_id");
@@ -215,9 +219,13 @@ partial class _20261222202046_Initial
                     .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_sub_id");
 
-                b.Property<long?>("TmdbId")
-                    .HasColumnType("bigint")
+                b.Property<int?>("TmdbId")
+                    .HasColumnType("integer")
                     .HasColumnName("tmdb_id");
+
+                b.Property<decimal?>("TmdbRating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("tmdb_rating");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
@@ -274,6 +282,8 @@ partial class _20261222202046_Initial
 
                         t.HasCheckConstraint("ch_limited_series_episode_count_positive", "episode_count > 0");
 
+                        t.HasCheckConstraint("ch_limited_series_imdb_rating_valid", "imdb_rating >= 0.0 AND imdb_rating <= 10.0");
+
                         t.HasCheckConstraint("ch_limited_series_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
 
                         t.HasCheckConstraint("ch_limited_series_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
@@ -281,6 +291,8 @@ partial class _20261222202046_Initial
                         t.HasCheckConstraint("ch_limited_series_start_month_valid", "start_month >= 1 AND start_month <= 12");
 
                         t.HasCheckConstraint("ch_limited_series_start_year_positive", "start_year > 0");
+
+                        t.HasCheckConstraint("ch_limited_series_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
                     });
             });
 
@@ -477,6 +489,10 @@ partial class _20261222202046_Initial
                     .HasColumnType("character varying(50)")
                     .HasColumnName("imdb_id");
 
+                b.Property<decimal?>("ImdbRating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("imdb_rating");
+
                 b.Property<bool>("IsReleased")
                     .HasColumnType("boolean")
                     .HasColumnName("is_released");
@@ -500,9 +516,13 @@ partial class _20261222202046_Initial
                     .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
 
-                b.Property<long?>("TmdbId")
-                    .HasColumnType("bigint")
+                b.Property<int?>("TmdbId")
+                    .HasColumnType("integer")
                     .HasColumnName("tmdb_id");
+
+                b.Property<decimal?>("TmdbRating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("tmdb_rating");
 
                 b.Property<int>("Year")
                     .HasColumnType("integer")
@@ -520,7 +540,11 @@ partial class _20261222202046_Initial
 
                 b.ToTable("movies", t =>
                     {
+                        t.HasCheckConstraint("ch_movies_imdb_rating_valid", "imdb_rating >= 0.0 AND imdb_rating <= 10.0");
+
                         t.HasCheckConstraint("ch_movies_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+
+                        t.HasCheckConstraint("ch_movies_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
 
                         t.HasCheckConstraint("ch_movies_year_positive", "year > 0");
                     });
@@ -650,6 +674,10 @@ partial class _20261222202046_Initial
                     .HasColumnType("uuid")
                     .HasColumnName("series_id");
 
+                b.Property<decimal?>("TmdbRating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("tmdb_rating");
+
                 b.Property<string>("WatchStatus")
                     .IsRequired()
                     .HasMaxLength(20)
@@ -667,6 +695,8 @@ partial class _20261222202046_Initial
                         t.HasCheckConstraint("ch_seasons_channel_not_empty", "channel <> ''");
 
                         t.HasCheckConstraint("ch_seasons_sequence_number_positive", "sequence_number > 0");
+
+                        t.HasCheckConstraint("ch_seasons_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
                     });
             });
 
@@ -794,6 +824,10 @@ partial class _20261222202046_Initial
                     .HasColumnType("character varying(50)")
                     .HasColumnName("imdb_id");
 
+                b.Property<decimal?>("ImdbRating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("imdb_rating");
+
                 b.Property<Guid>("KindId")
                     .HasColumnType("uuid")
                     .HasColumnName("kind_id");
@@ -815,9 +849,13 @@ partial class _20261222202046_Initial
                     .HasColumnType("character varying(50)")
                     .HasColumnName("rotten_tomatoes_id");
 
-                b.Property<long?>("TmdbId")
-                    .HasColumnType("bigint")
+                b.Property<int?>("TmdbId")
+                    .HasColumnType("integer")
                     .HasColumnName("tmdb_id");
+
+                b.Property<decimal?>("TmdbRating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("tmdb_rating");
 
                 b.Property<string>("WatchStatus")
                     .IsRequired()
@@ -837,7 +875,11 @@ partial class _20261222202046_Initial
 
                 b.ToTable("series", t =>
                     {
+                        t.HasCheckConstraint("ch_series_imdb_rating_valid", "imdb_rating >= 0.0 AND imdb_rating <= 10.0");
+
                         t.HasCheckConstraint("ch_series_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+
+                        t.HasCheckConstraint("ch_series_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
                     });
             });
 
@@ -982,9 +1024,24 @@ partial class _20261222202046_Initial
                     .HasColumnType("uuid")
                     .HasColumnName("series_id");
 
+                b.Property<decimal?>("TmdbRating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("tmdb_rating");
+
                 b.Property<int>("Year")
                     .HasColumnType("integer")
                     .HasColumnName("year");
+
+                b.ComplexProperty(typeof(Dictionary<string, object>), "TmdbSpecialEpisode", "Cineaste.Core.Domain.SpecialEpisode.TmdbSpecialEpisode#TmdbSpecialEpisode", b1 =>
+                    {
+                        b1.Property<int>("EpisodeNumber")
+                            .HasColumnType("integer")
+                            .HasColumnName("tmdb_episode_number");
+
+                        b1.Property<int>("SeasonNumber")
+                            .HasColumnType("integer")
+                            .HasColumnName("tmdb_season_number");
+                    });
 
                 b.HasKey("Id")
                     .HasName("pk_special_episodes");
@@ -1001,6 +1058,12 @@ partial class _20261222202046_Initial
                         t.HasCheckConstraint("ch_special_episodes_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
 
                         t.HasCheckConstraint("ch_special_episodes_sequence_number_positive", "sequence_number > 0");
+
+                        t.HasCheckConstraint("ch_special_episodes_tmdb_episode_number", "tmdb_episode_number > 0");
+
+                        t.HasCheckConstraint("ch_special_episodes_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
+
+                        t.HasCheckConstraint("ch_special_episodes_tmdb_season_number", "tmdb_season_number >= 0");
 
                         t.HasCheckConstraint("ch_special_episodes_year_positive", "year > 0");
                     });

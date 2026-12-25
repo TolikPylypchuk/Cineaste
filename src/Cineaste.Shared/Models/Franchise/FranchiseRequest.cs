@@ -8,7 +8,7 @@ public record FranchiseRequest(
     ImmutableValueList<FranchiseItemRequest> Items,
     Guid KindId,
     FranchiseKindSource KindSource,
-    long? TmdbId,
+    int? TmdbId,
     bool ShowTitles,
     bool IsLooselyConnected,
     bool ContinueNumbering,

@@ -28,6 +28,9 @@ internal sealed class LimitedSeriesTypeConfiguration : IEntityTypeConfiguration<
         limitedSeries.Property(ls => ls.RottenTomatoesSubId)
             .HasMaxLength(MaxExternalIdLength);
 
+        limitedSeries.HasImdbRating("limited_series");
+        limitedSeries.HasTmdbRating("limited_series");
+
         limitedSeries.HasReleasePeriod(ls => ls.Period, "limited_series");
         limitedSeries.HasPosterHash(ls => ls.PosterHash, "limited_series");
 

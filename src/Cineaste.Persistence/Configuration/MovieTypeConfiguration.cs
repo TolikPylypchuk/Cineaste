@@ -20,6 +20,9 @@ internal sealed class MovieTypeConfiguration : IEntityTypeConfiguration<Movie>
         movie.Property(m => m.RottenTomatoesId)
             .HasMaxLength(MaxExternalIdLength);
 
+        movie.HasImdbRating("movies");
+        movie.HasTmdbRating("movies");
+
         movie.HasPosterHash(m => m.PosterHash, "movies");
 
         movie.HasTags(m => m.Tags, "movie_tags");

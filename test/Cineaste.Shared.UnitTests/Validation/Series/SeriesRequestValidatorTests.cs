@@ -248,7 +248,7 @@ public class SeriesRequestValidatorTests
         IEnumerable<SeasonRequest>? seasons = null,
         IEnumerable<SpecialEpisodeRequest>? specialEpisodes = null,
         string? imdbId = null,
-        long? tmdbId = null,
+        int? tmdbId = null,
         string? rottenTomatoesId = null) =>
         new(
             TitleRequests(titles, differentTitleSequenceNumbers),

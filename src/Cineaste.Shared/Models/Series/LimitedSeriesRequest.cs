@@ -11,7 +11,7 @@ public sealed record LimitedSeriesRequest(
     string Channel,
     Guid KindId,
     string? ImdbId,
-    long? TmdbId,
+    int? TmdbId,
     string? RottenTomatoesId,
     string? RottenTomatoesSubId,
     Guid? ParentFranchiseId) : IValidatable<LimitedSeriesRequest>, ITitledRequest

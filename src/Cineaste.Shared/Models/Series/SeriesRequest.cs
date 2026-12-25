@@ -11,7 +11,7 @@ public sealed record SeriesRequest(
     ImmutableValueList<SeasonRequest> Seasons,
     ImmutableValueList<SpecialEpisodeRequest> SpecialEpisodes,
     string? ImdbId,
-    long? TmdbId,
+    int? TmdbId,
     string? RottenTomatoesId,
     Guid? ParentFranchiseId) : IValidatable<SeriesRequest>, ITitledRequest
 {

@@ -21,5 +21,21 @@ internal sealed class SpecialEpisodeTypeConfiguration : IEntityTypeConfiguration
 
         episode.Property(e => e.RottenTomatoesId)
             .HasMaxLength(MaxExternalIdLength);
+
+        episode.ComplexProperty(
+            e => e.TmdbSpecialEpisode,
+            tse =>
+            {
+                tse.Property(t => t.SeasonNumber).HasColumnName("tmdb_season_number");
+                tse.Property(t => t.EpisodeNumber).HasColumnName("tmdb_episode_number");
+            });
+
+        episode.ToTable(t =>
+        {
+            t.HasCheckConstraint("ch_special_episodes_tmdb_season_number", "tmdb_season_number >= 0");
+            t.HasCheckConstraint("ch_special_episodes_tmdb_episode_number", "tmdb_episode_number > 0");
+        });
+
+        episode.HasTmdbRating("special_episodes");
     }
 }

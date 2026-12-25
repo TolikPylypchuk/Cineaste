@@ -9,6 +9,7 @@ public static class ApiEndpoints
             var api = endpoints.MapGroup("/api");
 
             api.MapCultureEndpoints();
+            api.MapIntegrationEndpoints();
             api.MapListEndpoints();
             api.MapMovieEndpoints();
             api.MapSeriesEndpoints();

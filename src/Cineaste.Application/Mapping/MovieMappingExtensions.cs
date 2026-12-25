@@ -16,6 +16,8 @@ public static class MovieMappingExtensions
                 movie.ImdbId?.Value,
                 movie.TmdbId?.Value,
                 movie.RottenTomatoesId?.Value,
+                movie.ImdbRating?.Value,
+                movie.TmdbRating?.Value,
                 movie.ActiveColor.HexValue,
                 movie.ListItem?.SequenceNumber ?? 0,
                 posterUrlProvider.GetPosterUrl(movie.Id, movie.PosterHash),

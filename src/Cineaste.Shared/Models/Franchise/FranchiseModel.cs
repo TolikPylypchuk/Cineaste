@@ -11,7 +11,7 @@ public record FranchiseModel(
     bool IsLooselyConnected,
     bool ContinueNumbering,
     string ListItemColor,
-    long? TmdbId,
+    int? TmdbId,
     int ListSequenceNumber,
     string? PosterUrl,
     FranchiseItemInfoModel? FranchiseItem) : IIdentifyableModel, ITitledModel;

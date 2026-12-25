@@ -18,7 +18,7 @@ public sealed class SeriesFormModel : TitledFormModelBase<SeriesRequest, SeriesM
     public ReadOnlyObservableCollection<ISeriesComponentFormModel> Components { get; }
 
     public string ImdbId { get; set; } = String.Empty;
-    public long? TmdbId { get; set; }
+    public int? TmdbId { get; set; }
     public string RottenTomatoesId { get; set; } = String.Empty;
 
     public Guid? ParentFranchiseId { get; private set; }

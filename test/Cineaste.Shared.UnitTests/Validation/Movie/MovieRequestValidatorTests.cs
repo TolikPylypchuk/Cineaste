@@ -156,7 +156,7 @@ public sealed class MovieRequestValidatorTests
     }
 
     [Property(DisplayName = "Validator should validate TMDb ID")]
-    public void ValidatorShouldValidateTmdbId(long? tmdbId)
+    public void ValidatorShouldValidateTmdbId(int? tmdbId)
     {
         var result = validator.TestValidate(this.Request(tmdbId: tmdbId));
 
@@ -195,7 +195,7 @@ public sealed class MovieRequestValidatorTests
         bool isWatched = false,
         bool isReleased = true,
         string? imdbId = null,
-        long? tmdbId = null,
+        int? tmdbId = null,
         string? rottenTomatoesId = null) =>
         new(
             TitleRequests(titles, differentTitleSequenceNumbers),

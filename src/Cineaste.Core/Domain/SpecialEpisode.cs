@@ -31,6 +31,10 @@ public sealed class SpecialEpisode : TitledEntity<SpecialEpisode>
 
     public RottenTomatoesId? RottenTomatoesId { get; set; }
 
+    public TmdbSpecialEpisode? TmdbSpecialEpisode { get; set; }
+
+    public TmdbRating? TmdbRating { get; set; }
+
     public PosterHash? PosterHash { get; set; }
 
     public SpecialEpisode(

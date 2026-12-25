@@ -22,6 +22,8 @@ public sealed class Season : TitledEntity<Season>
         set => field = Require.Positive(value);
     }
 
+    public TmdbRating? TmdbRating { get; set; }
+
     public IReadOnlyCollection<SeasonPart> Parts =>
         this.parts.AsReadOnly();
 

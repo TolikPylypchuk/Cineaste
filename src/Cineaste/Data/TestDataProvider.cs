@@ -250,7 +250,7 @@ internal sealed partial class TestDataProvider(
         MovieKind kind,
         int year,
         string imdbId,
-        long tmdbId,
+        int tmdbId,
         string rottenTomatoesId,
         bool isReleased = true) =>
         this.CreateMovie(title, title, kind, year, imdbId, tmdbId, rottenTomatoesId, isReleased);
@@ -261,7 +261,7 @@ internal sealed partial class TestDataProvider(
         MovieKind kind,
         int year,
         string imdbId,
-        long tmdbId,
+        int tmdbId,
         string rottenTomatoesId,
         bool isReleased = true) =>
         new(
@@ -478,7 +478,8 @@ internal sealed partial class TestDataProvider(
             channel,
             sequenceNumber: 4)
         {
-            RottenTomatoesId = new RottenTomatoesId("tv/sherlock/15886")
+            RottenTomatoesId = new RottenTomatoesId("tv/sherlock/15886"),
+            TmdbSpecialEpisode = new(0, 9)
         };
 
         var part4 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.January, 2017, Month.January, 2017, false, 3))
@@ -611,7 +612,7 @@ internal sealed partial class TestDataProvider(
         MovieKind movieKind,
         SeriesKind seriesKind,
         FranchiseKindSource kindSource,
-        long? tmdbId = null,
+        int? tmdbId = null,
         bool? showTitles = null,
         bool isLooselyConnected = false) =>
         new(

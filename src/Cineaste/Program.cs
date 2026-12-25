@@ -109,7 +109,7 @@ builder.Services.AddAntiforgery(options =>
 TypeDescriptor.AddAttributes(typeof(Id<CineasteUser>), new TypeConverterAttribute(typeof(IdConverter<CineasteUser>)));
 
 builder.Services.AddHttpClient();
-builder.Services.AddCineasteOpenApi(builder.Configuration.GetSection("OpenApi"));
+builder.Services.AddCineasteOpenApi(builder.Configuration);
 builder.Services.AddCors();
 
 var openApiCachePolicy = "OpenApi";
@@ -119,7 +119,11 @@ builder.Services.AddOutputCache(options =>
     options.AddPolicy(openApiCachePolicy, policy => policy.Expire(TimeSpan.FromHours(1)));
 });
 
-builder.Services.AddApplicationServices();
+builder.Services
+    .AddMemoryCache()
+    .AddDistributedMemoryCache();
+
+builder.Services.AddApplicationServices(builder.Configuration);
 builder.Services.AddSingleton<IPosterUrlProvider, PosterUrlProvider>();
 
 builder.Services.AddCineasteProblemDetails();

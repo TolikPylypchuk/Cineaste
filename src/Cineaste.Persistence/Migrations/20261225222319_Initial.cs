@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261222202046_Initial : Migration
+public partial class _20261225222319_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -360,7 +360,7 @@ public partial class _20261222202046_Initial : Migration
                 movie_kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 series_kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 kind_source = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
-                tmdb_id = table.Column<long>(type: "bigint", nullable: true),
+                tmdb_id = table.Column<int>(type: "integer", nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)
             },
@@ -397,9 +397,11 @@ public partial class _20261222202046_Initial : Migration
                 channel = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
-                tmdb_id = table.Column<long>(type: "bigint", nullable: true),
+                tmdb_id = table.Column<int>(type: "integer", nullable: true),
                 rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
                 rotten_tomatoes_sub_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                imdb_rating = table.Column<decimal>(type: "numeric", nullable: true),
+                tmdb_rating = table.Column<decimal>(type: "numeric", nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 end_month = table.Column<int>(type: "integer", nullable: false),
                 end_year = table.Column<int>(type: "integer", nullable: false),
@@ -416,10 +418,12 @@ public partial class _20261222202046_Initial : Migration
                 table.CheckConstraint("ch_limited_series_end_month_valid", "end_month >= 1 AND end_month <= 12");
                 table.CheckConstraint("ch_limited_series_end_year_positive", "end_year > 0");
                 table.CheckConstraint("ch_limited_series_episode_count_positive", "episode_count > 0");
+                table.CheckConstraint("ch_limited_series_imdb_rating_valid", "imdb_rating >= 0.0 AND imdb_rating <= 10.0");
                 table.CheckConstraint("ch_limited_series_period_valid", "make_date(start_year, start_month, 1) <= make_date(end_year, end_month, 1)");
                 table.CheckConstraint("ch_limited_series_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
                 table.CheckConstraint("ch_limited_series_start_month_valid", "start_month >= 1 AND start_month <= 12");
                 table.CheckConstraint("ch_limited_series_start_year_positive", "start_year > 0");
+                table.CheckConstraint("ch_limited_series_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
                 table.ForeignKey(
                     name: "fk_limited_series_franchise_items_franchise_item_id",
                     column: x => x.franchise_item_id,
@@ -443,15 +447,19 @@ public partial class _20261222202046_Initial : Migration
                 is_released = table.Column<bool>(type: "boolean", nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
-                tmdb_id = table.Column<long>(type: "bigint", nullable: true),
+                tmdb_id = table.Column<int>(type: "integer", nullable: true),
                 rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                imdb_rating = table.Column<decimal>(type: "numeric", nullable: true),
+                tmdb_rating = table.Column<decimal>(type: "numeric", nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_movies", x => x.id);
+                table.CheckConstraint("ch_movies_imdb_rating_valid", "imdb_rating >= 0.0 AND imdb_rating <= 10.0");
                 table.CheckConstraint("ch_movies_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+                table.CheckConstraint("ch_movies_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
                 table.CheckConstraint("ch_movies_year_positive", "year > 0");
                 table.ForeignKey(
                     name: "fk_movies_franchise_items_franchise_item_id",
@@ -475,15 +483,19 @@ public partial class _20261222202046_Initial : Migration
                 release_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                 kind_id = table.Column<Guid>(type: "uuid", nullable: false),
                 imdb_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
-                tmdb_id = table.Column<long>(type: "bigint", nullable: true),
+                tmdb_id = table.Column<int>(type: "integer", nullable: true),
                 rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                imdb_rating = table.Column<decimal>(type: "numeric", nullable: true),
+                tmdb_rating = table.Column<decimal>(type: "numeric", nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
                 franchise_item_id = table.Column<Guid>(type: "uuid", nullable: true)
             },
             constraints: table =>
             {
                 table.PrimaryKey("pk_series", x => x.id);
+                table.CheckConstraint("ch_series_imdb_rating_valid", "imdb_rating >= 0.0 AND imdb_rating <= 10.0");
                 table.CheckConstraint("ch_series_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
+                table.CheckConstraint("ch_series_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
                 table.ForeignKey(
                     name: "fk_series_franchise_items_franchise_item_id",
                     column: x => x.franchise_item_id,
@@ -750,6 +762,7 @@ public partial class _20261222202046_Initial : Migration
                 release_status = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
                 channel = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
+                tmdb_rating = table.Column<decimal>(type: "numeric", nullable: true),
                 series_id = table.Column<Guid>(type: "uuid", nullable: false)
             },
             constraints: table =>
@@ -757,6 +770,7 @@ public partial class _20261222202046_Initial : Migration
                 table.PrimaryKey("pk_seasons", x => x.id);
                 table.CheckConstraint("ch_seasons_channel_not_empty", "channel <> ''");
                 table.CheckConstraint("ch_seasons_sequence_number_positive", "sequence_number > 0");
+                table.CheckConstraint("ch_seasons_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
                 table.ForeignKey(
                     name: "fk_seasons_series_series_id",
                     column: x => x.series_id,
@@ -849,8 +863,11 @@ public partial class _20261222202046_Initial : Migration
                 channel = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                 sequence_number = table.Column<int>(type: "integer", nullable: false),
                 rotten_tomatoes_id = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                tmdb_rating = table.Column<decimal>(type: "numeric", nullable: true),
                 poster_hash = table.Column<string>(type: "character(64)", fixedLength: true, maxLength: 64, nullable: true),
-                series_id = table.Column<Guid>(type: "uuid", nullable: false)
+                series_id = table.Column<Guid>(type: "uuid", nullable: false),
+                tmdb_episode_number = table.Column<int>(type: "integer", nullable: true),
+                tmdb_season_number = table.Column<int>(type: "integer", nullable: true)
             },
             constraints: table =>
             {
@@ -859,6 +876,9 @@ public partial class _20261222202046_Initial : Migration
                 table.CheckConstraint("ch_special_episodes_month_valid", "month >= 1 AND month <= 12");
                 table.CheckConstraint("ch_special_episodes_poster_hash_valid", "poster_hash ~ '^[0-9a-fA-F]{64}$'");
                 table.CheckConstraint("ch_special_episodes_sequence_number_positive", "sequence_number > 0");
+                table.CheckConstraint("ch_special_episodes_tmdb_episode_number", "tmdb_episode_number > 0");
+                table.CheckConstraint("ch_special_episodes_tmdb_rating_valid", "tmdb_rating >= 0.0 AND tmdb_rating <= 10.0");
+                table.CheckConstraint("ch_special_episodes_tmdb_season_number", "tmdb_season_number >= 0");
                 table.CheckConstraint("ch_special_episodes_year_positive", "year > 0");
                 table.ForeignKey(
                     name: "fk_special_episodes_series_series_id",

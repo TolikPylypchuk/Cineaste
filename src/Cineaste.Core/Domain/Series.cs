@@ -34,6 +34,9 @@ public sealed class Series : FranchiseItemEntity<Series>
 
     public RottenTomatoesId? RottenTomatoesId { get; set; }
 
+    public ImdbRating? ImdbRating { get; set; }
+    public TmdbRating? TmdbRating { get; set; }
+
     public PosterHash? PosterHash { get; set; }
 
     public IReadOnlyCollection<Season> Seasons =>
