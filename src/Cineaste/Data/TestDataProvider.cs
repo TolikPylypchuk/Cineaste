@@ -51,7 +51,7 @@ internal sealed partial class TestDataProvider(
 
                 if (await this.dbContext.Lists.FindAsync(user.ListId) is { } list)
                 {
-                    this.FillList(list);
+                    await this.FillList(list);
                 } else
                 {
                     this.LogCouldNotGetUserList();
@@ -68,16 +68,17 @@ internal sealed partial class TestDataProvider(
         });
     }
 
-    private void FillList(CineasteList list)
+    private async Task FillList(CineasteList list)
     {
         var liveActionMovie = list.MovieKinds.First(kind => kind.Name == "Live-Action");
         var animatedMovie = list.MovieKinds.First(kind => kind.Name == "Animation");
         var liveActionSeries = list.SeriesKinds.First(kind => kind.Name == "Live-Action");
         var animatedSeries = list.SeriesKinds.First(kind => kind.Name == "Animation");
 
-        list.AddMovie(
-            this.CreateMovie("12 Angry Men", liveActionMovie, 1957, "tt0050083", 389, "m/1000013-12_angry_men"));
-        list.AddMovie(this.CreateMovie(
+        list.AddMovie(await this.CreateMovie(
+            "12 Angry Men", liveActionMovie, 1957, "tt0050083", 389, "m/1000013-12_angry_men"));
+
+        list.AddMovie(await this.CreateMovie(
             "Anatomy of a Fall",
             "Anatomie d'une chute",
             liveActionMovie,
@@ -85,32 +86,46 @@ internal sealed partial class TestDataProvider(
             "tt17009710",
             915935,
             "m/anatomy_of_a_fall"));
-        list.AddMovie(this.CreateMovie("Poor Things", liveActionMovie, 2023, "tt14230458", 792307, "m/poor_things"));
-        list.AddMovie(this.CreateMovie("The Departed", liveActionMovie, 2006, "tt0407887", 1422, "m/departed"));
-        list.AddMovie(this.CreateMovie("Up", animatedMovie, 2009, "tt1049413", 14160, "m/up"));
-        list.AddMovie(this.CreateMovie(
+
+        list.AddMovie(
+            await this.CreateMovie("Poor Things", liveActionMovie, 2023, "tt14230458", 792307, "m/poor_things"));
+
+        list.AddMovie(await this.CreateMovie("The Departed", liveActionMovie, 2006, "tt0407887", 1422, "m/departed"));
+
+        list.AddMovie(await this.CreateMovie("Up", animatedMovie, 2009, "tt1049413", 14160, "m/up"));
+
+        list.AddMovie(await this.CreateMovie(
             "Everything Everywhere All at Once",
             liveActionMovie,
             2022,
             "tt6710474",
             545611,
             "m/everything_everywhere_all_at_once"));
-        list.AddMovie(this.CreateMovie(
+
+        list.AddMovie(await this.CreateMovie(
             "The Grand Budapest Hotel", liveActionMovie, 2014, "tt2278388", 120467, "m/the_grand_budapest_hotel"));
-        list.AddMovie(this.CreateMovie("Soul", animatedMovie, 2020, "tt2948372", 508442, "m/soul_2020"));
-        list.AddMovie(this.CreateMovie("Tangled", animatedMovie, 2010, "tt0398286", 38757, "m/tangled"));
-        list.AddMovie(this.CreateMovie("Pulp Fiction", liveActionMovie, 1994, "tt0110912", 680, "m/pulp_fiction"));
-        list.AddMovie(this.CreateMovie(
+
+        list.AddMovie(await this.CreateMovie("Soul", animatedMovie, 2020, "tt2948372", 508442, "m/soul_2020"));
+
+        list.AddMovie(await this.CreateMovie("Tangled", animatedMovie, 2010, "tt0398286", 38757, "m/tangled"));
+
+        list.AddMovie(await this.CreateMovie(
+            "Pulp Fiction", liveActionMovie, 1994, "tt0110912", 680, "m/pulp_fiction"));
+
+        list.AddMovie(await this.CreateMovie(
             "The Intouchables", "Intouchables", liveActionMovie, 2011, "tt1675434", 77338, "m/the_intouchables"));
-        list.AddMovie(this.CreateMovie(
+
+        list.AddMovie(await this.CreateMovie(
             "Amélie", "Le fabuleux destin d'Amélie Poulain", liveActionMovie, 2001, "tt0211915", 194, "m/amelie"));
-        list.AddMovie(this.CreateMovie("Ratatouille", animatedMovie, 2007, "tt0382932", 2062, "m/ratatouille"));
-        list.AddMovie(this.CreateMovie(
+
+        list.AddMovie(await this.CreateMovie("Ratatouille", animatedMovie, 2007, "tt0382932", 2062, "m/ratatouille"));
+
+        list.AddMovie(await this.CreateMovie(
             "Scott Pilgrim vs. the World", liveActionMovie, 2010, "tt0446029", 22538, "m/scott_pilgrims_vs_the_world"));
 
-        list.AddLimitedSeries(this.BandOfBrothers(liveActionSeries));
-        list.AddSeries(this.MrRobot(liveActionSeries));
-        list.AddSeries(this.Sherlock(liveActionSeries));
+        list.AddLimitedSeries(await this.BandOfBrothers(liveActionSeries));
+        list.AddSeries(await this.MrRobot(liveActionSeries));
+        list.AddSeries(await this.Sherlock(liveActionSeries));
 
         var lotr = this.CreateFranchise(
             "The Lord of the Rings",
@@ -120,7 +135,7 @@ internal sealed partial class TestDataProvider(
             119,
             showTitles: false);
 
-        var lotr1 = this.CreateMovie(
+        var lotr1 = await this.CreateMovie(
             "The Lord of the Rings: The Fellowship of the Ring",
             liveActionMovie,
             2001,
@@ -128,7 +143,7 @@ internal sealed partial class TestDataProvider(
             120,
             "m/the_lord_of_the_rings_the_fellowship_of_the_ring");
 
-        var lotr2 = this.CreateMovie(
+        var lotr2 = await this.CreateMovie(
             "The Lord of the Rings: The Two Towers",
             liveActionMovie,
             2002,
@@ -136,7 +151,7 @@ internal sealed partial class TestDataProvider(
             121,
             "m/the_lord_of_the_rings_the_two_towers");
 
-        var lotr3 = this.CreateMovie(
+        var lotr3 = await this.CreateMovie(
             "The Lord of the Rings: The Return of the King",
             liveActionMovie,
             2003,
@@ -156,7 +171,7 @@ internal sealed partial class TestDataProvider(
         var dollars = this.CreateFranchise(
             "Dollars Trilogy", liveActionMovie, liveActionSeries, FranchiseKindSource.Movie, isLooselyConnected: true);
 
-        var dollars1 = this.CreateMovie(
+        var dollars1 = await this.CreateMovie(
             "A Fistful of Dollars",
             "Per un pugno di dollari",
             liveActionMovie,
@@ -165,7 +180,7 @@ internal sealed partial class TestDataProvider(
             391,
             "m/fistful_of_dollars");
 
-        var dollars2 = this.CreateMovie(
+        var dollars2 = await this.CreateMovie(
             "For a Few Dollars More",
             "Per qualche dollaro in più",
             liveActionMovie,
@@ -174,7 +189,7 @@ internal sealed partial class TestDataProvider(
             938,
             "m/for_a_few_dollars_more");
 
-        var dollars3 = this.CreateMovie(
+        var dollars3 = await this.CreateMovie(
             "The Good, the Bad and the Ugly",
             "Il buono, il brutto, il cattivo",
             liveActionMovie,
@@ -195,10 +210,14 @@ internal sealed partial class TestDataProvider(
         var dune = this.CreateFranchise(
             "Dune", liveActionMovie, liveActionSeries, FranchiseKindSource.Movie, 726871, showTitles: false);
 
-        var dune1 = this.CreateMovie("Dune", liveActionMovie, 2021, "tt1160419", 438631, "m/dune_2020");
-        var dune2 = this.CreateMovie("Dune: Part Two", liveActionMovie, 1965, "tt15239678", 693134, "m/dune_part_two");
-        var duneProphecy = this.DuneProphecy(liveActionSeries);
-        var dune3 = this.CreateMovie(
+        var dune1 = await this.CreateMovie("Dune", liveActionMovie, 2021, "tt1160419", 438631, "m/dune_2020");
+
+        var dune2 = await this.CreateMovie(
+            "Dune: Part Two", liveActionMovie, 1965, "tt15239678", 693134, "m/dune_part_two");
+
+        var duneProphecy = await this.DuneProphecy(liveActionSeries);
+
+        var dune3 = await this.CreateMovie(
             "Dune: Part Three", liveActionMovie, 2026, "tt31378509", 1170608, "m/dune_part_three");
 
         dune.AttachMovie(dune1, true);
@@ -218,12 +237,19 @@ internal sealed partial class TestDataProvider(
 
         dc.AttachFranchise(godsAndMonsters, true);
 
-        var creatureCommandos = this.CreatureCommandos(animatedSeries);
-        var superman = this.CreateMovie("Superman", liveActionMovie, 2025, "tt5950044", 1061474, "m/superman_2025");
-        var supergirl = this.CreateMovie("Supergirl", liveActionMovie, 2026, "tt8814476", 1081003, "m/supergirl_2026");
-        var lanterns = this.Lanterns(liveActionSeries);
-        var clayface = this.CreateMovie("Clayface", liveActionMovie, 2026, "tt34890576", 1400940, "m/clayface");
-        var manOfTomorrow = this.CreateMovie(
+        var creatureCommandos = await this.CreatureCommandos(animatedSeries);
+
+        var superman = await this.CreateMovie(
+            "Superman", liveActionMovie, 2025, "tt5950044", 1061474, "m/superman_2025");
+
+        var supergirl = await this.CreateMovie(
+            "Supergirl", liveActionMovie, 2026, "tt8814476", 1081003, "m/supergirl_2026");
+
+        var lanterns = await this.Lanterns(liveActionSeries);
+
+        var clayface = await this.CreateMovie("Clayface", liveActionMovie, 2026, "tt34890576", 1400940, "m/clayface");
+
+        var manOfTomorrow = await this.CreateMovie(
             "Man of Tomorrow", liveActionMovie, 2027, "tt37833661", 1523140, "m/man_of_tomorrow", isReleased: false);
 
         godsAndMonsters.AttachSeries(creatureCommandos, true);
@@ -245,7 +271,7 @@ internal sealed partial class TestDataProvider(
         list.SortItems();
     }
 
-    private Movie CreateMovie(
+    private Task<Movie> CreateMovie(
         string title,
         MovieKind kind,
         int year,
@@ -255,7 +281,7 @@ internal sealed partial class TestDataProvider(
         bool isReleased = true) =>
         this.CreateMovie(title, title, kind, year, imdbId, tmdbId, rottenTomatoesId, isReleased);
 
-    private Movie CreateMovie(
+    private async Task<Movie> CreateMovie(
         string title,
         string originalTitle,
         MovieKind kind,
@@ -274,12 +300,14 @@ internal sealed partial class TestDataProvider(
         {
             ImdbId = new ImdbId(imdbId),
             TmdbId = new TmdbId(tmdbId),
-            RottenTomatoesId = new RottenTomatoesId(rottenTomatoesId)
+            RottenTomatoesId = new RottenTomatoesId(rottenTomatoesId),
+            ImdbRating = await this.GetImdbRating(imdbId)
         };
 
-    private LimitedSeries BandOfBrothers(SeriesKind kind)
+    private async Task<LimitedSeries> BandOfBrothers(SeriesKind kind)
     {
         const string title = "Band of Brothers";
+        const string imdbId = "tt0185906";
 
         return new(
             Id.Create<LimitedSeries>(),
@@ -290,14 +318,15 @@ internal sealed partial class TestDataProvider(
             "HBO",
             kind)
         {
-            ImdbId = new ImdbId("tt0185906"),
+            ImdbId = new ImdbId(imdbId),
             TmdbId = new TmdbId(4613),
             RottenTomatoesId = new RottenTomatoesId("tv/band_of_brothers"),
-            RottenTomatoesSubId = new RottenTomatoesId("tv/band_of_brothers/s01")
+            RottenTomatoesSubId = new RottenTomatoesId("tv/band_of_brothers/s01"),
+            ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private Series DuneProphecy(SeriesKind kind)
+    private async Task<Series> DuneProphecy(SeriesKind kind)
     {
         const string title = "Dune: Prophecy";
         const string channel = "HBO";
@@ -330,6 +359,8 @@ internal sealed partial class TestDataProvider(
             sequenceNumber: 2,
             [part2]);
 
+        const string imdbId = "tt10466872";
+
         return new(
             Id.Create<Series>(),
             [new(title, 1, false), new(title, 1, true)],
@@ -339,13 +370,14 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Running,
             kind)
         {
-            ImdbId = new ImdbId("tt10466872"),
+            ImdbId = new ImdbId(imdbId),
             TmdbId = new TmdbId(90228),
-            RottenTomatoesId = new RottenTomatoesId("tv/dune_prophecy")
+            RottenTomatoesId = new RottenTomatoesId("tv/dune_prophecy"),
+            ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private Series MrRobot(SeriesKind kind)
+    private async Task<Series> MrRobot(SeriesKind kind)
     {
         const string title = "Mr. Robot";
         const string channel = "USA";
@@ -406,6 +438,8 @@ internal sealed partial class TestDataProvider(
             sequenceNumber: 4,
             [part4]);
 
+        const string imdbId = "tt4158110";
+
         return new(
             Id.Create<Series>(),
             [new(title, 1, false), new(title, 1, true)],
@@ -415,13 +449,14 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Finished,
             kind)
         {
-            ImdbId = new ImdbId("tt4158110"),
+            ImdbId = new ImdbId(imdbId),
             TmdbId = new TmdbId(62560),
-            RottenTomatoesId = new RottenTomatoesId("tv/mr_robot")
+            RottenTomatoesId = new RottenTomatoesId("tv/mr_robot"),
+            ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private Series Sherlock(SeriesKind kind)
+    private async Task<Series> Sherlock(SeriesKind kind)
     {
         const string title = "Sherlock";
         const string channel = "BBC One";
@@ -496,6 +531,8 @@ internal sealed partial class TestDataProvider(
             sequenceNumber: 5,
             [part4]);
 
+        const string imdbId = "tt1475582";
+
         return new(
             Id.Create<Series>(),
             [new(title, 1, false), new(title, 1, true)],
@@ -505,13 +542,14 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Finished,
             kind)
         {
-            ImdbId = new ImdbId("tt1475582"),
+            ImdbId = new ImdbId(imdbId),
             TmdbId = new TmdbId(19885),
-            RottenTomatoesId = new RottenTomatoesId("tv/sherlock")
+            RottenTomatoesId = new RottenTomatoesId("tv/sherlock"),
+            ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private Series CreatureCommandos(SeriesKind kind)
+    private async Task<Series> CreatureCommandos(SeriesKind kind)
     {
         const string title = "Creature Commandos";
         const string channel = "HBO";
@@ -544,6 +582,8 @@ internal sealed partial class TestDataProvider(
             sequenceNumber: 2,
             [part2]);
 
+        const string imdbId = "tt26545355";
+
         return new(
             Id.Create<Series>(),
             [new(title, 1, false), new(title, 1, true)],
@@ -553,13 +593,14 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Running,
             kind)
         {
-            ImdbId = new ImdbId("tt26545355"),
+            ImdbId = new ImdbId(imdbId),
             TmdbId = new TmdbId(219543),
-            RottenTomatoesId = new RottenTomatoesId("tv/creature_commandos")
+            RottenTomatoesId = new RottenTomatoesId("tv/creature_commandos"),
+            ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private Series Lanterns(SeriesKind kind)
+    private async Task<Series> Lanterns(SeriesKind kind)
     {
         const string title = "Lanterns";
         const string channel = "HBO";
@@ -592,6 +633,8 @@ internal sealed partial class TestDataProvider(
             sequenceNumber: 2,
             [part2]);
 
+        const string imdbId = "tt26545992";
+
         return new(
             Id.Create<Series>(),
             [new(title, 1, false), new(title, 1, true)],
@@ -601,9 +644,10 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Running,
             kind)
         {
-            ImdbId = new ImdbId("tt26545992"),
+            ImdbId = new ImdbId(imdbId),
             TmdbId = new TmdbId(95350),
-            RottenTomatoesId = new RottenTomatoesId("tv/lanterns")
+            RottenTomatoesId = new RottenTomatoesId("tv/lanterns"),
+            ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
@@ -627,6 +671,9 @@ internal sealed partial class TestDataProvider(
         {
             TmdbId = TmdbId.Nullable(tmdbId)
         };
+
+    private async Task<ImdbRating?> GetImdbRating(string imdbId) =>
+        ImdbRating.Nullable((await this.dbContext.SavedImdbRatings.FindAsync(imdbId))?.Rating);
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Error when registering a test user: {Description} ({Code})")]
     private partial void LogUserRegistrationError(string code, string description);

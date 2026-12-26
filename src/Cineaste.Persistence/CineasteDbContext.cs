@@ -1,4 +1,5 @@
 using Cineaste.Identity;
+using Cineaste.Persistence.Entities;
 
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -29,6 +30,9 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
 
     public DbSet<FranchisePoster> FranchisePosters =>
         this.Set<FranchisePoster>();
+
+    public DbSet<SavedImdbRating> SavedImdbRatings =>
+        this.Set<SavedImdbRating>();
 
     public DbSet<LimitedSeries> LimitedSeries =>
         this.Set<LimitedSeries>();

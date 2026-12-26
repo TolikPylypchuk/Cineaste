@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Text.Json.Serialization;
 
+using Cineaste.Application.Services.Imdb;
 using Cineaste.Application.Services.Poster;
 using Cineaste.Client;
 using Cineaste.Client.Api;
@@ -24,6 +25,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 
 using MudBlazor.Services;
+
+using Npgsql;
 
 using Scalar.AspNetCore;
 
@@ -66,12 +69,16 @@ builder.Services.Configure<FormOptions>(options =>
     options.MultipartBodyLengthLimit = 50L * 1024 * 1024; // 50 MB
 });
 
-builder.AddNpgsqlDbContext<CineasteDbContext>(
-    DatabaseConstants.DatabaseResource,
-    null,
-    options => options
-        .UseNpgsql(sql => sql.MigrationsHistoryTable(DatabaseConstants.MigrationsTableName).EnableRetryOnFailure())
+builder.AddNpgsqlDataSource(DatabaseConstants.DatabaseResource);
+
+builder.Services.AddDbContext<CineasteDbContext>((sp, options) =>
+    options
+        .UseNpgsql(
+            sp.GetRequiredService<NpgsqlDataSource>(),
+            sql => sql.MigrationsHistoryTable(DatabaseConstants.MigrationsTableName).EnableRetryOnFailure())
         .UseSnakeCaseNamingConvention());
+
+builder.EnrichNpgsqlDbContext<CineasteDbContext>();
 
 builder.Services.AddIdentityCore<CineasteUser>()
     .AddEntityFrameworkStores<CineasteDbContext>()
@@ -181,6 +188,16 @@ app.MapFallback("/api/{**path}", (string path) =>
         title: ReasonPhrases.GetReasonPhrase(StatusCodes.Status404NotFound),
         detail: "The requested resource was not found",
         instance: $"/api/{path}"));
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<CineasteDbContext>();
+    if (!await dbContext.SavedImdbRatings.AnyAsync())
+    {
+        var imdbRatingUpdater = scope.ServiceProvider.GetRequiredService<IImdbRatingUpdater>();
+        await imdbRatingUpdater.UpdateImdbRatings();
+    }
+}
 
 if (builder.Environment.IsDevelopment())
 {

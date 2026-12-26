@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Cineaste.Persistence.Migrations;
 
 /// <inheritdoc />
-public partial class _20261225222319_Initial : Migration
+public partial class _20261225231917_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -49,6 +49,19 @@ public partial class _20261225222319_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("pk_roles", x => x.id);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "saved_imdb_ratings",
+            columns: table => new
+            {
+                id = table.Column<string>(type: "text", nullable: false),
+                rating = table.Column<decimal>(type: "numeric", nullable: true),
+                vote_count = table.Column<int>(type: "integer", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("pk_saved_imdb_ratings", x => x.id);
             });
 
         migrationBuilder.CreateTable(
@@ -1304,6 +1317,9 @@ public partial class _20261225222319_Initial : Migration
 
         migrationBuilder.DropTable(
             name: "role_claims");
+
+        migrationBuilder.DropTable(
+            name: "saved_imdb_ratings");
 
         migrationBuilder.DropTable(
             name: "season_posters");

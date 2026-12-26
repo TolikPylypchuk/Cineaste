@@ -17,7 +17,7 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261225222319_Initial";
+    public override string LastMigrationId => "20261225231917_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1457,6 +1457,26 @@ partial class CineasteDbContextModelSnapshot : ModelSnapshot
                     .HasName("pk_user_tokens");
 
                 b.ToTable("user_tokens");
+            });
+
+        modelBuilder.Entity("Cineaste.Persistence.Entities.SavedImdbRating", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text")
+                    .HasColumnName("id");
+
+                b.Property<decimal?>("Rating")
+                    .HasColumnType("numeric")
+                    .HasColumnName("rating");
+
+                b.Property<int?>("VoteCount")
+                    .HasColumnType("integer")
+                    .HasColumnName("vote_count");
+
+                b.HasKey("Id")
+                    .HasName("pk_saved_imdb_ratings");
+
+                b.ToTable("saved_imdb_ratings");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey", b =>

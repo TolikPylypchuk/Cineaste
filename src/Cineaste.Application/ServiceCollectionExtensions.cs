@@ -1,4 +1,5 @@
 using Cineaste.Application.Services;
+using Cineaste.Application.Services.Imdb;
 using Cineaste.Application.Services.List;
 using Cineaste.Application.Services.Tmdb;
 using Cineaste.Application.Services.User;
@@ -28,7 +29,14 @@ public static class ServiceCollectionExtensions
                 .AddScoped<FranchiseService>()
                 .AddScoped<IPosterProvider, PosterProvider>()
                 .AddScoped<IUserRegistrationService, UserRegistrationService>()
+                .AddImdbIntegration(config)
                 .AddTmdbIntegration(config);
+
+        private IServiceCollection AddImdbIntegration(IConfiguration config) =>
+            services
+                .Configure<ImdbOptions>(config.GetSection("Imdb"))
+                .AddScoped<IImdbRatingProvider, DatasetImdbRatingProvider>()
+                .AddScoped<IImdbRatingUpdater, DbImdbRatingUpdater>();
 
         private IServiceCollection AddTmdbIntegration(IConfiguration config) =>
             services
