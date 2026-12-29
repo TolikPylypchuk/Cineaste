@@ -1,5 +1,6 @@
 using System.ComponentModel;
 
+using Cineaste.Application.Lists;
 using Cineaste.Shared.Models.List;
 
 namespace Cineaste.Application.Services;

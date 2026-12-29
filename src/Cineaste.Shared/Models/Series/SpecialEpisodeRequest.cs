@@ -9,7 +9,7 @@ public sealed record SpecialEpisodeRequest(
     int SequenceNumber,
     bool IsWatched,
     bool IsReleased,
-    string Channel,
+    string Network,
     int Month,
     int Year,
     string? RottenTomatoesId) : IValidatable<SpecialEpisodeRequest>, ITitledRequest

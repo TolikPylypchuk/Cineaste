@@ -52,9 +52,13 @@ public class SetFranchisePosterEffects(IFranchiseApi api)
     [EffectMethod]
     public async Task HandleSetFranchisePoster(SetFranchisePosterAction action, IDispatcher dispatcher)
     {
-        var result = await action.Request.Select(
-            file => api.SetFranchisePoster(action.FranchiseId, file.ToStreamPart()).ToApiResultAsync(GetPosterLocation),
-            urlRequest => api.SetFranchisePoster(action.FranchiseId, urlRequest).ToApiResultAsync(GetPosterLocation));
+        var result = await (action.Request switch
+        {
+            IBrowserFile file => api.SetFranchisePoster(action.FranchiseId, file.ToStreamPart())
+                .ToApiResultAsync(GetPosterLocation),
+            PosterUrlRequest urlRequest => api.SetFranchisePoster(action.FranchiseId, urlRequest)
+                .ToApiResultAsync(GetPosterLocation)
+        });
 
         dispatcher.Dispatch(new SetFranchisePosterResultAction(result));
     }

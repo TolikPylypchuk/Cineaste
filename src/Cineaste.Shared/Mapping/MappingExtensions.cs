@@ -17,19 +17,19 @@ public static class MappingExtensions
                 movie.FranchiseItem.ToListFranchiseItem());
     }
 
-    extension(SeriesModel series)
+    extension(RegularSeriesModel regularSeries)
     {
         public ListItemModel ToListItemModel() =>
             new(
-                series.Id,
-                ListItemType.Series,
-                series.Titles.First().Name,
-                series.OriginalTitles.First().Name,
-                series.StartYear,
-                series.EndYear,
-                series.ListItemColor,
-                series.ListSequenceNumber,
-                series.FranchiseItem.ToListFranchiseItem());
+                regularSeries.Id,
+                ListItemType.RegularSeries,
+                regularSeries.Titles.First().Name,
+                regularSeries.OriginalTitles.First().Name,
+                regularSeries.StartYear,
+                regularSeries.EndYear,
+                regularSeries.ListItemColor,
+                regularSeries.ListSequenceNumber,
+                regularSeries.FranchiseItem.ToListFranchiseItem());
     }
 
     extension(LimitedSeriesModel limitedSeries)
@@ -77,8 +77,9 @@ public static class MappingExtensions
             type switch
             {
                 FranchiseItemType.Movie => ListItemType.Movie,
-                FranchiseItemType.Series => ListItemType.Series,
-                _ => ListItemType.Franchise,
+                FranchiseItemType.RegularSeries => ListItemType.RegularSeries,
+                FranchiseItemType.LimitedSeries => ListItemType.LimitedSeries,
+                _ => ListItemType.Franchise
             };
     }
 
@@ -88,7 +89,8 @@ public static class MappingExtensions
             type switch
             {
                 ListItemType.Movie => FranchiseItemType.Movie,
-                ListItemType.Series => FranchiseItemType.Series,
+                ListItemType.RegularSeries => FranchiseItemType.RegularSeries,
+                ListItemType.LimitedSeries => FranchiseItemType.LimitedSeries,
                 _ => FranchiseItemType.Franchise,
             };
     }

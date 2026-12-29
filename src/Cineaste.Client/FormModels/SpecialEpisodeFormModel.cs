@@ -3,7 +3,7 @@ namespace Cineaste.Client.FormModels;
 public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<SpecialEpisodeRequest, SpecialEpisodeModel>
 {
     private readonly DateTime defaultDate;
-    private readonly string defaultChannel;
+    private readonly string defaultNetwork;
 
     public bool IsWatched { get; set; }
     public bool IsReleased { get; set; }
@@ -25,16 +25,16 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
         this.Year;
 
     public SpecialEpisodeFormModel(
-        string channel,
+        string network,
         Func<ISeriesComponentFormModel, int> getSequenceNumber,
         Func<int> lastSequenceNumber,
         Func<bool> canSetPoster)
-        : this(DateOnly.FromDateTime(DateTime.Now), channel, getSequenceNumber, lastSequenceNumber, canSetPoster)
+        : this(DateOnly.FromDateTime(DateTime.Now), network, getSequenceNumber, lastSequenceNumber, canSetPoster)
     { }
 
     public SpecialEpisodeFormModel(
         DateOnly date,
-        string channel,
+        string network,
         Func<ISeriesComponentFormModel, int> getSequenceNumber,
         Func<int> lastSequenceNumber,
         Func<bool> canSetPoster)
@@ -43,7 +43,7 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
         this.defaultDate = date.ToDateTime(TimeOnly.MinValue);
 
         this.Date = this.defaultDate;
-        this.Channel = this.defaultChannel = channel;
+        this.Network = this.defaultNetwork = network;
         this.SequenceNumber = this.GetSequenceNumber();
 
         this.FinishInitialization();
@@ -57,7 +57,7 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
             this.SequenceNumber,
             this.IsWatched,
             this.IsReleased,
-            this.Channel,
+            this.Network,
             this.Month,
             this.Year,
             this.RottenTomatoesId);
@@ -71,7 +71,7 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
         this.IsWatched = episode?.IsWatched ?? false;
         this.IsReleased = episode?.IsReleased ?? true;
 
-        this.Channel = episode?.Channel ?? this.defaultChannel;
+        this.Network = episode?.Network ?? this.defaultNetwork;
 
         this.Date = episode?.Month is not null && episode?.Year is not null
             ? new DateTime(episode.Year, episode.Month, 1)

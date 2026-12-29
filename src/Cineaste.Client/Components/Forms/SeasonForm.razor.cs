@@ -1,4 +1,4 @@
-using Cineaste.Client.Store.Forms.SeriesForm;
+using Cineaste.Client.Store.Forms.RegularSeriesForm;
 using Cineaste.Client.Store.ListPage;
 
 namespace Cineaste.Client.Components.Forms;
@@ -31,10 +31,10 @@ public partial class SeasonForm
     private int CurrentPosterUrlIndex { get; set; } = 0;
 
     private ImmutableArray<SeasonWatchStatus> AllWatchStatuses { get; } =
-        [.. Enum.GetValues<SeasonWatchStatus>()];
+        Enum.GetValues<SeasonWatchStatus>().ToImmutableArray();
 
     private ImmutableArray<SeasonReleaseStatus> AllReleaseStatuses { get; } =
-        [.. Enum.GetValues<SeasonReleaseStatus>()];
+        Enum.GetValues<SeasonReleaseStatus>().ToImmutableArray();
 
     protected override void OnParametersSet()
     {
@@ -44,25 +44,29 @@ public partial class SeasonForm
         this.FormModel.OriginalTitlesUpdated += (sender, e) => this.StateHasChanged();
 
         this.SubscribeToAction<SetSeasonPosterResultAction>(action =>
-            action.OnSuccess(_ => this.OnPosterUpdated(action.PeriodId)));
+            action.OnSuccess(_ => this.OnPosterUpdated(action.PartId)));
 
         this.SubscribeToAction<RemoveSeasonPosterResultAction>(action =>
-            action.OnSuccess(() => this.OnPosterUpdated(action.PeriodId)));
+            action.OnSuccess(() => this.OnPosterUpdated(action.PartId)));
 
         this.UpdateFormTitle();
 
-        this.PosterUrls = [.. this.FormModel.Parts.Select(p => p.BackingModel?.PosterUrl).WhereNotNull()];
+        this.PosterUrls = this.FormModel.Parts
+            .Select(p => p.BackingModel?.PosterUrl)
+            .WhereNotNull()
+            .ToImmutableList();
+
         this.CurrentPosterUrlIndex = 0;
     }
 
-    protected override object? CreateSetPosterAction(Guid periodId, PosterRequest request) =>
-        this.FormModel.BackingModel is not null && this.State.Value.Model is { Id: var seriesId }
-            ? new SetSeasonPosterAction(seriesId, periodId, request)
+    protected override object? CreateSetPosterAction(Guid partId, PosterRequest request) =>
+        this.FormModel.BackingModel is not null && this.State.Value.Model is { Id: var regularSeriesId }
+            ? new SetSeasonPosterAction(regularSeriesId, partId, request)
             : null;
 
-    protected override object? CreateRemovePosterAction(Guid periodId) =>
-        this.FormModel.BackingModel is not null && this.State.Value.Model is { Id: var seriesId }
-            ? new RemoveSeasonPosterAction(seriesId, periodId)
+    protected override object? CreateRemovePosterAction(Guid partId) =>
+        this.FormModel.BackingModel is not null && this.State.Value.Model is { Id: var regularSeriesId }
+            ? new RemoveSeasonPosterAction(regularSeriesId, partId)
             : null;
 
     protected override void UpdateFormModel()
@@ -88,8 +92,8 @@ public partial class SeasonForm
     private void AddPart() =>
         this.FormModel.AddNewPart();
 
-    private void OnPartRemoved(SeasonPartFormModel period) =>
-        this.FormModel.RemovePart(period);
+    private void OnPartRemoved(SeasonPartFormModel part) =>
+        this.FormModel.RemovePart(part);
 
     private void OnPartChanged() =>
         this.PartValidationTrigger = this.FormModel.Parts.Select(part => part.Period).Aggregate(
@@ -110,8 +114,8 @@ public partial class SeasonForm
         }
     }
 
-    private async Task RemovePoster(Guid periodId) =>
-        await this.RemovePoster("SeasonForm.RemovePosterDialog.Title", "SeasonForm.RemovePosterDialog.Body", periodId);
+    private async Task RemovePoster(Guid partId) =>
+        await this.RemovePoster("SeasonForm.RemovePosterDialog.Title", "SeasonForm.RemovePosterDialog.Body", partId);
 
     private Task OnGoToNextComponent() =>
         this.WithValidation(r => this.GoToNextComponent.InvokeAsync());
@@ -120,7 +124,7 @@ public partial class SeasonForm
         this.WithValidation(r => this.GoToPreviousComponent.InvokeAsync());
 
     private void GoToSeries() =>
-        this.WithValidation(r => this.Dispatcher.Dispatch(new GoToSeriesAction()));
+        this.WithValidation(r => this.Dispatcher.Dispatch(new GoToRegularSeriesAction()));
 
     private void Close() =>
         this.Dispatcher.Dispatch(new CloseItemAction());

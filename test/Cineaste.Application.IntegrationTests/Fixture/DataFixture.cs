@@ -1,7 +1,6 @@
 using System.Globalization;
 
-using Cineaste.Application.Models;
-using Cineaste.Application.Services.Poster;
+using Cineaste.Application.Posters;
 using Cineaste.Shared.Models.Poster;
 
 using Microsoft.EntityFrameworkCore;
@@ -102,15 +101,15 @@ public sealed class DataFixture : IAsyncLifetime
         return movie;
     }
 
-    public async Task<Series> CreateSeries(
+    public async Task<RegularSeries> CreateRegularSeries(
         CineasteDbContext dbContext,
         int numSeasons = 2,
         int numParts = 1,
         int numSpecialEpisodes = 1) =>
-        await this.CreateSeries(
+        await this.CreateRegularSeries(
             dbContext, await this.GetSeriesKind(dbContext), numSeasons, numParts, numSpecialEpisodes);
 
-    public async Task<Series> CreateSeries(
+    public async Task<RegularSeries> CreateRegularSeries(
         CineasteDbContext dbContext,
         SeriesKind kind,
         int numSeasons = 2,
@@ -127,8 +126,8 @@ public sealed class DataFixture : IAsyncLifetime
             .Select(num => this.CreateSpecialEpisode(num + numSeasons * numParts))
             .ToArray();
 
-        var series = new Series(
-            Id.Create<Series>(),
+        var regularSeries = new RegularSeries(
+            Id.Create<RegularSeries>(),
             this.CreateTitles(),
             seasons,
             specialEpisodes,
@@ -136,13 +135,13 @@ public sealed class DataFixture : IAsyncLifetime
             SeriesReleaseStatus.Finished,
             kind);
 
-        list.AddSeries(series);
+        list.AddRegularSeries(regularSeries);
         list.SortItems();
 
-        dbContext.Series.Add(series);
+        dbContext.RegularSeries.Add(regularSeries);
         await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
 
-        return series;
+        return regularSeries;
     }
 
     public Season CreateSeason(int num, int numParts) =>
@@ -267,11 +266,11 @@ public sealed class DataFixture : IAsyncLifetime
         return poster;
     }
 
-    public async Task<SeriesPoster> CreateSeriesPoster(Series series, CineasteDbContext dbContext)
+    public async Task<RegularSeriesPoster> CreateRegularSeriesPoster(RegularSeries series, CineasteDbContext dbContext)
     {
-        var poster = new SeriesPoster(Id.Create<SeriesPoster>(), series, PosterData, PosterType);
+        var poster = new RegularSeriesPoster(Id.Create<RegularSeriesPoster>(), series, PosterData, PosterType);
 
-        dbContext.SeriesPosters.Add(poster);
+        dbContext.RegularSeriesPosters.Add(poster);
         await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
 
         return poster;

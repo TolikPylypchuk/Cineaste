@@ -1,4 +1,4 @@
-using Cineaste.Application.Services.Tmdb;
+using Cineaste.Application.External.Tmdb;
 using Cineaste.Shared.Models.Integration;
 
 namespace Cineaste.Endpoints;

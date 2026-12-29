@@ -9,7 +9,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
     private readonly string defaultTitle;
     private readonly string defaultOriginalTitle;
     private readonly DateOnly defaultDate;
-    private readonly string defaultChannel;
+    private readonly string defaultNetwork;
 
     public SeasonWatchStatus WatchStatus { get; set; }
     public SeasonReleaseStatus ReleaseStatus { get; set; }
@@ -32,7 +32,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
     public SeasonFormModel(
         string title,
         string originalTitle,
-        string channel,
+        string network,
         Func<ISeriesComponentFormModel, int> getSequenceNumber,
         Func<int> lastSequenceNumber,
         Func<bool> canSetPoster)
@@ -40,7 +40,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
               title,
               originalTitle,
               DateOnly.FromDateTime(DateTime.Now),
-              channel,
+              network,
               getSequenceNumber,
               lastSequenceNumber,
               canSetPoster)
@@ -50,7 +50,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         string title,
         string originalTitle,
         DateOnly date,
-        string channel,
+        string network,
         Func<ISeriesComponentFormModel, int> getSequenceNumber,
         Func<int> lastSequenceNumber,
         Func<bool> canSetPoster)
@@ -70,7 +70,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         this.OriginalTitles.Clear();
         this.OriginalTitles.Add(originalTitle);
 
-        this.Channel = this.defaultChannel = channel;
+        this.Network = this.defaultNetwork = network;
         this.SequenceNumber = this.GetSequenceNumber();
 
         this.defaultDate = date;
@@ -124,7 +124,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
             this.SequenceNumber,
             this.WatchStatus,
             this.ReleaseStatus,
-            this.Channel,
+            this.Network,
             this.Parts.Select(period => period.CreateRequest()).ToImmutableList().AsValue());
 
     protected override void CopyFromModel()
@@ -135,7 +135,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
 
         this.WatchStatus = season?.WatchStatus ?? SeasonWatchStatus.NotWatched;
         this.ReleaseStatus = season?.ReleaseStatus ?? SeasonReleaseStatus.NotStarted;
-        this.Channel = season?.Channel ?? this.defaultChannel;
+        this.Network = season?.Network ?? this.defaultNetwork;
         this.SequenceNumber = season?.SequenceNumber ?? this.GetSequenceNumber();
 
         foreach (var part in this.parts)

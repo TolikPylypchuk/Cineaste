@@ -1,5 +1,4 @@
 using Cineaste.Shared.Models.Series;
-using Cineaste.Shared.TestData;
 
 using static Cineaste.Shared.TestData.TitleUtils;
 
@@ -108,22 +107,22 @@ public class SpecialEpisodeRequestValidatorTests
         }
     }
 
-    [Property(DisplayName = "Validator should validate channel")]
-    public void ValidatorShouldValidateChannel(string channel)
+    [Property(DisplayName = "Validator should validate network")]
+    public void ValidatorShouldValidateNetwork(string network)
     {
-        var result = validator.TestValidate(this.Request(channel: channel));
+        var result = validator.TestValidate(this.Request(network: network));
 
-        if (String.IsNullOrWhiteSpace(channel))
+        if (String.IsNullOrWhiteSpace(network))
         {
-            result.ShouldHaveValidationErrorFor(req => req.Channel)
-                .WithErrorCode("SpecialEpisode.Channel.Empty");
-        } else if (channel.Length > MaxNameLength)
+            result.ShouldHaveValidationErrorFor(req => req.Network)
+                .WithErrorCode("SpecialEpisode.Network.Empty");
+        } else if (network.Length > MaxNameLength)
         {
-            result.ShouldHaveValidationErrorFor(req => req.Channel)
-                .WithErrorCode("SpecialEpisode.Channel.TooLong");
+            result.ShouldHaveValidationErrorFor(req => req.Network)
+                .WithErrorCode("SpecialEpisode.Network.TooLong");
         } else
         {
-            result.ShouldNotHaveValidationErrorFor(req => req.Channel);
+            result.ShouldNotHaveValidationErrorFor(req => req.Network);
         }
     }
 
@@ -204,7 +203,7 @@ public class SpecialEpisodeRequestValidatorTests
         int sequenceNumber = 1,
         bool isWatched = false,
         bool isReleased = true,
-        string channel = "Test",
+        string network = "Test",
         int? month = null,
         int? year = null,
         string? rottenTomatoesId = null) =>
@@ -215,7 +214,7 @@ public class SpecialEpisodeRequestValidatorTests
             sequenceNumber,
             isWatched,
             isReleased,
-            channel,
+            network,
             month ?? DateTime.Now.Month,
             year ?? DateTime.Now.Year,
             rottenTomatoesId);

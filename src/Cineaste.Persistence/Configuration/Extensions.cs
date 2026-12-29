@@ -6,6 +6,46 @@ internal static class Extensions
 {
     internal const string ListId = nameof(ListId);
 
+    extension<T>(EntityTypeBuilder<T> builder) where T : class
+    {
+        public void HasImdbId(Expression<Func<T, ImdbId?>> propertyExpression, string tableName) =>
+            builder.HasImdbId(propertyExpression, tableName, "imdb_id");
+
+        public void HasImdbId(Expression<Func<T, ImdbId?>> propertyExpression, string tableName, string columnName)
+        {
+            builder.Property(propertyExpression)
+                .HasMaxLength(MaxExternalIdLength);
+
+            builder.ToTable(t => t.HasCheckConstraint(
+                $"ch_{tableName}_{columnName}_valid", $"{columnName} ~ '{ImdbIdRegexPattern}'"));
+        }
+
+        public void HasRottenTomatoesId(Expression<Func<T, RottenTomatoesId?>> propertyExpression, string tableName) =>
+            builder.HasRottenTomatoesId(propertyExpression, tableName, "rotten_tomatoes_id");
+
+        public void HasRottenTomatoesId(
+            Expression<Func<T, RottenTomatoesId?>> propertyExpression,
+            string tableName,
+            string columnName)
+        {
+            builder.Property(propertyExpression)
+                .HasMaxLength(MaxExternalIdLength);
+
+            builder.ToTable(t => t.HasCheckConstraint(
+                $"ch_{tableName}_{columnName}_valid", $"{columnName} ~ '{RottenTomatoesIdRegexPattern}'"));
+        }
+
+        public void HasImdbRating(string tableName) =>
+            builder.HasRating(tableName, "imdb_rating");
+
+        public void HasTmdbRating(string tableName) =>
+            builder.HasRating(tableName, "tmdb_rating");
+
+        public void HasRating(string tableName, string columnName) =>
+            builder.ToTable(t => t.HasCheckConstraint(
+                $"ch_{tableName}_{columnName}_valid", $"{columnName} >= 0.0 AND {columnName} <= 10.0"));
+    }
+
     extension<T>(EntityTypeBuilder<T> builder) where T : Entity<T>
     {
         public void HasTags(Expression<Func<T, IEnumerable<TagContainer>?>> tags, string tableName) =>
@@ -61,16 +101,6 @@ internal static class Extensions
 
             builder.ToTable(t => t.HasCheckConstraint($"ch_{tableName}_episode_count_positive", "episode_count > 0"));
         }
-
-        public void HasImdbRating(string tableName) =>
-            builder.HasRating(tableName, "imdb_rating");
-
-        public void HasTmdbRating(string tableName) =>
-            builder.HasRating(tableName, "tmdb_rating");
-
-        public void HasRating(string tableName, string columnName) =>
-            builder.ToTable(t => t.HasCheckConstraint(
-                $"ch_{tableName}_{columnName}_valid", $"{columnName} >= 0.0 AND {columnName} <= 10.0"));
 
         public void HasPosterHash(Expression<Func<T, PosterHash?>> posterHashProperty, string tableName)
         {

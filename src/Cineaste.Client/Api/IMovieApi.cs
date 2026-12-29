@@ -1,7 +1,5 @@
 using System.Text.Json.Serialization;
 
-using Cineaste.Shared.Json;
-
 namespace Cineaste.Client.Api;
 
 public interface IMovieApi

@@ -280,7 +280,7 @@ public partial class FranchiseForm
         this.StartAddingComponent(id => new StartAddingMovieAction(id));
 
     private void StartAddingSeries() =>
-        this.StartAddingComponent(id => new StartAddingSeriesAction(id));
+        this.StartAddingComponent(id => new StartAddingRegularSeriesAction(id));
 
     private void StartAddingLimitedSeries() =>
         this.StartAddingComponent(id => new StartAddingLimitedSeriesAction(id));

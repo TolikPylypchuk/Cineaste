@@ -6,16 +6,16 @@ public static class DomainExtensions
     {
         public T Select<T>(
             Func<Movie, T> movieFunc,
-            Func<Series, T> seriesFunc,
+            Func<RegularSeries, T> regularSeriesFunc,
             Func<LimitedSeries, T> limitedSeriesFunc,
             Func<Franchise, T> franchiseFunc)
         {
             if (item.Movie is not null)
             {
                 return movieFunc(item.Movie);
-            } else if (item.Series is not null)
+            } else if (item.RegularSeries is not null)
             {
-                return seriesFunc(item.Series);
+                return regularSeriesFunc(item.RegularSeries);
             } else if (item.LimitedSeries is not null)
             {
                 return limitedSeriesFunc(item.LimitedSeries);
@@ -30,16 +30,16 @@ public static class DomainExtensions
 
         public void Do(
             Action<Movie> movieAction,
-            Action<Series> seriesAction,
+            Action<RegularSeries> regularSeriesAction,
             Action<LimitedSeries> limitedSeriesAction,
             Action<Franchise> franchiseAction)
         {
             if (item.Movie is not null)
             {
                 movieAction(item.Movie);
-            } else if (item.Series is not null)
+            } else if (item.RegularSeries is not null)
             {
-                seriesAction(item.Series);
+                regularSeriesAction(item.RegularSeries);
             } else if (item.LimitedSeries is not null)
             {
                 limitedSeriesAction(item.LimitedSeries);
@@ -71,16 +71,16 @@ public static class DomainExtensions
 
         public T Select<T>(
             Func<Movie, T> movieFunc,
-            Func<Series, T> seriesFunc,
+            Func<RegularSeries, T> regularSeriesFunc,
             Func<LimitedSeries, T> limitedSeriesFunc,
             Func<Franchise, T> franchiseFunc)
         {
             if (item.Movie is not null)
             {
                 return movieFunc(item.Movie);
-            } else if (item.Series is not null)
+            } else if (item.RegularSeries is not null)
             {
-                return seriesFunc(item.Series);
+                return regularSeriesFunc(item.RegularSeries);
             } else if (item.LimitedSeries is not null)
             {
                 return limitedSeriesFunc(item.LimitedSeries);
@@ -95,16 +95,16 @@ public static class DomainExtensions
 
         public void Do(
             Action<Movie> movieAction,
-            Action<Series> seriesAction,
+            Action<RegularSeries> regularSeriesAction,
             Action<LimitedSeries> limitedSeriesAction,
             Action<Franchise> franchiseAction)
         {
             if (item.Movie is not null)
             {
                 movieAction(item.Movie);
-            } else if (item.Series is not null)
+            } else if (item.RegularSeries is not null)
             {
-                seriesAction(item.Series);
+                regularSeriesAction(item.RegularSeries);
             } else if (item.LimitedSeries is not null)
             {
                 limitedSeriesAction(item.LimitedSeries);
@@ -142,14 +142,14 @@ public static class DomainExtensions
                 : movie.IsReleased ? movie.Kind.NotWatchedColor : movie.Kind.NotReleasedColor;
     }
 
-    extension(Series series)
+    extension(RegularSeries regularSeries)
     {
         public Color ActiveColor =>
-            series.WatchStatus != SeriesWatchStatus.NotWatched
-                ? series.Kind.WatchedColor
-                : series.ReleaseStatus != SeriesReleaseStatus.NotStarted
-                    ? series.Kind.NotWatchedColor
-                    : series.Kind.NotReleasedColor;
+            regularSeries.WatchStatus != SeriesWatchStatus.NotWatched
+                ? regularSeries.Kind.WatchedColor
+                : regularSeries.ReleaseStatus != SeriesReleaseStatus.NotStarted
+                    ? regularSeries.Kind.NotWatchedColor
+                    : regularSeries.Kind.NotReleasedColor;
     }
 
     extension(LimitedSeries limitedSeries)

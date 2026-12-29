@@ -29,7 +29,7 @@ namespace Cineaste.Client.Localization {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        public Problems() {
+        internal Problems() {
         }
         
         /// <summary>
@@ -115,6 +115,15 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Limited series not found.
+        /// </summary>
+        public static string _problem_not_found_limited_series {
+            get {
+                return ResourceManager.GetString("/problem/not-found/limited-series", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to List not found.
         /// </summary>
         public static string _problem_not_found_list {
@@ -196,11 +205,11 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Series not found.
+        ///   Looks up a localized string similar to Regular series not found.
         /// </summary>
-        public static string _problem_not_found_series {
+        public static string _problem_not_found_regular_series {
             get {
-                return ResourceManager.GetString("/problem/not-found/series", resourceCulture);
+                return ResourceManager.GetString("/problem/not-found/regular-series", resourceCulture);
             }
         }
         

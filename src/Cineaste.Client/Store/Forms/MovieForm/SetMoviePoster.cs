@@ -52,9 +52,13 @@ public class SetMoviePosterEffects(IMovieApi api)
     [EffectMethod]
     public async Task HandleSetMoviePoster(SetMoviePosterAction action, IDispatcher dispatcher)
     {
-        var result = await action.Request.Select(
-            file => api.SetMoviePoster(action.MovieId, file.ToStreamPart()).ToApiResultAsync(GetPosterLocation),
-            urlRequest => api.SetMoviePoster(action.MovieId, urlRequest).ToApiResultAsync(GetPosterLocation));
+        var result = await (action.Request switch
+        {
+            IBrowserFile file => api.SetMoviePoster(action.MovieId, file.ToStreamPart())
+                .ToApiResultAsync(GetPosterLocation),
+            PosterUrlRequest urlRequest => api.SetMoviePoster(action.MovieId, urlRequest)
+                .ToApiResultAsync(GetPosterLocation)
+        });
 
         dispatcher.Dispatch(new SetMoviePosterResultAction(result));
     }

@@ -152,22 +152,22 @@ public class LimitedSeriesRequestValidatorTests
         }
     }
 
-    [Property(DisplayName = "Validator should validate channel")]
-    public void ValidatorShouldValidateChannel(string channel)
+    [Property(DisplayName = "Validator should validate network")]
+    public void ValidatorShouldValidateNetwork(string network)
     {
-        var result = validator.TestValidate(this.Request(channel: channel));
+        var result = validator.TestValidate(this.Request(network: network));
 
-        if (String.IsNullOrWhiteSpace(channel))
+        if (String.IsNullOrWhiteSpace(network))
         {
-            result.ShouldHaveValidationErrorFor(req => req.Channel)
-                .WithErrorCode("LimitedSeries.Channel.Empty");
-        } else if (channel.Length > MaxNameLength)
+            result.ShouldHaveValidationErrorFor(req => req.Network)
+                .WithErrorCode("LimitedSeries.Network.Empty");
+        } else if (network.Length > MaxNameLength)
         {
-            result.ShouldHaveValidationErrorFor(req => req.Channel)
-                .WithErrorCode("LimitedSeries.Channel.TooLong");
+            result.ShouldHaveValidationErrorFor(req => req.Network)
+                .WithErrorCode("LimitedSeries.Network.TooLong");
         } else
         {
-            result.ShouldNotHaveValidationErrorFor(req => req.Channel);
+            result.ShouldNotHaveValidationErrorFor(req => req.Network);
         }
     }
 
@@ -232,7 +232,7 @@ public class LimitedSeriesRequestValidatorTests
         int endYear = 2001,
         int episodeCount = 20,
         bool isSingleDayRelease = false,
-        string? channel = "Test",
+        string? network = "Test",
         string? imdbId = null,
         int? tmdbId = null,
         string? rottenTomatoesId = null,
@@ -243,7 +243,7 @@ public class LimitedSeriesRequestValidatorTests
             new(startMonth, startYear, endMonth, endYear, episodeCount, isSingleDayRelease),
             watchStatus,
             releaseStatus,
-            channel!,
+            network!,
             Guid.CreateVersion7(),
             imdbId,
             tmdbId,

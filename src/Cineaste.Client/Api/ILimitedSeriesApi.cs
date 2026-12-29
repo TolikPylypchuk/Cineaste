@@ -18,8 +18,8 @@ public interface ILimitedSeriesApi
     [Delete("/limited-series/{id}")]
     public Task<IApiResponse> RemoveLimitedSeries(Guid id);
 
-    [Post("/limited-series/{id}/convert-to-series")]
-    public Task<IApiResponse<SeriesModel>> ConvertToSeries(Guid id);
+    [Post("/limited-series/{id}/convert-to-regular-series")]
+    public Task<IApiResponse<RegularSeriesModel>> ConvertToRegularSeries(Guid id);
 
     [Multipart]
     [Put("/limited-series/{id}/poster")]
@@ -43,7 +43,7 @@ public interface ILimitedSeriesApi
 [JsonSerializable(typeof(ReleasePeriodModel))]
 [JsonSerializable(typeof(ReleasePeriodRequest))]
 [JsonSerializable(typeof(SeriesReleaseStatus))]
-[JsonSerializable(typeof(SeriesRequest))]
+[JsonSerializable(typeof(RegularSeriesModel))]
 [JsonSerializable(typeof(SeriesWatchStatus))]
 [JsonSerializable(typeof(TitleModel))]
 [JsonSerializable(typeof(TitleRequest))]

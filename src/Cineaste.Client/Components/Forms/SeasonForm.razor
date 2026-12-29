@@ -1,4 +1,4 @@
-@inherits PosterCineasteForm<SeasonFormModel, SeasonRequest, SeasonModel, SeriesFormState>
+@inherits PosterCineasteForm<SeasonFormModel, SeasonRequest, SeasonModel, RegularSeriesFormState>
 
 <FormParamsProvider For="this">
     <div class="container list-sidebar">
@@ -157,14 +157,14 @@
 
                 <div>
                     <MudTextField
-                        @bind-Value="@this.FormModel.Channel"
-                        Label="@this.Loc["SeasonForm.Channel"]"
+                        @bind-Value="@this.FormModel.Network"
+                        Label="@this.Loc["SeasonForm.Network"]"
                         Sizing="InputSizing.Auto"
                         Immediate="true"
                         Class="form-field"
                     />
 
-                    <ErrorPresenter ErrorCode="Season.Channel.*" Trigger="@this.FormModel.Channel" />
+                    <ErrorPresenter ErrorCode="Season.Network.*" Trigger="@this.FormModel.Network" />
                 </div>
 
                 @foreach (var period in this.FormModel.Parts)

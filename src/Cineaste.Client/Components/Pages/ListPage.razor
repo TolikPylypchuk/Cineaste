@@ -25,8 +25,8 @@
                         AvailableKinds="@this.State.Value.AvailableMovieKinds"
                     />
                     break;
-                case ListPageSelectionMode.Series:
-                    <SeriesForm
+                case ListPageSelectionMode.RegularSeries:
+                    <RegularSeriesForm
                         ListItem="@this.State.Value.SelectedItem"
                         ListConfiguration="@this.State.Value.ListConfiguration"
                         AvailableKinds="@this.State.Value.AvailableSeriesKinds"

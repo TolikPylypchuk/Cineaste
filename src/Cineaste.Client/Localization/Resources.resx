@@ -291,7 +291,7 @@
   <data name="ListActionsPanel.AddMovie" xml:space="preserve">
     <value>Add new movie</value>
   </data>
-  <data name="ListActionsPanel.AddSeries" xml:space="preserve">
+  <data name="ListActionsPanel.AddRegularSeries" xml:space="preserve">
     <value>Add new series</value>
   </data>
   <data name="ListComponent.List.Number" xml:space="preserve">
@@ -381,7 +381,7 @@
   <data name="SeasonForm.RemovePosterDialog.Body" xml:space="preserve">
     <value>Are you sure you want to remove this season's poster?</value>
   </data>
-  <data name="SeriesForm.RemovePosterDialog.Body" xml:space="preserve">
+  <data name="RegularSeriesForm.RemovePosterDialog.Body" xml:space="preserve">
     <value>Are you sure you want to remove this series' poster?</value>
   </data>
   <data name="FranchiseForm.RemovePosterDialog.Body" xml:space="preserve">
@@ -405,7 +405,7 @@
   <data name="SeasonForm.RemovePosterDialog.Title" xml:space="preserve">
     <value>Remove Season Poster</value>
   </data>
-  <data name="SeriesForm.RemovePosterDialog.Title" xml:space="preserve">
+  <data name="RegularSeriesForm.RemovePosterDialog.Title" xml:space="preserve">
     <value>Remove Series Poster</value>
   </data>
   <data name="FranchiseForm.RemovePosterDialog.Title" xml:space="preserve">
@@ -417,7 +417,7 @@
   <data name="MovieForm.TmdbId" xml:space="preserve">
     <value>TMDB ID</value>
   </data>
-  <data name="SeriesForm.TmdbId" xml:space="preserve">
+  <data name="RegularSeriesForm.TmdbId" xml:space="preserve">
     <value>TMDB ID</value>
   </data>
   <data name="LimitedSeriesForm.TmdbId" xml:space="preserve">
@@ -447,7 +447,7 @@
   <data name="FranchiseForm.AddMovie" xml:space="preserve">
     <value>Add new movie</value>
   </data>
-  <data name="SeriesForm.StartFranchise" xml:space="preserve">
+  <data name="RegularSeriesForm.StartFranchise" xml:space="preserve">
     <value>Start franchise</value>
   </data>
   <data name="MovieForm.GoToFranchise" xml:space="preserve">
@@ -459,7 +459,7 @@
   <data name="FranchiseForm.GoToFranchise" xml:space="preserve">
     <value>Go to franchise</value>
   </data>
-  <data name="SeriesForm.GoToFranchise" xml:space="preserve">
+  <data name="RegularSeriesForm.GoToFranchise" xml:space="preserve">
     <value>Go to franchise</value>
   </data>
   <data name="MovieForm.IsReleased" xml:space="preserve">
@@ -486,16 +486,16 @@
   <data name="LimitedSeriesForm.OriginalTitle" xml:space="preserve">
     <value>Original title</value>
   </data>
-  <data name="LimitedSeriesForm.Button.ConvertToSeries" xml:space="preserve">
-    <value>Convert to series</value>
+  <data name="LimitedSeriesForm.Button.ConvertToRegularSeries" xml:space="preserve">
+    <value>Convert to regular series</value>
   </data>
-  <data name="SeriesForm.Button.ConvertToLimitedSeries" xml:space="preserve">
+  <data name="RegularSeriesForm.Button.ConvertToLimitedSeries" xml:space="preserve">
     <value>Convert to limited series</value>
   </data>
-  <data name="LimitedSeriesForm.Button.ConvertToSeries.Busy" xml:space="preserve">
-    <value>Converting to series</value>
+  <data name="LimitedSeriesForm.Button.ConvertToRegularSeries.Busy" xml:space="preserve">
+    <value>Converting to regular series</value>
   </data>
-  <data name="SeriesForm.Button.ConvertToLimitedSeries.Busy" xml:space="preserve">
+  <data name="RegularSeriesForm.Button.ConvertToLimitedSeries.Busy" xml:space="preserve">
     <value>Converting to limited series</value>
   </data>
   <data name="MovieForm.Problem.AddingFailed" xml:space="preserve">
@@ -525,7 +525,7 @@
   <data name="SeasonForm.Problem.RemovingPosterFailed" xml:space="preserve">
     <value>Removing the poster has failed</value>
   </data>
-  <data name="SeriesForm.Problem.RemovingPosterFailed" xml:space="preserve">
+  <data name="RegularSeriesForm.Problem.RemovingPosterFailed" xml:space="preserve">
     <value>Removing the poster has failed</value>
   </data>
   <data name="FranchiseForm.Problem.RemovingPosterFailed" xml:space="preserve">
@@ -543,7 +543,7 @@
   <data name="SeasonForm.Problem.SettingPosterFailed" xml:space="preserve">
     <value>Setting the poster has failed</value>
   </data>
-  <data name="SeriesForm.Problem.SettingPosterFailed" xml:space="preserve">
+  <data name="RegularSeriesForm.Problem.SettingPosterFailed" xml:space="preserve">
     <value>Setting the poster has failed</value>
   </data>
   <data name="FranchiseForm.Problem.SettingPosterFailed" xml:space="preserve">
@@ -591,8 +591,8 @@
   <data name="MovieForm.Year" xml:space="preserve">
     <value>Year</value>
   </data>
-  <data name="LimitedSeriesForm.Channel" xml:space="preserve">
-    <value>Channel</value>
+  <data name="LimitedSeriesForm.Network" xml:space="preserve">
+    <value>Network</value>
   </data>
   <data name="MovieForm.UploadPoster" xml:space="preserve">
     <value>Upload poster</value>
@@ -645,8 +645,8 @@
   <data name="SeasonForm.AddPeriod" xml:space="preserve">
     <value>Add period</value>
   </data>
-  <data name="SeasonForm.Channel" xml:space="preserve">
-    <value>Channel</value>
+  <data name="SeasonForm.Network" xml:space="preserve">
+    <value>Network</value>
   </data>
   <data name="SeasonForm.GoToSeries" xml:space="preserve">
     <value>Go to series</value>
@@ -693,13 +693,13 @@
   <data name="SeasonForm.WatchStatus.Watching" xml:space="preserve">
     <value>Watching</value>
   </data>
-  <data name="SeriesForm.AddSeason" xml:space="preserve">
+  <data name="RegularSeriesForm.AddSeason" xml:space="preserve">
     <value>Add season</value>
   </data>
-  <data name="SeriesForm.AddSpecialEpisode" xml:space="preserve">
+  <data name="RegularSeriesForm.AddSpecialEpisode" xml:space="preserve">
     <value>Add special episode</value>
   </data>
-  <data name="SeriesForm.Component.Down" xml:space="preserve">
+  <data name="RegularSeriesForm.Component.Down" xml:space="preserve">
     <value>Move down</value>
   </data>
   <data name="FranchiseForm.Component.Down" xml:space="preserve">
@@ -708,131 +708,131 @@
   <data name="FranchiseForm.Component.Detach" xml:space="preserve">
     <value>Detach</value>
   </data>
-  <data name="SeriesForm.Component.Up" xml:space="preserve">
+  <data name="RegularSeriesForm.Component.Up" xml:space="preserve">
     <value>Move up</value>
   </data>
   <data name="FranchiseForm.Component.Up" xml:space="preserve">
     <value>Move up</value>
   </data>
-  <data name="SeriesForm.DeleteDialog.Body" xml:space="preserve">
+  <data name="RegularSeriesForm.DeleteDialog.Body" xml:space="preserve">
     <value>Are you sure you want to delete this series?</value>
   </data>
-  <data name="SeriesForm.DeleteDialog.Title" xml:space="preserve">
+  <data name="RegularSeriesForm.DeleteDialog.Title" xml:space="preserve">
     <value>Delete Series</value>
   </data>
-  <data name="SeriesForm.ImdbId" xml:space="preserve">
+  <data name="RegularSeriesForm.ImdbId" xml:space="preserve">
     <value>IMDb ID</value>
   </data>
-  <data name="SeriesForm.Kind" xml:space="preserve">
+  <data name="RegularSeriesForm.Kind" xml:space="preserve">
     <value>Kind</value>
   </data>
-  <data name="SeriesForm.NewSeries" xml:space="preserve">
+  <data name="RegularSeriesForm.NewSeries" xml:space="preserve">
     <value>New Series</value>
   </data>
-  <data name="SeriesForm.OriginalTitle" xml:space="preserve">
+  <data name="RegularSeriesForm.OriginalTitle" xml:space="preserve">
     <value>Original title</value>
   </data>
-  <data name="SeriesForm.Problem.AddingFailed" xml:space="preserve">
+  <data name="RegularSeriesForm.Problem.AddingFailed" xml:space="preserve">
     <value>Adding the series has failed</value>
   </data>
-  <data name="SeriesForm.Problem.ConvertingFailed" xml:space="preserve">
+  <data name="RegularSeriesForm.Problem.ConvertingFailed" xml:space="preserve">
     <value>Converting the series to limited series has failed</value>
   </data>
-  <data name="SeriesForm.Problem.RemovingFailed" xml:space="preserve">
+  <data name="RegularSeriesForm.Problem.RemovingFailed" xml:space="preserve">
     <value>Removing the series has failed</value>
   </data>
-  <data name="SeriesForm.Problem.LoadingFailed" xml:space="preserve">
+  <data name="RegularSeriesForm.Problem.LoadingFailed" xml:space="preserve">
     <value>Loading the series has failed</value>
   </data>
-  <data name="SeriesForm.Problem.UpdatingFailed" xml:space="preserve">
+  <data name="RegularSeriesForm.Problem.UpdatingFailed" xml:space="preserve">
     <value>Updating the series has failed</value>
   </data>
-  <data name="SeriesForm.ReleaseStatus" xml:space="preserve">
+  <data name="RegularSeriesForm.ReleaseStatus" xml:space="preserve">
     <value>Release status</value>
   </data>
   <data name="LimitedSeriesForm.ReleaseStatus" xml:space="preserve">
     <value>Release status</value>
   </data>
-  <data name="SeriesForm.ReleaseStatus.Cancelled" xml:space="preserve">
+  <data name="RegularSeriesForm.ReleaseStatus.Cancelled" xml:space="preserve">
     <value>Cancelled</value>
   </data>
   <data name="LimitedSeriesForm.ReleaseStatus.Cancelled" xml:space="preserve">
     <value>Cancelled</value>
   </data>
-  <data name="SeriesForm.ReleaseStatus.Finished" xml:space="preserve">
+  <data name="RegularSeriesForm.ReleaseStatus.Finished" xml:space="preserve">
     <value>Finished</value>
   </data>
   <data name="LimitedSeriesForm.ReleaseStatus.Finished" xml:space="preserve">
     <value>Finished</value>
   </data>
-  <data name="SeriesForm.ReleaseStatus.Hiatus" xml:space="preserve">
+  <data name="RegularSeriesForm.ReleaseStatus.Hiatus" xml:space="preserve">
     <value>Hiatus</value>
   </data>
   <data name="LimitedSeriesForm.ReleaseStatus.Hiatus" xml:space="preserve">
     <value>Hiatus</value>
   </data>
-  <data name="SeriesForm.ReleaseStatus.NotStarted" xml:space="preserve">
+  <data name="RegularSeriesForm.ReleaseStatus.NotStarted" xml:space="preserve">
     <value>Not started</value>
   </data>
   <data name="LimitedSeriesForm.ReleaseStatus.NotStarted" xml:space="preserve">
     <value>Not started</value>
   </data>
-  <data name="SeriesForm.ReleaseStatus.Running" xml:space="preserve">
+  <data name="RegularSeriesForm.ReleaseStatus.Running" xml:space="preserve">
     <value>Running</value>
   </data>
   <data name="LimitedSeriesForm.ReleaseStatus.Running" xml:space="preserve">
     <value>Running</value>
   </data>
-  <data name="SeriesForm.ReleaseStatus.Unknown" xml:space="preserve">
+  <data name="RegularSeriesForm.ReleaseStatus.Unknown" xml:space="preserve">
     <value>Don't care</value>
   </data>
   <data name="LimitedSeriesForm.ReleaseStatus.Unknown" xml:space="preserve">
     <value>Don't care</value>
   </data>
-  <data name="SeriesForm.RottenTomatoesId" xml:space="preserve">
+  <data name="RegularSeriesForm.RottenTomatoesId" xml:space="preserve">
     <value>Rotten Tomatoes ID</value>
   </data>
-  <data name="SeriesForm.Title" xml:space="preserve">
+  <data name="RegularSeriesForm.Title" xml:space="preserve">
     <value>Title</value>
   </data>
-  <data name="SeriesForm.WatchStatus" xml:space="preserve">
+  <data name="RegularSeriesForm.WatchStatus" xml:space="preserve">
     <value>Watch status</value>
   </data>
   <data name="LimitedSeriesForm.WatchStatus" xml:space="preserve">
     <value>Watch status</value>
   </data>
-  <data name="SeriesForm.WatchStatus.Hiatus" xml:space="preserve">
+  <data name="RegularSeriesForm.WatchStatus.Hiatus" xml:space="preserve">
     <value>Hiatus</value>
   </data>
   <data name="LimitedSeriesForm.WatchStatus.Hiatus" xml:space="preserve">
     <value>Hiatus</value>
   </data>
-  <data name="SeriesForm.WatchStatus.NotWatched" xml:space="preserve">
+  <data name="RegularSeriesForm.WatchStatus.NotWatched" xml:space="preserve">
     <value>Not watched</value>
   </data>
   <data name="LimitedSeriesForm.WatchStatus.NotWatched" xml:space="preserve">
     <value>Not watched</value>
   </data>
-  <data name="SeriesForm.WatchStatus.StoppedWatching" xml:space="preserve">
+  <data name="RegularSeriesForm.WatchStatus.StoppedWatching" xml:space="preserve">
     <value>Stopped watching</value>
   </data>
   <data name="LimitedSeriesForm.WatchStatus.StoppedWatching" xml:space="preserve">
     <value>Stopped watching</value>
   </data>
-  <data name="SeriesForm.WatchStatus.Watched" xml:space="preserve">
+  <data name="RegularSeriesForm.WatchStatus.Watched" xml:space="preserve">
     <value>Watched</value>
   </data>
   <data name="LimitedSeriesForm.WatchStatus.Watched" xml:space="preserve">
     <value>Watched</value>
   </data>
-  <data name="SeriesForm.WatchStatus.Watching" xml:space="preserve">
+  <data name="RegularSeriesForm.WatchStatus.Watching" xml:space="preserve">
     <value>Watching</value>
   </data>
   <data name="LimitedSeriesForm.WatchStatus.Watching" xml:space="preserve">
     <value>Watching</value>
   </data>
-  <data name="SpecialEpisodeForm.Channel" xml:space="preserve">
-    <value>Chanel</value>
+  <data name="SpecialEpisodeForm.Network" xml:space="preserve">
+    <value>Network</value>
   </data>
   <data name="SpecialEpisodeForm.GoToSeries" xml:space="preserve">
     <value>Go to series</value>
@@ -885,6 +885,9 @@
   <data name="Validation.Movie.ImdbId.Invalid" xml:space="preserve">
     <value>The IMDb ID must be in the form 'tt[digits]' e.g. 'tt123456'</value>
   </data>
+  <data name="Validation.Movie.TmdbId.Invalid" xml:space="preserve">
+    <value>The IMDb ID must be in the form 'tt[digits]' e.g. 'tt123456'</value>
+  </data>
   <data name="Validation.Movie.IsReleased.Invalid" xml:space="preserve">
     <value>The release value is invalid</value>
   </data>
@@ -933,11 +936,17 @@
   <data name="Validation.ReleasePeriod.StartMonth.Invalid" xml:space="preserve">
     <value>The start month is invalid</value>
   </data>
-  <data name="Validation.Season.Channel.Empty" xml:space="preserve">
-    <value>The channel is empty</value>
+  <data name="Validation.Season.Network.Empty" xml:space="preserve">
+    <value>The network is empty</value>
   </data>
-  <data name="Validation.Season.Channel.TooLong" xml:space="preserve">
-    <value>The channel is too long</value>
+  <data name="Validation.LimitedSeries.Network.Empty" xml:space="preserve">
+    <value>The network is empty</value>
+  </data>
+  <data name="Validation.Season.Network.TooLong" xml:space="preserve">
+    <value>The network is too long</value>
+  </data>
+  <data name="Validation.LimitedSeries.Network.TooLong" xml:space="preserve">
+    <value>The network is too long</value>
   </data>
   <data name="Validation.Season.OriginalTitles.Distinct.Names" xml:space="preserve">
     <value>The original titles must all be different</value>
@@ -957,35 +966,59 @@
   <data name="Validation.Season.WatchStatus.Invalid" xml:space="preserve">
     <value>The watch status is invalid</value>
   </data>
-  <data name="Validation.Series.ImdbId.Invalid" xml:space="preserve">
+  <data name="Validation.RegularSeries.ImdbId.Invalid" xml:space="preserve">
     <value>The IMDb ID must be in the form 'tt[digits]' e.g. 'tt123456'</value>
   </data>
-  <data name="Validation.Series.OriginalTitles.Distinct.Names" xml:space="preserve">
+  <data name="Validation.RegularSeries.TmdbId.Invalid" xml:space="preserve">
+    <value>The IMDb ID must be in the form 'tt[digits]' e.g. 'tt123456'</value>
+  </data>
+  <data name="Validation.LimitedSeries.ImdbId.Invalid" xml:space="preserve">
+    <value>The IMDb ID must be in the form 'tt[digits]' e.g. 'tt123456'</value>
+  </data>
+  <data name="Validation.LimitedSeries.TmdbId.Invalid" xml:space="preserve">
+    <value>The IMDb ID must be in the form 'tt[digits]' e.g. 'tt123456'</value>
+  </data>
+  <data name="Validation.RegularSeries.OriginalTitles.Distinct.Names" xml:space="preserve">
     <value>The original titles must all be different</value>
   </data>
-  <data name="Validation.Series.ReleaseStatus.Invalid" xml:space="preserve">
+  <data name="Validation.LimitedSeries.OriginalTitles.Distinct.Names" xml:space="preserve">
+    <value>The original titles must all be different</value>
+  </data>
+  <data name="Validation.RegularSeries.ReleaseStatus.Invalid" xml:space="preserve">
     <value>The release status is invalid</value>
   </data>
-  <data name="Validation.Series.RottenTomatoesId.Invalid" xml:space="preserve">
+  <data name="Validation.LimitedSeries.ReleaseStatus.Invalid" xml:space="preserve">
+    <value>The release status is invalid</value>
+  </data>
+  <data name="Validation.RegularSeries.RottenTomatoesId.Invalid" xml:space="preserve">
     <value>The Rotten Tomatoes ID must start with 'm/' or 'tv/'</value>
   </data>
-  <data name="Validation.Series.Seasons.Empty" xml:space="preserve">
+  <data name="Validation.LimitedSeries.RottenTomatoesId.Invalid" xml:space="preserve">
+    <value>The Rotten Tomatoes ID must start with 'm/' or 'tv/'</value>
+  </data>
+  <data name="Validation.RegularSeries.Seasons.Empty" xml:space="preserve">
     <value>There must be at least one season</value>
   </data>
-  <data name="Validation.Series.Sequence.Invalid" xml:space="preserve">
+  <data name="Validation.RegularSeries.Sequence.Invalid" xml:space="preserve">
     <value>The sequence of seasons and special episodes is invalid</value>
   </data>
-  <data name="Validation.Series.Titles.Distinct.Names" xml:space="preserve">
+  <data name="Validation.RegularSeries.Titles.Distinct.Names" xml:space="preserve">
     <value>The titles must all be different</value>
   </data>
-  <data name="Validation.Series.WatchStatus.Invalid" xml:space="preserve">
+  <data name="Validation.LimitedSeries.Titles.Distinct.Names" xml:space="preserve">
+    <value>The titles must all be different</value>
+  </data>
+  <data name="Validation.RegularSeries.WatchStatus.Invalid" xml:space="preserve">
     <value>The watch status is invalid</value>
   </data>
-  <data name="Validation.SpecialEpisode.Channel.Empty" xml:space="preserve">
-    <value>The channel is empty</value>
+  <data name="Validation.LimitedSeries.WatchStatus.Invalid" xml:space="preserve">
+    <value>The watch status is invalid</value>
   </data>
-  <data name="Validation.SpecialEpisode.Channel.TooLong" xml:space="preserve">
-    <value>The channel is too long</value>
+  <data name="Validation.SpecialEpisode.Network.Empty" xml:space="preserve">
+    <value>The network is empty</value>
+  </data>
+  <data name="Validation.SpecialEpisode.Network.TooLong" xml:space="preserve">
+    <value>The network is too long</value>
   </data>
   <data name="Validation.SpecialEpisode.IsReleased.Invalid" xml:space="preserve">
     <value>The release value is invalid</value>
@@ -1044,7 +1077,7 @@
   <data name="SeasonForm.SetPoster" xml:space="preserve">
     <value>Set poster</value>
   </data>
-  <data name="SeriesForm.SetPoster" xml:space="preserve">
+  <data name="RegularSeriesForm.SetPoster" xml:space="preserve">
     <value>Set poster</value>
   </data>
   <data name="FranchiseForm.SetPoster" xml:space="preserve">
@@ -1062,8 +1095,14 @@
   <data name="SeasonForm.RemovePoster" xml:space="preserve">
     <value>Remove poster</value>
   </data>
-  <data name="SeriesForm.RemovePoster" xml:space="preserve">
+  <data name="RegularSeriesForm.RemovePoster" xml:space="preserve">
     <value>Remove poster</value>
+  </data>
+  <data name="RegularSeriesForm.RemoveDialog.Title" xml:space="preserve">
+    <value>Remove Series</value>
+  </data>
+  <data name="RegularSeriesForm.RemoveDialog.Body" xml:space="preserve">
+    <value>Are you sure you want to remove this series?</value>
   </data>
   <data name="FranchiseForm.RemovePoster" xml:space="preserve">
     <value>Remove poster</value>

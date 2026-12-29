@@ -8,7 +8,7 @@ public sealed record LimitedSeriesRequest(
     ReleasePeriodRequest Period,
     SeriesWatchStatus WatchStatus,
     SeriesReleaseStatus ReleaseStatus,
-    string Channel,
+    string Network,
     Guid KindId,
     string? ImdbId,
     int? TmdbId,

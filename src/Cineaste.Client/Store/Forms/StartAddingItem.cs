@@ -2,7 +2,7 @@ namespace Cineaste.Client.Store.Forms;
 
 public sealed record StartAddingMovieAction(Guid? ParentFranchiseId = null);
 
-public sealed record StartAddingSeriesAction(Guid? ParentFranchiseId = null);
+public sealed record StartAddingRegularSeriesAction(Guid? ParentFranchiseId = null);
 
 public sealed record StartAddingLimitedSeriesAction(Guid? ParentFranchiseId = null);
 

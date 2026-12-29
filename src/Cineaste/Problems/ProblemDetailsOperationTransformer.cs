@@ -1,5 +1,3 @@
-using Cineaste.Endpoints;
-
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Options;

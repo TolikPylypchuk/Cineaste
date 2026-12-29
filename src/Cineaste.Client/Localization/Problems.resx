@@ -141,6 +141,9 @@
   <data name="/problem/not-found/list-item" xml:space="preserve">
     <value>List item not found</value>
   </data>
+  <data name="/problem/not-found/limited-series" xml:space="preserve">
+    <value>Limited series not found</value>
+  </data>
   <data name="/problem/not-found/movie" xml:space="preserve">
     <value>Movie not found</value>
   </data>
@@ -162,8 +165,8 @@
   <data name="/problem/not-found/poster/special-episode" xml:space="preserve">
     <value>Special episode poster not found</value>
   </data>
-  <data name="/problem/not-found/series" xml:space="preserve">
-    <value>Series not found</value>
+  <data name="/problem/not-found/regular-series" xml:space="preserve">
+    <value>Regular series not found</value>
   </data>
   <data name="/problem/not-found/series-kind" xml:space="preserve">
     <value>Series kind not found</value>

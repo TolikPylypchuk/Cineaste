@@ -1,4 +1,8 @@
-@inherits PosterCineasteForm<SpecialEpisodeFormModel, SpecialEpisodeRequest, SpecialEpisodeModel, SeriesFormState>
+@inherits PosterCineasteForm<
+    SpecialEpisodeFormModel,
+    SpecialEpisodeRequest,
+    SpecialEpisodeModel,
+    RegularSeriesFormState>
 
 <FormParamsProvider For="this">
     <div class="container list-sidebar">
@@ -102,16 +106,16 @@
 
                 <div>
                     <MudTextField
-                        @bind-Value="@this.FormModel.Channel"
-                        Label="@this.Loc["SpecialEpisodeForm.Channel"]"
+                        @bind-Value="@this.FormModel.Network"
+                        Label="@this.Loc["SpecialEpisodeForm.Network"]"
                         Sizing="InputSizing.Auto"
                         Immediate="true"
                         Class="form-field"
                     />
 
                     <ErrorPresenter
-                        ErrorCode="SpecialEpisode.Channel.*"
-                        Trigger="@this.FormModel.Channel"
+                        ErrorCode="SpecialEpisode.Network.*"
+                        Trigger="@this.FormModel.Network"
                     />
                 </div>
 

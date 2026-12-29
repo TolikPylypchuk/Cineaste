@@ -9,7 +9,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
     public SeriesWatchStatus WatchStatus { get; set; }
     public SeriesReleaseStatus ReleaseStatus { get; set; }
 
-    public string Channel { get; set; } = String.Empty;
+    public string Network { get; set; } = String.Empty;
 
     public ListKindModel Kind { get; set; }
 
@@ -45,7 +45,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
             this.Period.CreateRequest(),
             this.WatchStatus,
             this.ReleaseStatus,
-            this.Channel,
+            this.Network,
             this.Kind.Id,
             this.ImdbId,
             this.TmdbId,
@@ -63,7 +63,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
 
         this.WatchStatus = limitedSeries?.WatchStatus ?? SeriesWatchStatus.NotWatched;
         this.ReleaseStatus = limitedSeries?.ReleaseStatus ?? SeriesReleaseStatus.NotStarted;
-        this.Channel = limitedSeries?.Channel ?? String.Empty;
+        this.Network = limitedSeries?.Network ?? String.Empty;
         this.Kind = limitedSeries?.Kind ?? this.defaultKind;
         this.ImdbId = limitedSeries?.ImdbId ?? String.Empty;
         this.TmdbId = limitedSeries?.TmdbId;

@@ -1,4 +1,11 @@
-using Cineaste.Identity.Exceptions;
+using Cineaste.Application.Base;
+using Cineaste.Application.External.Tmdb;
+using Cineaste.Application.Franchises;
+using Cineaste.Application.Kinds;
+using Cineaste.Application.Lists;
+using Cineaste.Application.Movies;
+using Cineaste.Application.Posters;
+using Cineaste.Application.Series;
 
 using Microsoft.AspNetCore.WebUtilities;
 
@@ -42,10 +49,11 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Status = Status400BadRequest;
                 break;
             case CannotConvertToLimitedSeriesException ex:
-                problemDetails.Type = this.CreateProblemType(Types.Series, Types.Conversion, Types.LimitedSeries);
+                problemDetails.Type = this.CreateProblemType(
+                    Types.RegularSeries, Types.Conversion, Types.LimitedSeries);
                 problemDetails.Title = "Cannot convert a series to a limited series";
                 problemDetails.Status = Status400BadRequest;
-                problemDetails.Extensions[Props.SeriesId] = ex.SeriesId;
+                problemDetails.Extensions[Props.RegularSeriesId] = ex.RegularSeriesId;
                 break;
             case MovieKindsUsedException ex:
                 problemDetails.Type = this.CreateProblemType(Types.Movie, Types.Kind, Types.Used);
@@ -54,7 +62,7 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Extensions[Props.KindIds] = ex.KindIds;
                 break;
             case SeriesKindsUsedException ex:
-                problemDetails.Type = this.CreateProblemType(Types.Series, Types.Kind, Types.Used);
+                problemDetails.Type = this.CreateProblemType(Types.RegularSeries, Types.Kind, Types.Used);
                 problemDetails.Title = "Series kind is used and cannot be deleted";
                 problemDetails.Status = Status400BadRequest;
                 problemDetails.Extensions[Props.KindIds] = ex.KindIds;
@@ -168,11 +176,11 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.MovieId] = ex.MovieId;
                 break;
-            case SeriesNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Series);
+            case RegularSeriesNotFoundException ex:
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.RegularSeries);
                 problemDetails.Title = "Series not found";
                 problemDetails.Status = Status404NotFound;
-                problemDetails.Extensions[Props.Id] = ex.SeriesId;
+                problemDetails.Extensions[Props.Id] = ex.RegularSeriesId;
                 break;
             case SeriesKindNotFoundException ex:
                 problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.SeriesKind);
@@ -180,14 +188,14 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.Id] = ex.KindId;
                 break;
-            case SeriesPosterNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Poster, Types.Series);
+            case RegularSeriesPosterNotFoundException ex:
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Poster, Types.RegularSeries);
                 problemDetails.Title = "Series poster not found";
                 problemDetails.Status = Status404NotFound;
-                problemDetails.Extensions[Props.SeriesId] = ex.SeriesId;
+                problemDetails.Extensions[Props.RegularSeriesId] = ex.RegularSeriesId;
                 break;
             case SeasonPartNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Series, Types.Period);
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.RegularSeries, Types.Period);
                 problemDetails.Title = "Series period not found";
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.Id] = ex.PartId;
@@ -199,7 +207,7 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Extensions[Props.PartId] = ex.PartId;
                 break;
             case SpecialEpisodeNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Series, Types.SpecialEpisode);
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.RegularSeries, Types.SpecialEpisode);
                 problemDetails.Title = "Special episode not found";
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.Id] = ex.EpisodeId;
@@ -235,7 +243,8 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Title = "Franchise items not found";
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.MovieIds] = ex.MovieIds;
-                problemDetails.Extensions[Props.SeriesIds] = ex.SeriesIds;
+                problemDetails.Extensions[Props.RegularSeriesIds] = ex.RegularSeriesIds;
+                problemDetails.Extensions[Props.LimitedSeriesIds] = ex.LimitedSeriesIds;
                 problemDetails.Extensions[Props.FranchiseIds] = ex.FranchiseIds;
                 break;
             case FranchisePosterNotFoundException ex:
@@ -293,8 +302,9 @@ file static class Types
     public const string Period = "period";
     public const string Poster = "poster";
 
+    public const string RegularSeries = "regular-series";
+
     public const string Season = "season";
-    public const string Series = "series";
     public const string SeriesKind = "series-kind";
     public const string SpecialEpisode = "special-episode";
 
@@ -325,17 +335,18 @@ file static class Props
     public const string KindIds = "kindIds";
 
     public const string LimitedSeriesId = "limitedSeriesId";
+    public const string LimitedSeriesIds = "limitedSeriesIds";
 
     public const string MovieId = "movieId";
     public const string MovieIds = "movieIds";
 
     public const string PartId = "partId";
 
+    public const string RegularSeriesId = "regularSeriesId";
+    public const string RegularSeriesIds = "regularSeriesIds";
     public const string Response = "response";
 
     public const string SequenceNumber = "sequenceNumber";
-    public const string SeriesId = "seriesId";
-    public const string SeriesIds = "seriesIds";
 
     public const string Url = "url";
 }

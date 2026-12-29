@@ -1,3 +1,4 @@
+using Cineaste.Application.Lists;
 using Cineaste.Shared.Models.List;
 
 namespace Cineaste.Application.Services;
@@ -25,7 +26,7 @@ public sealed class ListSettingsServiceSettingsTests(DbFixture dbFixture, ITestO
 
         foreach (var kind in list.SeriesKinds)
         {
-            await data.CreateSeries(dbContext, kind);
+            await data.CreateRegularSeries(dbContext, kind);
         }
 
         var unusedMovieKind = data.CreateMovieKind(list);

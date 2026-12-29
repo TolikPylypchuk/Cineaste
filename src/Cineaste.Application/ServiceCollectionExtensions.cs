@@ -1,9 +1,3 @@
-using Cineaste.Application.Services;
-using Cineaste.Application.Services.Imdb;
-using Cineaste.Application.Services.List;
-using Cineaste.Application.Services.Tmdb;
-using Cineaste.Application.Services.User;
-
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,7 +18,7 @@ public static class ServiceCollectionExtensions
                 .AddScoped<ListService>()
                 .AddScoped<ListSettingsService>()
                 .AddScoped<MovieService>()
-                .AddScoped<SeriesService>()
+                .AddScoped<RegularSeriesService>()
                 .AddScoped<LimitedSeriesService>()
                 .AddScoped<FranchiseService>()
                 .AddScoped<IPosterProvider, PosterProvider>()

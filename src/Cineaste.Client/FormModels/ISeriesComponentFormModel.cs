@@ -6,7 +6,7 @@ public interface ISeriesComponentFormModel : INotifyPropertyChanged
 {
     public string Title { get; }
 
-    public string Channel { get; set; }
+    public string Network { get; set; }
 
     public string Years { get; }
 

@@ -1,3 +1,5 @@
+using Cineaste.Application.Kinds;
+using Cineaste.Application.Lists;
 using Cineaste.Shared.Models.List;
 
 using Microsoft.EntityFrameworkCore;

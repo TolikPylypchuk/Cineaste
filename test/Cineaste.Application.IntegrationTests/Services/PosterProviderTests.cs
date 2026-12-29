@@ -1,7 +1,6 @@
 using System.Net;
 
-using Cineaste.Application.Models;
-using Cineaste.Application.Services.Poster;
+using Cineaste.Application.Posters;
 
 using RichardSzalay.MockHttp;
 

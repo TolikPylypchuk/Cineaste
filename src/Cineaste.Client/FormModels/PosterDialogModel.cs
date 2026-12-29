@@ -99,11 +99,11 @@ public class PosterDialogModel
         return this.SelectionMode switch
         {
             PosterSelectionMode.File => this.selectedFile is not null
-                ? new PosterRequest(this.selectedFile)
+                ? (PosterRequest?)this.selectedFile
                 : null,
 
             PosterSelectionMode.Url => this.urlRequest is not null
-                ? new PosterRequest(this.urlRequest)
+                ? (PosterRequest?)this.urlRequest
                 : null,
 
             _ => null

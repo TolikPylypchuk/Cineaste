@@ -1,3 +1,5 @@
+using Cineaste.Application.Localization;
+
 namespace Cineaste.Endpoints;
 
 public static class CultureEndpoints

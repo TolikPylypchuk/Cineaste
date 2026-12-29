@@ -16,9 +16,9 @@ public static class SelectItemReducers
     public static ListPageState ReduceStartAddingMovieAction(ListPageState state) =>
         state with { SelectedItem = null, SelectionMode = ListPageSelectionMode.Movie };
 
-    [ReducerMethod(typeof(StartAddingSeriesAction))]
-    public static ListPageState ReduceStartAddingSeriesAction(ListPageState state) =>
-        state with { SelectedItem = null, SelectionMode = ListPageSelectionMode.Series };
+    [ReducerMethod(typeof(StartAddingRegularSeriesAction))]
+    public static ListPageState ReduceStartAddingRegularSeriesAction(ListPageState state) =>
+        state with { SelectedItem = null, SelectionMode = ListPageSelectionMode.RegularSeries };
 
     [ReducerMethod(typeof(StartAddingLimitedSeriesAction))]
     public static ListPageState ReduceStartAddingLimitedSeriesAction(ListPageState state) =>

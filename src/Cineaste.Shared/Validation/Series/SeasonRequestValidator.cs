@@ -29,11 +29,11 @@ public sealed class SeasonRequestValidator : TitledRequestValidator<SeasonReques
             })
             .WithErrorCode(this.ErrorCode(req => req.WatchStatus, Invalid));
 
-        this.RuleFor(req => req.Channel)
+        this.RuleFor(req => req.Network)
             .NotEmpty()
-            .WithErrorCode(this.ErrorCode(req => req.Channel, Empty))
+            .WithErrorCode(this.ErrorCode(req => req.Network, Empty))
             .MaximumLength(MaxNameLength)
-            .WithErrorCode(this.ErrorCode(req => req.Channel, TooLong));
+            .WithErrorCode(this.ErrorCode(req => req.Network, TooLong));
 
         this.RuleFor(req => req.Parts)
             .NotEmpty()
@@ -47,12 +47,12 @@ public sealed class SeasonRequestValidator : TitledRequestValidator<SeasonReques
 
     private static bool NotOverlap(IEnumerable<SeasonPartRequest> seasonParts) =>
         seasonParts
-            .OrderBy(period => period.Period.StartYear)
+            .OrderBy(part => part.Period.StartYear)
             .ThenBy(period => period.Period.StartMonth)
-            .ThenBy(period => period.Period.EndYear)
+            .ThenBy(part => part.Period.EndYear)
             .ThenBy(period => period.Period.EndMonth)
             .Buffer(2, 1)
-            .Where(periods => periods.Count == 2)
+            .Where(parts => parts.Count == 2)
             .All(parts => parts[0].Period.EndYear < parts[1].Period.StartYear ||
                 parts[0].Period.EndYear == parts[1].Period.StartYear &&
                 parts[0].Period.EndMonth <= parts[1].Period.StartMonth);

@@ -1,3 +1,5 @@
+using Cineaste.Application.Franchises;
+using Cineaste.Application.Lists;
 using Cineaste.Shared.Models.List;
 
 using Microsoft.EntityFrameworkCore;
@@ -88,8 +90,8 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         await data.CreateMovie(dbContext);
         await data.CreateMovie(dbContext);
-        await data.CreateSeries(dbContext);
-        await data.CreateSeries(dbContext);
+        await data.CreateRegularSeries(dbContext);
+        await data.CreateRegularSeries(dbContext);
 
         int offset = 0;
         int size = list.Items.Count + 10;
@@ -153,8 +155,8 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var movie = await data.CreateMovie(dbContext);
         await data.CreateMovie(dbContext);
-        await data.CreateSeries(dbContext);
-        await data.CreateSeries(dbContext);
+        await data.CreateRegularSeries(dbContext);
+        await data.CreateRegularSeries(dbContext);
 
         await dbContext.ListItems.ToListAsync(TestContext.Current.CancellationToken);
         await dbContext.FranchiseItems.ToListAsync(TestContext.Current.CancellationToken);
@@ -238,8 +240,8 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var movie = await data.CreateMovie(dbContext);
         await data.CreateMovie(dbContext);
-        await data.CreateSeries(dbContext);
-        await data.CreateSeries(dbContext);
+        await data.CreateRegularSeries(dbContext);
+        await data.CreateRegularSeries(dbContext);
 
         var franchise = await data.CreateFranchise(dbContext);
         franchise.AttachMovie(movie, true);
@@ -330,8 +332,8 @@ public class ListServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var movie = await data.CreateMovie(dbContext);
         await data.CreateMovie(dbContext);
-        await data.CreateSeries(dbContext);
-        await data.CreateSeries(dbContext);
+        await data.CreateRegularSeries(dbContext);
+        await data.CreateRegularSeries(dbContext);
 
         var franchise = await data.CreateFranchise(dbContext);
         franchise.AttachMovie(movie, true);
@@ -372,14 +374,14 @@ file static class Extensions
         public Guid ItemId =>
             item.Select(
                 movie => movie.Id.Value,
-                series => series.Id.Value,
+                regularSeries => regularSeries.Id.Value,
                 limitedSeries => limitedSeries.Id.Value,
                 franchise => franchise.Id.Value);
 
         public string Title =>
             item.Select(
                 movie => movie.Title.Name,
-                series => series.Title.Name,
+                regularSeries => regularSeries.Title.Name,
                 limitedSeries => limitedSeries.Title.Name,
                 franchise => franchise.ShowTitles && franchise.Title is not null
                     ? $"{franchise.Title.Name}:"
@@ -388,7 +390,7 @@ file static class Extensions
         public string OriginalTitle =>
             item.Select(
                 movie => movie.OriginalTitle.Name,
-                series => series.OriginalTitle.Name,
+                regularSeries => regularSeries.OriginalTitle.Name,
                 limitedSeries => limitedSeries.OriginalTitle.Name,
                 franchise => franchise.ShowTitles && franchise.OriginalTitle is not null
                     ? $"{franchise.OriginalTitle.Name}:"
@@ -397,14 +399,14 @@ file static class Extensions
         public Franchise? ParentFranchise =>
             item.Select(
                 movie => movie.FranchiseItem?.ParentFranchise,
-                series => series.FranchiseItem?.ParentFranchise,
+                regularSeries => regularSeries.FranchiseItem?.ParentFranchise,
                 limitedSeries => limitedSeries.FranchiseItem?.ParentFranchise,
                 franchise => franchise.FranchiseItem?.ParentFranchise);
 
         public int? FranchiseSequenceNumber =>
             item.Select(
                 movie => movie.FranchiseItem?.SequenceNumber,
-                series => series.FranchiseItem?.SequenceNumber,
+                regularSeries => regularSeries.FranchiseItem?.SequenceNumber,
                 limitedSeries => limitedSeries.FranchiseItem?.SequenceNumber,
                 franchise => franchise.FranchiseItem?.SequenceNumber);
 
@@ -418,7 +420,7 @@ file static class Extensions
         public Color? Color =>
             item.Select(
                 movie => movie.ActiveColor,
-                series => series.ActiveColor,
+                regularSeries => regularSeries.ActiveColor,
                 limitedSeries => limitedSeries.ActiveColor,
                 franchise => franchise.ActiveColor);
     }

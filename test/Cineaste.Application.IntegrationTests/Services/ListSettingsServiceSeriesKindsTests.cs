@@ -1,3 +1,5 @@
+using Cineaste.Application.Kinds;
+using Cineaste.Application.Lists;
 using Cineaste.Shared.Models.List;
 
 using Microsoft.EntityFrameworkCore;
@@ -195,7 +197,7 @@ public sealed class ListSettingsServiceSeriesKindsTests(DbFixture dbFixture, ITe
 
         var (kind1, kind2) = await this.SetSeriesKinds(data, dbContext, list);
 
-        await data.CreateSeries(dbContext, kind1);
+        await data.CreateRegularSeries(dbContext, kind1);
 
         var request = new ListKindsRequest([kind2.ToRequest()]);
 

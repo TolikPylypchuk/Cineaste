@@ -1,5 +1,8 @@
 using System.Security.Cryptography;
 
+using Cineaste.Application.Franchises;
+using Cineaste.Application.Posters;
+
 namespace Cineaste.Application.Services;
 
 public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutputHelper output)

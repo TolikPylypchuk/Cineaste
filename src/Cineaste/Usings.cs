@@ -2,11 +2,14 @@ global using System.Security.Claims;
 global using System.Text.Json;
 
 global using Cineaste.Application;
-global using Cineaste.Application.Exceptions;
-global using Cineaste.Application.Services;
-global using Cineaste.Application.Models;
 global using Cineaste.Common;
 global using Cineaste.Core.Domain;
+global using Cineaste.Core.Domain.Franchises;
+global using Cineaste.Core.Domain.Kinds;
+global using Cineaste.Core.Domain.Lists;
+global using Cineaste.Core.Domain.Movies;
+global using Cineaste.Core.Domain.Series;
+global using Cineaste.Core.Domain.Titles;
 global using Cineaste.Persistence;
 global using Cineaste.Data;
 global using Cineaste.Identity;

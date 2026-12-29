@@ -1,4 +1,5 @@
-using Cineaste.Application.Services.Poster;
+using Cineaste.Application.Franchises;
+using Cineaste.Application.Posters;
 
 namespace Cineaste.Endpoints;
 

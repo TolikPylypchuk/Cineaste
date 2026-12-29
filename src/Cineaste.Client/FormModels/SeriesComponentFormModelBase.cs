@@ -11,7 +11,7 @@ public abstract class SeriesComponentFormModelBase<TRequest, TModel>
     public string Title =>
         this.Titles.FirstOrDefault() ?? String.Empty;
 
-    public string Channel { get; set; } = String.Empty;
+    public string Network { get; set; } = String.Empty;
 
     public abstract string Years { get; }
 

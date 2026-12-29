@@ -1,5 +1,11 @@
 using System.Collections.Immutable;
 
+using Cineaste.Application.Franchises;
+using Cineaste.Application.Kinds;
+using Cineaste.Application.Lists;
+using Cineaste.Application.Movies;
+using Cineaste.Application.Posters;
+using Cineaste.Application.Series;
 using Cineaste.Problems;
 
 using FluentValidation.Results;
@@ -53,8 +59,8 @@ public static class EndpointExtensions
         public RouteHandlerBuilder ProducesMovieNotFoundProblem() =>
             endpoint.ProducesProblem(() => new MovieNotFoundException(Id.Create<Movie>()));
 
-        public RouteHandlerBuilder ProducesSeriesNotFoundProblem() =>
-            endpoint.ProducesProblem(() => new SeriesNotFoundException(Id.Create<Series>()));
+        public RouteHandlerBuilder ProducesRegularSeriesNotFoundProblem() =>
+            endpoint.ProducesProblem(() => new RegularSeriesNotFoundException(Id.Create<RegularSeries>()));
 
         public RouteHandlerBuilder ProducesSeasonPartNotFoundProblem() =>
             endpoint.ProducesProblem(() => new SeasonPartNotFoundException(Id.Create<SeasonPart>()));
@@ -70,7 +76,10 @@ public static class EndpointExtensions
 
         public RouteHandlerBuilder ProducesFranchiseItemsNotFoundProblem() =>
             endpoint.ProducesProblem(() => new FranchiseItemsNotFoundException(
-                [Id.Create<Movie>()], [Id.Create<Series>()], [Id.Create<Franchise>()]));
+                [Id.Create<Movie>()],
+                [Id.Create<RegularSeries>()],
+                [Id.Create<LimitedSeries>()],
+                [Id.Create<Franchise>()]));
 
         public RouteHandlerBuilder ProducesMovieKindNotFoundProblem() =>
             endpoint.ProducesProblem(() => new MovieKindNotFoundException(Id.Create<MovieKind>()));
@@ -81,8 +90,8 @@ public static class EndpointExtensions
         public RouteHandlerBuilder ProducesMoviePosterNotFoundProblem() =>
             endpoint.ProducesProblem(() => new MoviePosterNotFoundException(Id.Create<Movie>()));
 
-        public RouteHandlerBuilder ProducesSeriesPosterNotFoundProblem() =>
-            endpoint.ProducesProblem(() => new SeriesPosterNotFoundException(Id.Create<Series>()));
+        public RouteHandlerBuilder ProducesRegularSeriesPosterNotFoundProblem() =>
+            endpoint.ProducesProblem(() => new RegularSeriesPosterNotFoundException(Id.Create<RegularSeries>()));
 
         public RouteHandlerBuilder ProducesSeasonPosterNotFoundProblem() =>
             endpoint.ProducesProblem(() => new SeasonPosterNotFoundException(Id.Create<SeasonPart>()));

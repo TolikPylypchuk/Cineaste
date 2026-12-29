@@ -1,6 +1,5 @@
-using System.Security.Principal;
-
-using Cineaste.Application.Services.Poster;
+using Cineaste.Application.Posters;
+using Cineaste.Application.Series;
 
 namespace Cineaste.Endpoints;
 
@@ -43,11 +42,11 @@ public static class LimitedSeriesEndpoints
                 .WithName(nameof(RemoveLimitedSeries))
                 .WithSummary("Remove a limited series from the list");
 
-            limitedSeries.MapPost("/{id}/convert-to-series", ConvertToSeries)
+            limitedSeries.MapPost("/{id}/convert-to-regular-series", ConvertToRegularSeries)
                 .ProducesLimitedSeriesNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(ConvertToSeries))
-                .WithSummary("Convert a limited series to a series");
+                .WithName(nameof(ConvertToRegularSeries))
+                .WithSummary("Convert a limited series to a regular series");
 
             limitedSeries.MapGet("/{id}/poster", GetLimitedSeriesPoster)
                 .ProducesPosterContentTypes()
@@ -122,12 +121,13 @@ public static class LimitedSeriesEndpoints
         return TypedResults.NoContent();
     }
 
-    public static async Task<Ok<SeriesModel>> ConvertToSeries(
+    public static async Task<Ok<RegularSeriesModel>> ConvertToRegularSeries(
         Guid id,
         LimitedSeriesService limitedSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token) =>
-        TypedResults.Ok(await limitedSeriesService.ConvertToSeries(principal.ListId, Id.For<LimitedSeries>(id), token));
+        TypedResults.Ok(
+            await limitedSeriesService.ConvertToRegularSeries(principal.ListId, Id.For<LimitedSeries>(id), token));
 
     public static async Task<FileContentHttpResult> GetLimitedSeriesPoster(
         Guid id,

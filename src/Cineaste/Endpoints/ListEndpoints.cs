@@ -1,3 +1,6 @@
+using Cineaste.Application.Franchises;
+using Cineaste.Application.Lists;
+
 namespace Cineaste.Endpoints;
 
 public static class ListEndpoints

@@ -1,4 +1,7 @@
-using Cineaste.Application.Services.User;
+using Cineaste.Application.Identity;
+using Cineaste.Core.Domain.External.Imdb;
+using Cineaste.Core.Domain.External.RottenTomatoes;
+using Cineaste.Core.Domain.External.Tmdb;
 
 namespace Cineaste.Data;
 
@@ -124,8 +127,8 @@ internal sealed partial class TestDataProvider(
             "Scott Pilgrim vs. the World", liveActionMovie, 2010, "tt0446029", 22538, "m/scott_pilgrims_vs_the_world"));
 
         list.AddLimitedSeries(await this.BandOfBrothers(liveActionSeries));
-        list.AddSeries(await this.MrRobot(liveActionSeries));
-        list.AddSeries(await this.Sherlock(liveActionSeries));
+        list.AddRegularSeries(await this.MrRobot(liveActionSeries));
+        list.AddRegularSeries(await this.Sherlock(liveActionSeries));
 
         var lotr = this.CreateFranchise(
             "The Lord of the Rings",
@@ -222,13 +225,13 @@ internal sealed partial class TestDataProvider(
 
         dune.AttachMovie(dune1, true);
         dune.AttachMovie(dune2, true);
-        dune.AttachSeries(duneProphecy, false);
+        dune.AttachRegularSeries(duneProphecy, false);
         dune.AttachMovie(dune3, true);
 
         list.AddFranchise(dune);
         list.AddMovie(dune1);
         list.AddMovie(dune2);
-        list.AddSeries(duneProphecy);
+        list.AddRegularSeries(duneProphecy);
         list.AddMovie(dune3);
 
         var dc = this.CreateFranchise("DC Universe", liveActionMovie, liveActionSeries, FranchiseKindSource.Movie);
@@ -252,19 +255,19 @@ internal sealed partial class TestDataProvider(
         var manOfTomorrow = await this.CreateMovie(
             "Man of Tomorrow", liveActionMovie, 2027, "tt37833661", 1523140, "m/man_of_tomorrow", isReleased: false);
 
-        godsAndMonsters.AttachSeries(creatureCommandos, true);
+        godsAndMonsters.AttachRegularSeries(creatureCommandos, true);
         godsAndMonsters.AttachMovie(superman, true);
         godsAndMonsters.AttachMovie(supergirl, true);
-        godsAndMonsters.AttachSeries(lanterns, true);
+        godsAndMonsters.AttachRegularSeries(lanterns, true);
         godsAndMonsters.AttachMovie(clayface, true);
         godsAndMonsters.AttachMovie(manOfTomorrow, true);
 
         list.AddFranchise(dc);
         list.AddFranchise(godsAndMonsters);
-        list.AddSeries(creatureCommandos);
+        list.AddRegularSeries(creatureCommandos);
         list.AddMovie(superman);
         list.AddMovie(supergirl);
-        list.AddSeries(lanterns);
+        list.AddRegularSeries(lanterns);
         list.AddMovie(clayface);
         list.AddMovie(manOfTomorrow);
 
@@ -286,11 +289,14 @@ internal sealed partial class TestDataProvider(
         string originalTitle,
         MovieKind kind,
         int year,
-        string imdbId,
+        string imdbIdString,
         int tmdbId,
         string rottenTomatoesId,
-        bool isReleased = true) =>
-        new(
+        bool isReleased = true)
+    {
+        var imdbId = new ImdbId(imdbIdString);
+
+        return new(
             Id.Create<Movie>(),
             [new(title, 1, false), new(originalTitle, 1, true)],
             year,
@@ -298,16 +304,17 @@ internal sealed partial class TestDataProvider(
             isReleased: isReleased,
             kind)
         {
-            ImdbId = new ImdbId(imdbId),
+            ImdbId = imdbId,
             TmdbId = new TmdbId(tmdbId),
             RottenTomatoesId = new RottenTomatoesId(rottenTomatoesId),
             ImdbRating = await this.GetImdbRating(imdbId)
         };
+    }
 
     private async Task<LimitedSeries> BandOfBrothers(SeriesKind kind)
     {
         const string title = "Band of Brothers";
-        const string imdbId = "tt0185906";
+        var imdbId = new ImdbId("tt0185906");
 
         return new(
             Id.Create<LimitedSeries>(),
@@ -318,7 +325,7 @@ internal sealed partial class TestDataProvider(
             "HBO",
             kind)
         {
-            ImdbId = new ImdbId(imdbId),
+            ImdbId = imdbId,
             TmdbId = new TmdbId(4613),
             RottenTomatoesId = new RottenTomatoesId("tv/band_of_brothers"),
             RottenTomatoesSubId = new RottenTomatoesId("tv/band_of_brothers/s01"),
@@ -326,10 +333,10 @@ internal sealed partial class TestDataProvider(
         };
     }
 
-    private async Task<Series> DuneProphecy(SeriesKind kind)
+    private async Task<RegularSeries> DuneProphecy(SeriesKind kind)
     {
         const string title = "Dune: Prophecy";
-        const string channel = "HBO";
+        const string network = "HBO";
 
         var part1 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.November, 2024, Month.December, 2024, false, 6))
         {
@@ -341,7 +348,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 1", 1, false), new("Season 1", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 1,
             [part1]);
 
@@ -355,14 +362,14 @@ internal sealed partial class TestDataProvider(
             [new("Season 2", 1, false), new("Season 2", 1, true)],
             SeasonWatchStatus.NotWatched,
             SeasonReleaseStatus.NotStarted,
-            channel,
+            network,
             sequenceNumber: 2,
             [part2]);
 
-        const string imdbId = "tt10466872";
+        var imdbId = new ImdbId("tt10466872");
 
         return new(
-            Id.Create<Series>(),
+            Id.Create<RegularSeries>(),
             [new(title, 1, false), new(title, 1, true)],
             [season1, season2],
             [],
@@ -370,17 +377,17 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Running,
             kind)
         {
-            ImdbId = new ImdbId(imdbId),
+            ImdbId = imdbId,
             TmdbId = new TmdbId(90228),
             RottenTomatoesId = new RottenTomatoesId("tv/dune_prophecy"),
             ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private async Task<Series> MrRobot(SeriesKind kind)
+    private async Task<RegularSeries> MrRobot(SeriesKind kind)
     {
         const string title = "Mr. Robot";
-        const string channel = "USA";
+        const string network = "USA";
 
         var part1 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.June, 2015, Month.September, 2015, false, 10))
         {
@@ -392,7 +399,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 1", 1, false), new("Season 1", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 1,
             [part1]);
 
@@ -406,7 +413,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 2", 1, false), new("Season 2", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 2,
             [part2]);
 
@@ -420,7 +427,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 3", 1, false), new("Season 3", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 3,
             [part3]);
 
@@ -434,14 +441,14 @@ internal sealed partial class TestDataProvider(
             [new("Season 4", 1, false), new("Season 4", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 4,
             [part4]);
 
-        const string imdbId = "tt4158110";
+        var imdbId = new ImdbId("tt4158110");
 
         return new(
-            Id.Create<Series>(),
+            Id.Create<RegularSeries>(),
             [new(title, 1, false), new(title, 1, true)],
             [season1, season2, season3, season4],
             [],
@@ -449,17 +456,17 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Finished,
             kind)
         {
-            ImdbId = new ImdbId(imdbId),
+            ImdbId = imdbId,
             TmdbId = new TmdbId(62560),
             RottenTomatoesId = new RottenTomatoesId("tv/mr_robot"),
             ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private async Task<Series> Sherlock(SeriesKind kind)
+    private async Task<RegularSeries> Sherlock(SeriesKind kind)
     {
         const string title = "Sherlock";
-        const string channel = "BBC One";
+        const string network = "BBC One";
 
         var part1 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.July, 2010, Month.August, 2010, false, 3))
         {
@@ -471,7 +478,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 1", 1, false), new("Season 1", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 1,
             [part1]);
 
@@ -485,7 +492,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 2", 1, false), new("Season 2", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 2,
             [part2]);
 
@@ -499,7 +506,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 3", 1, false), new("Season 3", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 3,
             [part3]);
 
@@ -510,7 +517,7 @@ internal sealed partial class TestDataProvider(
             year: 2016,
             isWatched: true,
             isReleased: true,
-            channel,
+            network,
             sequenceNumber: 4)
         {
             RottenTomatoesId = new RottenTomatoesId("tv/sherlock/15886"),
@@ -527,14 +534,14 @@ internal sealed partial class TestDataProvider(
             [new("Season 4", 1, false), new("Season 4", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 5,
             [part4]);
 
-        const string imdbId = "tt1475582";
+        var imdbId = new ImdbId("tt1475582");
 
         return new(
-            Id.Create<Series>(),
+            Id.Create<RegularSeries>(),
             [new(title, 1, false), new(title, 1, true)],
             [season1, season2, season3, season4],
             [episode],
@@ -542,17 +549,17 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Finished,
             kind)
         {
-            ImdbId = new ImdbId(imdbId),
+            ImdbId = imdbId,
             TmdbId = new TmdbId(19885),
             RottenTomatoesId = new RottenTomatoesId("tv/sherlock"),
             ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private async Task<Series> CreatureCommandos(SeriesKind kind)
+    private async Task<RegularSeries> CreatureCommandos(SeriesKind kind)
     {
         const string title = "Creature Commandos";
-        const string channel = "HBO";
+        const string network = "HBO";
 
         var part1 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.December, 2024, Month.January, 2025, false, 7))
         {
@@ -564,7 +571,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 1", 1, false), new("Season 1", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 1,
             [part1]);
 
@@ -578,14 +585,14 @@ internal sealed partial class TestDataProvider(
             [new("Season 2", 1, false), new("Season 2", 1, true)],
             SeasonWatchStatus.NotWatched,
             SeasonReleaseStatus.NotStarted,
-            channel,
+            network,
             sequenceNumber: 2,
             [part2]);
 
-        const string imdbId = "tt26545355";
+        var imdbId = new ImdbId("tt26545355");
 
         return new(
-            Id.Create<Series>(),
+            Id.Create<RegularSeries>(),
             [new(title, 1, false), new(title, 1, true)],
             [season1, season2],
             [],
@@ -593,17 +600,17 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Running,
             kind)
         {
-            ImdbId = new ImdbId(imdbId),
+            ImdbId = imdbId,
             TmdbId = new TmdbId(219543),
             RottenTomatoesId = new RottenTomatoesId("tv/creature_commandos"),
             ImdbRating = await this.GetImdbRating(imdbId)
         };
     }
 
-    private async Task<Series> Lanterns(SeriesKind kind)
+    private async Task<RegularSeries> Lanterns(SeriesKind kind)
     {
         const string title = "Lanterns";
-        const string channel = "HBO";
+        const string network = "HBO";
 
         var part1 = new SeasonPart(Id.Create<SeasonPart>(), new(Month.August, 2026, Month.October, 2026, false, 8))
         {
@@ -615,7 +622,7 @@ internal sealed partial class TestDataProvider(
             [new("Season 1", 1, false), new("Season 1", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 1,
             [part1]);
 
@@ -629,14 +636,14 @@ internal sealed partial class TestDataProvider(
             [new("Season 2", 1, false), new("Season 2", 1, true)],
             SeasonWatchStatus.Watched,
             SeasonReleaseStatus.Finished,
-            channel,
+            network,
             sequenceNumber: 2,
             [part2]);
 
-        const string imdbId = "tt26545992";
+        var imdbId = new ImdbId("tt26545992");
 
         return new(
-            Id.Create<Series>(),
+            Id.Create<RegularSeries>(),
             [new(title, 1, false), new(title, 1, true)],
             [season1, season2],
             [],
@@ -644,7 +651,7 @@ internal sealed partial class TestDataProvider(
             SeriesReleaseStatus.Running,
             kind)
         {
-            ImdbId = new ImdbId(imdbId),
+            ImdbId = imdbId,
             TmdbId = new TmdbId(95350),
             RottenTomatoesId = new RottenTomatoesId("tv/lanterns"),
             ImdbRating = await this.GetImdbRating(imdbId)
@@ -672,8 +679,8 @@ internal sealed partial class TestDataProvider(
             TmdbId = TmdbId.Nullable(tmdbId)
         };
 
-    private async Task<ImdbRating?> GetImdbRating(string imdbId) =>
-        ImdbRating.Nullable((await this.dbContext.SavedImdbRatings.FindAsync(imdbId))?.Rating);
+    private async Task<ImdbRating?> GetImdbRating(ImdbId imdbId) =>
+        (await this.dbContext.SavedImdbRatings.FindAsync(imdbId))?.Rating;
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Error when registering a test user: {Description} ({Code})")]
     private partial void LogUserRegistrationError(string code, string description);

@@ -12,7 +12,7 @@ public static class ApiEndpoints
             api.MapIntegrationEndpoints();
             api.MapListEndpoints();
             api.MapMovieEndpoints();
-            api.MapSeriesEndpoints();
+            api.MapRegularSeriesEndpoints();
             api.MapLimitedSeriesEndpoints();
             api.MapFranchiseEndpoints();
 

@@ -1,8 +1,9 @@
 using System.ComponentModel;
 using System.Text.Json.Serialization;
 
-using Cineaste.Application.Services.Imdb;
-using Cineaste.Application.Services.Poster;
+using Cineaste.Application.External.Imdb;
+using Cineaste.Application.Posters;
+using Cineaste.BaseUri;
 using Cineaste.Client;
 using Cineaste.Client.Api;
 using Cineaste.Client.BaseUri;
@@ -13,10 +14,9 @@ using Cineaste.Core.Converters;
 using Cineaste.Endpoints;
 using Cineaste.Json;
 using Cineaste.OpenApi;
+using Cineaste.Posters;
 using Cineaste.Problems;
 using Cineaste.ServiceDefaults;
-using Cineaste.Services.BaseUri;
-using Cineaste.Services.Poster;
 using Cineaste.Shared.Json;
 
 using Microsoft.AspNetCore.DataProtection;

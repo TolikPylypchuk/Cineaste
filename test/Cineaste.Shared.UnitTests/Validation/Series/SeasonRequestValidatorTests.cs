@@ -1,5 +1,4 @@
 using Cineaste.Shared.Models.Series;
-using Cineaste.Shared.TestData;
 
 using static Cineaste.Shared.TestData.TitleUtils;
 
@@ -139,22 +138,22 @@ public class SeasonRequestValidatorTests
         }
     }
 
-    [Property(DisplayName = "Validator should validate channel")]
-    public void ValidatorShouldValidateChannel(string channel)
+    [Property(DisplayName = "Validator should validate network")]
+    public void ValidatorShouldValidateNetwork(string network)
     {
-        var result = validator.TestValidate(this.Request(channel: channel));
+        var result = validator.TestValidate(this.Request(network: network));
 
-        if (String.IsNullOrWhiteSpace(channel))
+        if (String.IsNullOrWhiteSpace(network))
         {
-            result.ShouldHaveValidationErrorFor(req => req.Channel)
-                .WithErrorCode("Season.Channel.Empty");
-        } else if (channel.Length > MaxNameLength)
+            result.ShouldHaveValidationErrorFor(req => req.Network)
+                .WithErrorCode("Season.Network.Empty");
+        } else if (network.Length > MaxNameLength)
         {
-            result.ShouldHaveValidationErrorFor(req => req.Channel)
-                .WithErrorCode("Season.Channel.TooLong");
+            result.ShouldHaveValidationErrorFor(req => req.Network)
+                .WithErrorCode("Season.Network.TooLong");
         } else
         {
-            result.ShouldNotHaveValidationErrorFor(req => req.Channel);
+            result.ShouldNotHaveValidationErrorFor(req => req.Network);
         }
     }
 
@@ -205,7 +204,7 @@ public class SeasonRequestValidatorTests
         int sequenceNumber = 1,
         SeasonWatchStatus watchStatus = SeasonWatchStatus.NotWatched,
         SeasonReleaseStatus releaseStatus = SeasonReleaseStatus.Finished,
-        string channel = "Test",
+        string network = "Test",
         IEnumerable<SeasonPartRequest>? parts = null
         ) =>
         new(
@@ -215,7 +214,7 @@ public class SeasonRequestValidatorTests
             sequenceNumber,
             watchStatus,
             releaseStatus,
-            channel,
+            network,
             parts?.ToImmutableList().AsValue() ?? this.DefaultParts());
 
     private ImmutableValueList<SeasonPartRequest> DefaultParts() =>

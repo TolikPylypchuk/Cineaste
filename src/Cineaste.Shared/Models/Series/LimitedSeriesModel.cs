@@ -7,7 +7,7 @@ public sealed record LimitedSeriesModel(
     ReleasePeriodModel Period,
     SeriesWatchStatus WatchStatus,
     SeriesReleaseStatus ReleaseStatus,
-    string Channel,
+    string Network,
     ListKindModel Kind,
     string? ImdbId,
     int? TmdbId,

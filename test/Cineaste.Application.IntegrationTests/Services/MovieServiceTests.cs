@@ -1,3 +1,5 @@
+using Cineaste.Application.Kinds;
+using Cineaste.Application.Movies;
 using Cineaste.Shared.Models.Movie;
 
 namespace Cineaste.Application.Services;

@@ -1,7 +1,7 @@
 using Cineaste.Client.Store.Forms.FranchiseForm;
 using Cineaste.Client.Store.Forms.LimitedSeriesForm;
 using Cineaste.Client.Store.Forms.MovieForm;
-using Cineaste.Client.Store.Forms.SeriesForm;
+using Cineaste.Client.Store.Forms.RegularSeriesForm;
 
 namespace Cineaste.Client.Store.ListPage;
 
@@ -12,7 +12,9 @@ public static class ItemRemovedReducers
         ReduceRemoveResultAction(state, action);
 
     [ReducerMethod]
-    public static ListPageState ReduceRemoveSeriesResultAction(ListPageState state, RemoveSeriesResultAction action) =>
+    public static ListPageState ReduceRemoveRegularSeriesResultAction(
+        ListPageState state,
+        RemoveRegularSeriesResultAction action) =>
         ReduceRemoveResultAction(state, action);
 
     [ReducerMethod]

@@ -7,5 +7,5 @@ public sealed record SeasonModel(
     int SequenceNumber,
     SeasonWatchStatus WatchStatus,
     SeasonReleaseStatus ReleaseStatus,
-    string Channel,
+    string Network,
     ImmutableList<SeasonPartModel> Parts) : SeriesComponentModel;

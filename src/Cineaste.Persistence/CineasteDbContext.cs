@@ -1,4 +1,13 @@
 using Cineaste.Identity;
+using Cineaste.Persistence.Configuration.Franchises;
+using Cineaste.Persistence.Configuration.Identity;
+using Cineaste.Persistence.Configuration.Kinds;
+using Cineaste.Persistence.Configuration.Lists;
+using Cineaste.Persistence.Configuration.Movies;
+using Cineaste.Persistence.Configuration.Posters;
+using Cineaste.Persistence.Configuration.Series;
+using Cineaste.Persistence.Configuration.Tags;
+using Cineaste.Persistence.Converters.External;
 using Cineaste.Persistence.Entities;
 
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
@@ -58,6 +67,12 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
     public DbSet<Movie> Movies =>
         this.Set<Movie>();
 
+    public DbSet<RegularSeries> RegularSeries =>
+        this.Set<RegularSeries>();
+
+    public DbSet<RegularSeriesPoster> RegularSeriesPosters =>
+        this.Set<RegularSeriesPoster>();
+
     public DbSet<SeasonPart> SeasonParts =>
         this.Set<SeasonPart>();
 
@@ -67,14 +82,8 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
     public DbSet<SeasonPoster> SeasonPosters =>
         this.Set<SeasonPoster>();
 
-    public DbSet<Series> Series =>
-        this.Set<Series>();
-
     public DbSet<SeriesKind> SeriesKinds =>
         this.Set<SeriesKind>();
-
-    public DbSet<SeriesPoster> SeriesPosters =>
-        this.Set<SeriesPoster>();
 
     public DbSet<SpecialEpisode> SpecialEpisodes =>
         this.Set<SpecialEpisode>();
@@ -103,15 +112,15 @@ public class CineasteDbContext(DbContextOptions<CineasteDbContext> options)
         builder.ApplyConfiguration(new MovieTypeConfiguration());
         builder.ApplyConfiguration(new PosterTypeConfiguration<MoviePoster>("movie_posters"));
 
+        builder.ApplyConfiguration(new RegularSeriesTypeConfiguration());
+        builder.ApplyConfiguration(new PosterTypeConfiguration<RegularSeriesPoster>("regular_series_posters"));
+
         builder.ApplyConfiguration(new SeasonPartTypeConfiguration());
         builder.ApplyConfiguration(new SeasonTypeConfiguration());
         builder.ApplyConfiguration(new PosterTypeConfiguration<SeasonPoster>("season_posters"));
 
         builder.ApplyConfiguration(new SpecialEpisodeTypeConfiguration());
         builder.ApplyConfiguration(new PosterTypeConfiguration<SpecialEpisodePoster>("special_episode_posters"));
-
-        builder.ApplyConfiguration(new SeriesTypeConfiguration());
-        builder.ApplyConfiguration(new PosterTypeConfiguration<SeriesPoster>("series_posters"));
 
         builder.ApplyConfiguration(new LimitedSeriesTypeConfiguration());
         builder.ApplyConfiguration(new PosterTypeConfiguration<LimitedSeriesPoster>("limited_series_posters"));

@@ -26,11 +26,11 @@ public sealed class SpecialEpisodeRequestValidator : TitledRequestValidator<Spec
             })
             .WithErrorCode(this.ErrorCode(req => req.IsReleased, Invalid));
 
-        this.RuleFor(req => req.Channel)
+        this.RuleFor(req => req.Network)
             .NotEmpty()
-            .WithErrorCode(this.ErrorCode(req => req.Channel, Empty))
+            .WithErrorCode(this.ErrorCode(req => req.Network, Empty))
             .MaximumLength(MaxNameLength)
-            .WithErrorCode(this.ErrorCode(req => req.Channel, TooLong));
+            .WithErrorCode(this.ErrorCode(req => req.Network, TooLong));
 
         this.RuleFor(req => req.Month)
             .InclusiveBetween(1, 12)

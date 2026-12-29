@@ -9,7 +9,7 @@ public sealed record SeasonRequest(
     int SequenceNumber,
     SeasonWatchStatus WatchStatus,
     SeasonReleaseStatus ReleaseStatus,
-    string Channel,
+    string Network,
     ImmutableValueList<SeasonPartRequest> Parts) : IValidatable<SeasonRequest>, ITitledRequest
 {
     public static IValidator<SeasonRequest> Validator { get; } = new SeasonRequestValidator();

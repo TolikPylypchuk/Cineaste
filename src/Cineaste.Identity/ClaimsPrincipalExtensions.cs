@@ -1,7 +1,5 @@
 using System.Security.Claims;
 
-using Cineaste.Identity.Exceptions;
-
 namespace Cineaste.Identity;
 
 public static class ClaimsPrincipalExtensions

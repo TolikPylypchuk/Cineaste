@@ -29,7 +29,7 @@ namespace Cineaste.Client.Localization {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal Resources() {
+        public Resources() {
         }
         
         /// <summary>
@@ -691,29 +691,20 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Convert to series.
+        ///   Looks up a localized string similar to Convert to regular series.
         /// </summary>
-        public static string LimitedSeriesForm_Button_ConvertToSeries {
+        public static string LimitedSeriesForm_Button_ConvertToRegularSeries {
             get {
-                return ResourceManager.GetString("LimitedSeriesForm.Button.ConvertToSeries", resourceCulture);
+                return ResourceManager.GetString("LimitedSeriesForm.Button.ConvertToRegularSeries", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Converting to series.
+        ///   Looks up a localized string similar to Converting to regular series.
         /// </summary>
-        public static string LimitedSeriesForm_Button_ConvertToSeries_Busy {
+        public static string LimitedSeriesForm_Button_ConvertToRegularSeries_Busy {
             get {
-                return ResourceManager.GetString("LimitedSeriesForm.Button.ConvertToSeries.Busy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Channel.
-        /// </summary>
-        public static string LimitedSeriesForm_Channel {
-            get {
-                return ResourceManager.GetString("LimitedSeriesForm.Channel", resourceCulture);
+                return ResourceManager.GetString("LimitedSeriesForm.Button.ConvertToRegularSeries.Busy", resourceCulture);
             }
         }
         
@@ -741,6 +732,15 @@ namespace Cineaste.Client.Localization {
         public static string LimitedSeriesForm_Kind {
             get {
                 return ResourceManager.GetString("LimitedSeriesForm.Kind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Network.
+        /// </summary>
+        public static string LimitedSeriesForm_Network {
+            get {
+                return ResourceManager.GetString("LimitedSeriesForm.Network", resourceCulture);
             }
         }
         
@@ -1170,9 +1170,9 @@ namespace Cineaste.Client.Localization {
         /// <summary>
         ///   Looks up a localized string similar to Add new series.
         /// </summary>
-        public static string ListActionsPanel_AddSeries {
+        public static string ListActionsPanel_AddRegularSeries {
             get {
-                return ResourceManager.GetString("ListActionsPanel.AddSeries", resourceCulture);
+                return ResourceManager.GetString("ListActionsPanel.AddRegularSeries", resourceCulture);
             }
         }
         
@@ -2248,6 +2248,393 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add season.
+        /// </summary>
+        public static string RegularSeriesForm_AddSeason {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.AddSeason", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add special episode.
+        /// </summary>
+        public static string RegularSeriesForm_AddSpecialEpisode {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.AddSpecialEpisode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Convert to limited series.
+        /// </summary>
+        public static string RegularSeriesForm_Button_ConvertToLimitedSeries {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Button.ConvertToLimitedSeries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Converting to limited series.
+        /// </summary>
+        public static string RegularSeriesForm_Button_ConvertToLimitedSeries_Busy {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Button.ConvertToLimitedSeries.Busy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move down.
+        /// </summary>
+        public static string RegularSeriesForm_Component_Down {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Component.Down", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move up.
+        /// </summary>
+        public static string RegularSeriesForm_Component_Up {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Component.Up", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to delete this series?.
+        /// </summary>
+        public static string RegularSeriesForm_DeleteDialog_Body {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.DeleteDialog.Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete Series.
+        /// </summary>
+        public static string RegularSeriesForm_DeleteDialog_Title {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.DeleteDialog.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to franchise.
+        /// </summary>
+        public static string RegularSeriesForm_GoToFranchise {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.GoToFranchise", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IMDb ID.
+        /// </summary>
+        public static string RegularSeriesForm_ImdbId {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.ImdbId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kind.
+        /// </summary>
+        public static string RegularSeriesForm_Kind {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Kind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New Series.
+        /// </summary>
+        public static string RegularSeriesForm_NewSeries {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.NewSeries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Original title.
+        /// </summary>
+        public static string RegularSeriesForm_OriginalTitle {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.OriginalTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adding the series has failed.
+        /// </summary>
+        public static string RegularSeriesForm_Problem_AddingFailed {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Problem.AddingFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Converting the series to limited series has failed.
+        /// </summary>
+        public static string RegularSeriesForm_Problem_ConvertingFailed {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Problem.ConvertingFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading the series has failed.
+        /// </summary>
+        public static string RegularSeriesForm_Problem_LoadingFailed {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Problem.LoadingFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Removing the series has failed.
+        /// </summary>
+        public static string RegularSeriesForm_Problem_RemovingFailed {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Problem.RemovingFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Removing the poster has failed.
+        /// </summary>
+        public static string RegularSeriesForm_Problem_RemovingPosterFailed {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Problem.RemovingPosterFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Setting the poster has failed.
+        /// </summary>
+        public static string RegularSeriesForm_Problem_SettingPosterFailed {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Problem.SettingPosterFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updating the series has failed.
+        /// </summary>
+        public static string RegularSeriesForm_Problem_UpdatingFailed {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Problem.UpdatingFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Release status.
+        /// </summary>
+        public static string RegularSeriesForm_ReleaseStatus {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.ReleaseStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelled.
+        /// </summary>
+        public static string RegularSeriesForm_ReleaseStatus_Cancelled {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.ReleaseStatus.Cancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finished.
+        /// </summary>
+        public static string RegularSeriesForm_ReleaseStatus_Finished {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.ReleaseStatus.Finished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hiatus.
+        /// </summary>
+        public static string RegularSeriesForm_ReleaseStatus_Hiatus {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.ReleaseStatus.Hiatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not started.
+        /// </summary>
+        public static string RegularSeriesForm_ReleaseStatus_NotStarted {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.ReleaseStatus.NotStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Running.
+        /// </summary>
+        public static string RegularSeriesForm_ReleaseStatus_Running {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.ReleaseStatus.Running", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don&apos;t care.
+        /// </summary>
+        public static string RegularSeriesForm_ReleaseStatus_Unknown {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.ReleaseStatus.Unknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to remove this series?.
+        /// </summary>
+        public static string RegularSeriesForm_RemoveDialog_Body {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.RemoveDialog.Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove Series.
+        /// </summary>
+        public static string RegularSeriesForm_RemoveDialog_Title {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.RemoveDialog.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove poster.
+        /// </summary>
+        public static string RegularSeriesForm_RemovePoster {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.RemovePoster", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to remove this series&apos; poster?.
+        /// </summary>
+        public static string RegularSeriesForm_RemovePosterDialog_Body {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.RemovePosterDialog.Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove Series Poster.
+        /// </summary>
+        public static string RegularSeriesForm_RemovePosterDialog_Title {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.RemovePosterDialog.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotten Tomatoes ID.
+        /// </summary>
+        public static string RegularSeriesForm_RottenTomatoesId {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.RottenTomatoesId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set poster.
+        /// </summary>
+        public static string RegularSeriesForm_SetPoster {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.SetPoster", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start franchise.
+        /// </summary>
+        public static string RegularSeriesForm_StartFranchise {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.StartFranchise", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Title.
+        /// </summary>
+        public static string RegularSeriesForm_Title {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TMDB ID.
+        /// </summary>
+        public static string RegularSeriesForm_TmdbId {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.TmdbId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Watch status.
+        /// </summary>
+        public static string RegularSeriesForm_WatchStatus {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.WatchStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hiatus.
+        /// </summary>
+        public static string RegularSeriesForm_WatchStatus_Hiatus {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.WatchStatus.Hiatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not watched.
+        /// </summary>
+        public static string RegularSeriesForm_WatchStatus_NotWatched {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.WatchStatus.NotWatched", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped watching.
+        /// </summary>
+        public static string RegularSeriesForm_WatchStatus_StoppedWatching {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.WatchStatus.StoppedWatching", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Watched.
+        /// </summary>
+        public static string RegularSeriesForm_WatchStatus_Watched {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.WatchStatus.Watched", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Watching.
+        /// </summary>
+        public static string RegularSeriesForm_WatchStatus_Watching {
+            get {
+                return ResourceManager.GetString("RegularSeriesForm.WatchStatus.Watching", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to End month and year.
         /// </summary>
         public static string ReleasePeriodForm_EndMonthYear {
@@ -2311,20 +2698,20 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Channel.
-        /// </summary>
-        public static string SeasonForm_Channel {
-            get {
-                return ResourceManager.GetString("SeasonForm.Channel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Go to series.
         /// </summary>
         public static string SeasonForm_GoToSeries {
             get {
                 return ResourceManager.GetString("SeasonForm.GoToSeries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Network.
+        /// </summary>
+        public static string SeasonForm_Network {
+            get {
+                return ResourceManager.GetString("SeasonForm.Network", resourceCulture);
             }
         }
         
@@ -2518,384 +2905,6 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add season.
-        /// </summary>
-        public static string SeriesForm_AddSeason {
-            get {
-                return ResourceManager.GetString("SeriesForm.AddSeason", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add special episode.
-        /// </summary>
-        public static string SeriesForm_AddSpecialEpisode {
-            get {
-                return ResourceManager.GetString("SeriesForm.AddSpecialEpisode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Convert to limited series.
-        /// </summary>
-        public static string SeriesForm_Button_ConvertToLimitedSeries {
-            get {
-                return ResourceManager.GetString("SeriesForm.Button.ConvertToLimitedSeries", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Converting to limited series.
-        /// </summary>
-        public static string SeriesForm_Button_ConvertToLimitedSeries_Busy {
-            get {
-                return ResourceManager.GetString("SeriesForm.Button.ConvertToLimitedSeries.Busy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Move down.
-        /// </summary>
-        public static string SeriesForm_Component_Down {
-            get {
-                return ResourceManager.GetString("SeriesForm.Component.Down", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Move up.
-        /// </summary>
-        public static string SeriesForm_Component_Up {
-            get {
-                return ResourceManager.GetString("SeriesForm.Component.Up", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Are you sure you want to delete this series?.
-        /// </summary>
-        public static string SeriesForm_DeleteDialog_Body {
-            get {
-                return ResourceManager.GetString("SeriesForm.DeleteDialog.Body", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete Series.
-        /// </summary>
-        public static string SeriesForm_DeleteDialog_Title {
-            get {
-                return ResourceManager.GetString("SeriesForm.DeleteDialog.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Go to franchise.
-        /// </summary>
-        public static string SeriesForm_GoToFranchise {
-            get {
-                return ResourceManager.GetString("SeriesForm.GoToFranchise", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to IMDb ID.
-        /// </summary>
-        public static string SeriesForm_ImdbId {
-            get {
-                return ResourceManager.GetString("SeriesForm.ImdbId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Kind.
-        /// </summary>
-        public static string SeriesForm_Kind {
-            get {
-                return ResourceManager.GetString("SeriesForm.Kind", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to New Series.
-        /// </summary>
-        public static string SeriesForm_NewSeries {
-            get {
-                return ResourceManager.GetString("SeriesForm.NewSeries", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Original title.
-        /// </summary>
-        public static string SeriesForm_OriginalTitle {
-            get {
-                return ResourceManager.GetString("SeriesForm.OriginalTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Adding the series has failed.
-        /// </summary>
-        public static string SeriesForm_Problem_AddingFailed {
-            get {
-                return ResourceManager.GetString("SeriesForm.Problem.AddingFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Converting the series to limited series has failed.
-        /// </summary>
-        public static string SeriesForm_Problem_ConvertingFailed {
-            get {
-                return ResourceManager.GetString("SeriesForm.Problem.ConvertingFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Loading the series has failed.
-        /// </summary>
-        public static string SeriesForm_Problem_LoadingFailed {
-            get {
-                return ResourceManager.GetString("SeriesForm.Problem.LoadingFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Removing the series has failed.
-        /// </summary>
-        public static string SeriesForm_Problem_RemovingFailed {
-            get {
-                return ResourceManager.GetString("SeriesForm.Problem.RemovingFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Removing the poster has failed.
-        /// </summary>
-        public static string SeriesForm_Problem_RemovingPosterFailed {
-            get {
-                return ResourceManager.GetString("SeriesForm.Problem.RemovingPosterFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Setting the poster has failed.
-        /// </summary>
-        public static string SeriesForm_Problem_SettingPosterFailed {
-            get {
-                return ResourceManager.GetString("SeriesForm.Problem.SettingPosterFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Updating the series has failed.
-        /// </summary>
-        public static string SeriesForm_Problem_UpdatingFailed {
-            get {
-                return ResourceManager.GetString("SeriesForm.Problem.UpdatingFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Release status.
-        /// </summary>
-        public static string SeriesForm_ReleaseStatus {
-            get {
-                return ResourceManager.GetString("SeriesForm.ReleaseStatus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cancelled.
-        /// </summary>
-        public static string SeriesForm_ReleaseStatus_Cancelled {
-            get {
-                return ResourceManager.GetString("SeriesForm.ReleaseStatus.Cancelled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Finished.
-        /// </summary>
-        public static string SeriesForm_ReleaseStatus_Finished {
-            get {
-                return ResourceManager.GetString("SeriesForm.ReleaseStatus.Finished", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hiatus.
-        /// </summary>
-        public static string SeriesForm_ReleaseStatus_Hiatus {
-            get {
-                return ResourceManager.GetString("SeriesForm.ReleaseStatus.Hiatus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Not started.
-        /// </summary>
-        public static string SeriesForm_ReleaseStatus_NotStarted {
-            get {
-                return ResourceManager.GetString("SeriesForm.ReleaseStatus.NotStarted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Running.
-        /// </summary>
-        public static string SeriesForm_ReleaseStatus_Running {
-            get {
-                return ResourceManager.GetString("SeriesForm.ReleaseStatus.Running", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Don&apos;t care.
-        /// </summary>
-        public static string SeriesForm_ReleaseStatus_Unknown {
-            get {
-                return ResourceManager.GetString("SeriesForm.ReleaseStatus.Unknown", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Remove poster.
-        /// </summary>
-        public static string SeriesForm_RemovePoster {
-            get {
-                return ResourceManager.GetString("SeriesForm.RemovePoster", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Are you sure you want to remove this series&apos; poster?.
-        /// </summary>
-        public static string SeriesForm_RemovePosterDialog_Body {
-            get {
-                return ResourceManager.GetString("SeriesForm.RemovePosterDialog.Body", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Remove Series Poster.
-        /// </summary>
-        public static string SeriesForm_RemovePosterDialog_Title {
-            get {
-                return ResourceManager.GetString("SeriesForm.RemovePosterDialog.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Rotten Tomatoes ID.
-        /// </summary>
-        public static string SeriesForm_RottenTomatoesId {
-            get {
-                return ResourceManager.GetString("SeriesForm.RottenTomatoesId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Set poster.
-        /// </summary>
-        public static string SeriesForm_SetPoster {
-            get {
-                return ResourceManager.GetString("SeriesForm.SetPoster", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Start franchise.
-        /// </summary>
-        public static string SeriesForm_StartFranchise {
-            get {
-                return ResourceManager.GetString("SeriesForm.StartFranchise", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Title.
-        /// </summary>
-        public static string SeriesForm_Title {
-            get {
-                return ResourceManager.GetString("SeriesForm.Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to TMDB ID.
-        /// </summary>
-        public static string SeriesForm_TmdbId {
-            get {
-                return ResourceManager.GetString("SeriesForm.TmdbId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Watch status.
-        /// </summary>
-        public static string SeriesForm_WatchStatus {
-            get {
-                return ResourceManager.GetString("SeriesForm.WatchStatus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hiatus.
-        /// </summary>
-        public static string SeriesForm_WatchStatus_Hiatus {
-            get {
-                return ResourceManager.GetString("SeriesForm.WatchStatus.Hiatus", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Not watched.
-        /// </summary>
-        public static string SeriesForm_WatchStatus_NotWatched {
-            get {
-                return ResourceManager.GetString("SeriesForm.WatchStatus.NotWatched", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Stopped watching.
-        /// </summary>
-        public static string SeriesForm_WatchStatus_StoppedWatching {
-            get {
-                return ResourceManager.GetString("SeriesForm.WatchStatus.StoppedWatching", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Watched.
-        /// </summary>
-        public static string SeriesForm_WatchStatus_Watched {
-            get {
-                return ResourceManager.GetString("SeriesForm.WatchStatus.Watched", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Watching.
-        /// </summary>
-        public static string SeriesForm_WatchStatus_Watching {
-            get {
-                return ResourceManager.GetString("SeriesForm.WatchStatus.Watching", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Chanel.
-        /// </summary>
-        public static string SpecialEpisodeForm_Channel {
-            get {
-                return ResourceManager.GetString("SpecialEpisodeForm.Channel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Go to series.
         /// </summary>
         public static string SpecialEpisodeForm_GoToSeries {
@@ -2928,6 +2937,15 @@ namespace Cineaste.Client.Localization {
         public static string SpecialEpisodeForm_MonthYearFormat {
             get {
                 return ResourceManager.GetString("SpecialEpisodeForm.MonthYearFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Network.
+        /// </summary>
+        public static string SpecialEpisodeForm_Network {
+            get {
+                return ResourceManager.GetString("SpecialEpisodeForm.Network", resourceCulture);
             }
         }
         
@@ -3112,6 +3130,87 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The IMDb ID must be in the form &apos;tt[digits]&apos; e.g. &apos;tt123456&apos;.
+        /// </summary>
+        public static string Validation_LimitedSeries_ImdbId_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.ImdbId.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The network is empty.
+        /// </summary>
+        public static string Validation_LimitedSeries_Network_Empty {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.Network.Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The network is too long.
+        /// </summary>
+        public static string Validation_LimitedSeries_Network_TooLong {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.Network.TooLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The original titles must all be different.
+        /// </summary>
+        public static string Validation_LimitedSeries_OriginalTitles_Distinct_Names {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.OriginalTitles.Distinct.Names", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The release status is invalid.
+        /// </summary>
+        public static string Validation_LimitedSeries_ReleaseStatus_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.ReleaseStatus.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Rotten Tomatoes ID must start with &apos;m/&apos; or &apos;tv/&apos;.
+        /// </summary>
+        public static string Validation_LimitedSeries_RottenTomatoesId_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.RottenTomatoesId.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The titles must all be different.
+        /// </summary>
+        public static string Validation_LimitedSeries_Titles_Distinct_Names {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.Titles.Distinct.Names", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The IMDb ID must be in the form &apos;tt[digits]&apos; e.g. &apos;tt123456&apos;.
+        /// </summary>
+        public static string Validation_LimitedSeries_TmdbId_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.TmdbId.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The watch status is invalid.
+        /// </summary>
+        public static string Validation_LimitedSeries_WatchStatus_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.LimitedSeries.WatchStatus.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Culture for sorting titles is invalid.
         /// </summary>
         public static string Validation_ListConfiguration_Culture_Invalid {
@@ -3238,6 +3337,15 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The IMDb ID must be in the form &apos;tt[digits]&apos; e.g. &apos;tt123456&apos;.
+        /// </summary>
+        public static string Validation_Movie_TmdbId_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.Movie.TmdbId.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The year must be after 1900.
         /// </summary>
         public static string Validation_Movie_Year_TooLow {
@@ -3288,6 +3396,87 @@ namespace Cineaste.Client.Localization {
         public static string Validation_Poster_Url_Invalid {
             get {
                 return ResourceManager.GetString("Validation.Poster.Url.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The IMDb ID must be in the form &apos;tt[digits]&apos; e.g. &apos;tt123456&apos;.
+        /// </summary>
+        public static string Validation_RegularSeries_ImdbId_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.ImdbId.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The original titles must all be different.
+        /// </summary>
+        public static string Validation_RegularSeries_OriginalTitles_Distinct_Names {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.OriginalTitles.Distinct.Names", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The release status is invalid.
+        /// </summary>
+        public static string Validation_RegularSeries_ReleaseStatus_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.ReleaseStatus.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Rotten Tomatoes ID must start with &apos;m/&apos; or &apos;tv/&apos;.
+        /// </summary>
+        public static string Validation_RegularSeries_RottenTomatoesId_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.RottenTomatoesId.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There must be at least one season.
+        /// </summary>
+        public static string Validation_RegularSeries_Seasons_Empty {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.Seasons.Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The sequence of seasons and special episodes is invalid.
+        /// </summary>
+        public static string Validation_RegularSeries_Sequence_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.Sequence.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The titles must all be different.
+        /// </summary>
+        public static string Validation_RegularSeries_Titles_Distinct_Names {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.Titles.Distinct.Names", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The IMDb ID must be in the form &apos;tt[digits]&apos; e.g. &apos;tt123456&apos;.
+        /// </summary>
+        public static string Validation_RegularSeries_TmdbId_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.TmdbId.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The watch status is invalid.
+        /// </summary>
+        public static string Validation_RegularSeries_WatchStatus_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.RegularSeries.WatchStatus.Invalid", resourceCulture);
             }
         }
         
@@ -3364,20 +3553,20 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The channel is empty.
+        ///   Looks up a localized string similar to The network is empty.
         /// </summary>
-        public static string Validation_Season_Channel_Empty {
+        public static string Validation_Season_Network_Empty {
             get {
-                return ResourceManager.GetString("Validation.Season.Channel.Empty", resourceCulture);
+                return ResourceManager.GetString("Validation.Season.Network.Empty", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The channel is too long.
+        ///   Looks up a localized string similar to The network is too long.
         /// </summary>
-        public static string Validation_Season_Channel_TooLong {
+        public static string Validation_Season_Network_TooLong {
             get {
-                return ResourceManager.GetString("Validation.Season.Channel.TooLong", resourceCulture);
+                return ResourceManager.GetString("Validation.Season.Network.TooLong", resourceCulture);
             }
         }
         
@@ -3445,96 +3634,6 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The IMDb ID must be in the form &apos;tt[digits]&apos; e.g. &apos;tt123456&apos;.
-        /// </summary>
-        public static string Validation_Series_ImdbId_Invalid {
-            get {
-                return ResourceManager.GetString("Validation.Series.ImdbId.Invalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The original titles must all be different.
-        /// </summary>
-        public static string Validation_Series_OriginalTitles_Distinct_Names {
-            get {
-                return ResourceManager.GetString("Validation.Series.OriginalTitles.Distinct.Names", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The release status is invalid.
-        /// </summary>
-        public static string Validation_Series_ReleaseStatus_Invalid {
-            get {
-                return ResourceManager.GetString("Validation.Series.ReleaseStatus.Invalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The Rotten Tomatoes ID must start with &apos;m/&apos; or &apos;tv/&apos;.
-        /// </summary>
-        public static string Validation_Series_RottenTomatoesId_Invalid {
-            get {
-                return ResourceManager.GetString("Validation.Series.RottenTomatoesId.Invalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to There must be at least one season.
-        /// </summary>
-        public static string Validation_Series_Seasons_Empty {
-            get {
-                return ResourceManager.GetString("Validation.Series.Seasons.Empty", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The sequence of seasons and special episodes is invalid.
-        /// </summary>
-        public static string Validation_Series_Sequence_Invalid {
-            get {
-                return ResourceManager.GetString("Validation.Series.Sequence.Invalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The titles must all be different.
-        /// </summary>
-        public static string Validation_Series_Titles_Distinct_Names {
-            get {
-                return ResourceManager.GetString("Validation.Series.Titles.Distinct.Names", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The watch status is invalid.
-        /// </summary>
-        public static string Validation_Series_WatchStatus_Invalid {
-            get {
-                return ResourceManager.GetString("Validation.Series.WatchStatus.Invalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The channel is empty.
-        /// </summary>
-        public static string Validation_SpecialEpisode_Channel_Empty {
-            get {
-                return ResourceManager.GetString("Validation.SpecialEpisode.Channel.Empty", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The channel is too long.
-        /// </summary>
-        public static string Validation_SpecialEpisode_Channel_TooLong {
-            get {
-                return ResourceManager.GetString("Validation.SpecialEpisode.Channel.TooLong", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The release value is invalid.
         /// </summary>
         public static string Validation_SpecialEpisode_IsReleased_Invalid {
@@ -3558,6 +3657,24 @@ namespace Cineaste.Client.Localization {
         public static string Validation_SpecialEpisode_Month_Invalid {
             get {
                 return ResourceManager.GetString("Validation.SpecialEpisode.Month.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The network is empty.
+        /// </summary>
+        public static string Validation_SpecialEpisode_Network_Empty {
+            get {
+                return ResourceManager.GetString("Validation.SpecialEpisode.Network.Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The network is too long.
+        /// </summary>
+        public static string Validation_SpecialEpisode_Network_TooLong {
+            get {
+                return ResourceManager.GetString("Validation.SpecialEpisode.Network.TooLong", resourceCulture);
             }
         }
         

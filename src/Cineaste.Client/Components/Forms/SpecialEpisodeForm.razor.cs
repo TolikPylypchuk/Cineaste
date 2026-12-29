@@ -1,4 +1,4 @@
-using Cineaste.Client.Store.Forms.SeriesForm;
+using Cineaste.Client.Store.Forms.RegularSeriesForm;
 using Cineaste.Client.Store.ListPage;
 
 namespace Cineaste.Client.Components.Forms;
@@ -40,13 +40,13 @@ public partial class SpecialEpisodeForm
     }
 
     protected override object? CreateSetPosterAction(Guid _, PosterRequest request) =>
-        this.FormModel.BackingModel is { Id: var episodeId } && this.State.Value.Model is { Id: var seriesId }
-            ? new SetSpecialEpisodePosterAction(seriesId, episodeId, request)
+        this.FormModel.BackingModel is { Id: var episodeId } && this.State.Value.Model is { Id: var regularSeriesId }
+            ? new SetSpecialEpisodePosterAction(regularSeriesId, episodeId, request)
             : null;
 
     protected override object? CreateRemovePosterAction(Guid _) =>
-        this.FormModel.BackingModel is { Id: var episodeId } && this.State.Value.Model is { Id: var seriesId }
-            ? new RemoveSpecialEpisodePosterAction(seriesId, episodeId)
+        this.FormModel.BackingModel is { Id: var episodeId } && this.State.Value.Model is { Id: var regularSeriesId }
+            ? new RemoveSpecialEpisodePosterAction(regularSeriesId, episodeId)
             : null;
 
     protected override void UpdateFormModel()
@@ -141,7 +141,7 @@ public partial class SpecialEpisodeForm
         this.WithValidation(r => this.GoToPreviousComponent.InvokeAsync());
 
     private void GoToSeries() =>
-        this.WithValidation(r => this.Dispatcher.Dispatch(new GoToSeriesAction()));
+        this.WithValidation(r => this.Dispatcher.Dispatch(new GoToRegularSeriesAction()));
 
     private void Close() =>
         this.Dispatcher.Dispatch(new CloseItemAction());

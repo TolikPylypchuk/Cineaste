@@ -15,10 +15,10 @@ public partial class LimitedSeriesForm
     private string FormTitle { get; set; } = String.Empty;
 
     private ImmutableArray<SeriesWatchStatus> AllWatchStatuses { get; } =
-        [.. Enum.GetValues<SeriesWatchStatus>()];
+        Enum.GetValues<SeriesWatchStatus>().ToImmutableArray();
 
     private ImmutableArray<SeriesReleaseStatus> AllReleaseStatuses { get; } =
-        [.. Enum.GetValues<SeriesReleaseStatus>()];
+        Enum.GetValues<SeriesReleaseStatus>().ToImmutableArray();
 
     private bool IsSaving =>
         this.State.Value.Add.IsInProgress || this.State.Value.Update.IsInProgress;
@@ -26,7 +26,7 @@ public partial class LimitedSeriesForm
     private object StatusErrorTrigger =>
         new { this.FormModel.WatchStatus, this.FormModel.ReleaseStatus };
 
-    private bool CanConvertToSeries =>
+    private bool CanConvertToRegularSeries =>
         !this.FormModel.HasChanges && !this.FormModel.IsNew;
 
     protected override void OnInitialized()
@@ -229,9 +229,9 @@ public partial class LimitedSeriesForm
 
     private void ConvertToSeries()
     {
-        if (this.CanConvertToSeries)
+        if (this.CanConvertToRegularSeries)
         {
-            this.Dispatcher.Dispatch(new ConvertToSeriesAction(this.FormModel.BackingModel!.Id));
+            this.Dispatcher.Dispatch(new ConvertToRegularSeriesAction(this.FormModel.BackingModel!.Id));
         }
     }
 }

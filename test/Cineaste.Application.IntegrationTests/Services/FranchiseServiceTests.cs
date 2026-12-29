@@ -1,3 +1,4 @@
+using Cineaste.Application.Franchises;
 using Cineaste.Shared.Models.Franchise;
 
 namespace Cineaste.Application.Services;
@@ -20,7 +21,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         var franchise = await this.data.CreateFranchise(dbContext);
 
         franchise.AttachMovie(await this.data.CreateMovie(dbContext), true);
-        franchise.AttachSeries(await this.data.CreateSeries(dbContext), true);
+        franchise.AttachRegularSeries(await this.data.CreateRegularSeries(dbContext), true);
 
         await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
 
@@ -48,7 +49,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
             Assert.Equal(
                 item.Select(
                     movie => movie.Year,
-                    series => series.StartYear,
+                    regularSeries => regularSeries.StartYear,
                     limitedSeries => limitedSeries.Period.StartYear,
                     franchise => franchise.StartYear ?? 0),
                 itemModel.StartYear);
@@ -56,7 +57,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
             Assert.Equal(
                 item.Select(
                     movie => movie.Year,
-                    series => series.EndYear,
+                    regularSeries => regularSeries.EndYear,
                     limitedSeries => limitedSeries.Period.EndYear,
                     franchise => franchise.EndYear ?? 0),
                 itemModel.EndYear);
@@ -64,7 +65,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
             Assert.Equal(
                 item.Select(
                     movie => FranchiseItemType.Movie,
-                    series => FranchiseItemType.Series,
+                    regularSeries => FranchiseItemType.RegularSeries,
                     limitedSeries => FranchiseItemType.LimitedSeries,
                     franchise => FranchiseItemType.Franchise),
                 itemModel.Type);
@@ -131,7 +132,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
 
             item.Do(
                 movie => Assert.Equal(FranchiseItemType.Movie, itemRequest.Type),
-                series => Assert.Equal(FranchiseItemType.Series, itemRequest.Type),
+                regularSeries => Assert.Equal(FranchiseItemType.RegularSeries, itemRequest.Type),
                 limitedSeries => Assert.Equal(FranchiseItemType.LimitedSeries, itemRequest.Type),
                 franchise => Assert.Equal(FranchiseItemType.Franchise, itemRequest.Type));
         }
@@ -194,7 +195,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
             franchiseService.AddFranchise(this.data.ListId, request.Validated(), TestContext.Current.CancellationToken));
 
         Assert.Equal([Id.For<Movie>(dummyItemId)], exception.MovieIds);
-        Assert.Equal([], exception.SeriesIds);
+        Assert.Equal([], exception.RegularSeriesIds);
         Assert.Equal([], exception.FranchiseIds);
     }
 
@@ -256,7 +257,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         {
             var itemType = item.Select(
                 m => FranchiseItemType.Movie,
-                s => FranchiseItemType.Series,
+                rs => FranchiseItemType.RegularSeries,
                 ls => FranchiseItemType.LimitedSeries,
                 f => FranchiseItemType.Franchise);
 

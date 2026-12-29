@@ -13,7 +13,7 @@ public static class RefitExtensions
             services.AddCineasteRefitClient<ICultureApi>(CultureApiContext.Default);
             services.AddCineasteRefitClient<IListApi>(ListApiContext.Default);
             services.AddCineasteRefitClient<IMovieApi>(MovieApiContext.Default);
-            services.AddCineasteRefitClient<ISeriesApi>(SeriesApiContext.Default);
+            services.AddCineasteRefitClient<IRegularSeriesApi>(SeriesApiContext.Default);
             services.AddCineasteRefitClient<ILimitedSeriesApi>(LimitedSeriesApiContext.Default);
             services.AddCineasteRefitClient<IFranchiseApi>(FranchiseApiContext.Default);
 

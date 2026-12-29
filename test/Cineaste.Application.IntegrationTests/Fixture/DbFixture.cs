@@ -46,7 +46,7 @@ public sealed class DbFixture(IMessageSink messageSink)
         dbContext.SeasonParts.RemoveRange(dbContext.SeasonParts);
         dbContext.Seasons.RemoveRange(dbContext.Seasons);
         dbContext.SpecialEpisodes.RemoveRange(dbContext.SpecialEpisodes);
-        dbContext.Series.RemoveRange(dbContext.Series);
+        dbContext.RegularSeries.RemoveRange(dbContext.RegularSeries);
         dbContext.LimitedSeries.RemoveRange(dbContext.LimitedSeries);
         dbContext.MovieKinds.RemoveRange(dbContext.MovieKinds);
         dbContext.SeriesKinds.RemoveRange(dbContext.SeriesKinds);

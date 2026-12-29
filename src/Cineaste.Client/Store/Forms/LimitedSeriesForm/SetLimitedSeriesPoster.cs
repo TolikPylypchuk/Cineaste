@@ -52,11 +52,13 @@ public class SetLimitedSeriesPosterEffects(ILimitedSeriesApi api)
     [EffectMethod]
     public async Task HandleSetLimitedSeriesPoster(SetLimitedSeriesPosterAction action, IDispatcher dispatcher)
     {
-        var result = await action.Request.Select(
-            file => api.SetLimitedSeriesPoster(action.LimitedSeriesId, file.ToStreamPart())
+        var result = await (action.Request switch
+        {
+            IBrowserFile file => api.SetLimitedSeriesPoster(action.LimitedSeriesId, file.ToStreamPart())
                 .ToApiResultAsync(GetPosterLocation),
-            urlRequest => api.SetLimitedSeriesPoster(action.LimitedSeriesId, urlRequest)
-                .ToApiResultAsync(GetPosterLocation));
+            PosterUrlRequest urlRequest => api.SetLimitedSeriesPoster(action.LimitedSeriesId, urlRequest)
+                .ToApiResultAsync(GetPosterLocation)
+        });
 
         dispatcher.Dispatch(new SetLimitedSeriesPosterResultAction(result));
     }

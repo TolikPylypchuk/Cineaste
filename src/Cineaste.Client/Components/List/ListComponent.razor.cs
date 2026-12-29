@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using Cineaste.Client.Store.Forms.FranchiseForm;
 using Cineaste.Client.Store.Forms.LimitedSeriesForm;
 using Cineaste.Client.Store.Forms.MovieForm;
-using Cineaste.Client.Store.Forms.SeriesForm;
+using Cineaste.Client.Store.Forms.RegularSeriesForm;
 using Cineaste.Client.Store.ListPage;
 
 using ListItemModelSource = System.Threading.Tasks.TaskCompletionSource<
@@ -35,20 +35,20 @@ public partial class ListComponent
             onFailure: _ => this.TrySetResult(null, result.Token)));
 
         this.SubsribeToSuccessfulResult<AddMovieResultAction>(this.ReloadList);
-        this.SubsribeToSuccessfulResult<AddSeriesResultAction>(this.ReloadList);
+        this.SubsribeToSuccessfulResult<AddRegularSeriesResultAction>(this.ReloadList);
         this.SubsribeToSuccessfulResult<AddLimitedSeriesResultAction>(this.ReloadList);
         this.SubsribeToSuccessfulResult<AddFranchiseResultAction>(this.ReloadList);
 
         this.SubsribeToSuccessfulResult<UpdateMovieResultAction>(this.ReloadList);
-        this.SubsribeToSuccessfulResult<UpdateSeriesResultAction>(this.ReloadList);
+        this.SubsribeToSuccessfulResult<UpdateRegularSeriesResultAction>(this.ReloadList);
         this.SubsribeToSuccessfulResult<UpdateLimitedSeriesResultAction>(this.ReloadList);
         this.SubsribeToSuccessfulResult<UpdateFranchiseResultAction>(this.ReloadList);
 
         this.SubsribeToSuccessfulResult<ConvertToLimitedSeriesResultAction>(this.ReloadList);
-        this.SubsribeToSuccessfulResult<ConvertToSeriesResultAction>(this.ReloadList);
+        this.SubsribeToSuccessfulResult<ConvertToRegularSeriesResultAction>(this.ReloadList);
 
         this.SubsribeToSuccessfulResult<RemoveMovieResultAction>(this.ReloadList);
-        this.SubsribeToSuccessfulResult<RemoveSeriesResultAction>(this.ReloadList);
+        this.SubsribeToSuccessfulResult<RemoveRegularSeriesResultAction>(this.ReloadList);
         this.SubsribeToSuccessfulResult<RemoveLimitedSeriesResultAction>(this.ReloadList);
         this.SubsribeToSuccessfulResult<RemoveFranchiseResultAction>(this.ReloadList);
 

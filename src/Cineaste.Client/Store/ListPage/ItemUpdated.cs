@@ -1,7 +1,7 @@
 using Cineaste.Client.Store.Forms.FranchiseForm;
 using Cineaste.Client.Store.Forms.LimitedSeriesForm;
 using Cineaste.Client.Store.Forms.MovieForm;
-using Cineaste.Client.Store.Forms.SeriesForm;
+using Cineaste.Client.Store.Forms.RegularSeriesForm;
 
 namespace Cineaste.Client.Store.ListPage;
 
@@ -11,28 +11,24 @@ public static class ItemUpdatedReducers
     public static ListPageState ReduceUpdateMovieResultAction(ListPageState state, UpdateMovieResultAction action) =>
         action.Handle(
             onSuccess: movie =>
-            {
-                var item = movie.ToListItemModel();
-                return state with
+                state with
                 {
-                    SelectedItem = item,
+                    SelectedItem = movie.ToListItemModel(),
                     SelectionMode = ListPageSelectionMode.Movie
-                };
-            },
+                },
             onFailure: _ => state);
 
     [ReducerMethod]
-    public static ListPageState ReduceUpdateSeriesResultAction(ListPageState state, UpdateSeriesResultAction action) =>
+    public static ListPageState ReduceUpdateSeriesResultAction(
+        ListPageState state,
+        UpdateRegularSeriesResultAction action) =>
         action.Handle(
             onSuccess: series =>
-            {
-                var item = series.ToListItemModel();
-                return state with
+                state with
                 {
-                    SelectedItem = item,
-                    SelectionMode = ListPageSelectionMode.Series
-                };
-            },
+                    SelectedItem = series.ToListItemModel(),
+                    SelectionMode = ListPageSelectionMode.RegularSeries
+                },
             onFailure: _ => state);
 
     [ReducerMethod]
@@ -41,14 +37,11 @@ public static class ItemUpdatedReducers
         UpdateLimitedSeriesResultAction action) =>
         action.Handle(
             onSuccess: limitedSeries =>
-            {
-                var item = limitedSeries.ToListItemModel();
-                return state with
+                state with
                 {
-                    SelectedItem = item,
+                    SelectedItem = limitedSeries.ToListItemModel(),
                     SelectionMode = ListPageSelectionMode.LimitedSeries
-                };
-            },
+                },
             onFailure: _ => state);
 
     [ReducerMethod]
@@ -70,29 +63,23 @@ public static class ItemUpdatedReducers
         ConvertToLimitedSeriesResultAction action) =>
         action.Handle(
             onSuccess: limitedSeries =>
-            {
-                var item = limitedSeries.ToListItemModel();
-                return state with
+                state with
                 {
-                    SelectedItem = item,
+                    SelectedItem = limitedSeries.ToListItemModel(),
                     SelectionMode = ListPageSelectionMode.LimitedSeries
-                };
-            },
+                },
             onFailure: _ => state);
 
     [ReducerMethod]
     public static ListPageState ReduceConvertToSeriesResultAction(
         ListPageState state,
-        ConvertToSeriesResultAction action) =>
+        ConvertToRegularSeriesResultAction action) =>
         action.Handle(
             onSuccess: series =>
-            {
-                var item = series.ToListItemModel();
-                return state with
+                state with
                 {
-                    SelectedItem = item,
-                    SelectionMode = ListPageSelectionMode.Series
-                };
-            },
+                    SelectedItem = series.ToListItemModel(),
+                    SelectionMode = ListPageSelectionMode.RegularSeries
+                },
             onFailure: _ => state);
 }
