@@ -12,12 +12,16 @@ using Cineaste.Client.Problems;
 using Cineaste.Components;
 using Cineaste.Core.Converters;
 using Cineaste.Endpoints;
+using Cineaste.Jobs;
 using Cineaste.Json;
 using Cineaste.OpenApi;
 using Cineaste.Posters;
 using Cineaste.Problems;
 using Cineaste.ServiceDefaults;
 using Cineaste.Shared.Json;
+
+using Hangfire;
+using Hangfire.PostgreSql;
 
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
@@ -115,6 +119,21 @@ builder.Services.AddAntiforgery(options =>
 
 TypeDescriptor.AddAttributes(typeof(Id<CineasteUser>), new TypeConverterAttribute(typeof(IdConverter<CineasteUser>)));
 
+var connectionString = builder.Configuration.GetConnectionString(DatabaseConstants.DatabaseResource)!;
+
+builder.Services.AddHangfire(config => config
+    .UseSimpleAssemblyNameTypeSerializer()
+    .UseRecommendedSerializerSettings()
+    .UsePostgreSqlStorage(
+        options => options.UseNpgsqlConnection(connectionString),
+        new() { PrepareSchemaIfNecessary = false }));
+
+builder.Services.AddHangfireServer();
+
+builder.Services
+    .AddMemoryCache()
+    .AddDistributedMemoryCache();
+
 builder.Services.AddHttpClient();
 builder.Services.AddCineasteOpenApi(builder.Configuration);
 builder.Services.AddCors();
@@ -125,10 +144,6 @@ builder.Services.AddOutputCache(options =>
 {
     options.AddPolicy(openApiCachePolicy, policy => policy.Expire(TimeSpan.FromHours(1)));
 });
-
-builder.Services
-    .AddMemoryCache()
-    .AddDistributedMemoryCache();
 
 builder.Services.AddApplicationServices(builder.Configuration);
 builder.Services.AddSingleton<IPosterUrlProvider, PosterUrlProvider>();
@@ -188,6 +203,8 @@ app.MapFallback("/api/{**path}", (string path) =>
         title: ReasonPhrases.GetReasonPhrase(StatusCodes.Status404NotFound),
         detail: "The requested resource was not found",
         instance: $"/api/{path}"));
+
+app.ConfigureScheduledJobs();
 
 using (var scope = app.Services.CreateScope())
 {

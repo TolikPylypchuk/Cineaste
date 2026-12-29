@@ -7,17 +7,29 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
+using Npgsql;
+
 var builder = Host.CreateApplicationBuilder(args);
 
 builder.AddServiceDefaults();
 
-builder.AddNpgsqlDbContext<CineasteDbContext>(
-    DatabaseConstants.DatabaseResource,
-    null,
-    options => options
-        .UseNpgsql(sql => sql.MigrationsHistoryTable(DatabaseConstants.MigrationsTableName).EnableRetryOnFailure())
+builder.AddNpgsqlDataSource(DatabaseConstants.DatabaseResource);
+
+builder.Services.AddDbContext<CineasteDbContext>((sp, options) =>
+    options
+        .UseNpgsql(
+            sp.GetRequiredService<NpgsqlDataSource>(),
+            sql => sql.MigrationsHistoryTable(DatabaseConstants.MigrationsTableName).EnableRetryOnFailure())
         .UseSnakeCaseNamingConvention());
+
+builder.EnrichNpgsqlDbContext<CineasteDbContext>();
+
+builder.Services.AddSingleton<HangfireInitializer>();
 
 builder.Services.AddHostedService<MigrationWorker>();
 
-builder.Build().Run();
+var host = builder.Build();
+
+host.Services.GetRequiredService<HangfireInitializer>().InitializeHangfire();
+
+host.Run();
