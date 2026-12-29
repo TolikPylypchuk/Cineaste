@@ -1,6 +1,6 @@
 namespace Cineaste.Core.Domain.Series;
 
-public sealed class SeasonPart : Entity<SeasonPart>
+public sealed class SeasonPart : Entity<SeasonPart>, IRottenTomatoesIdentifyable
 {
     public ReleasePeriod Period { get; set; }
 

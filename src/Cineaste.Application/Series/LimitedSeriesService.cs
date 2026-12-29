@@ -1,3 +1,5 @@
+using TMDbLib.Objects.Movies;
+
 namespace Cineaste.Application.Series;
 
 public sealed partial class LimitedSeriesService(
@@ -32,6 +34,7 @@ public sealed partial class LimitedSeriesService(
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
         var limitedSeries = request.ToLimitedSeries(Id.Create<LimitedSeries>(), kind);
+        await limitedSeries.SetImdbRating(this.dbContext, token);
 
         if (request.Value.ParentFranchiseId is Guid franchiseId)
         {
@@ -62,10 +65,17 @@ public sealed partial class LimitedSeriesService(
 
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
+        var oldImdbId = limitedSeries.ImdbId;
+
         limitedSeries.Update(request, kind);
         limitedSeries.ListItem?.SetProperties(limitedSeries);
 
         list.SortItems();
+
+        if (oldImdbId != limitedSeries.ImdbId)
+        {
+            await limitedSeries.SetImdbRating(this.dbContext, token);
+        }
 
         await this.dbContext.SaveChangesAsync(token);
 

@@ -1,6 +1,7 @@
 namespace Cineaste.Core.Domain.Series;
 
-public sealed class RegularSeries : FranchiseItemEntity<RegularSeries>
+public sealed class RegularSeries
+    : FranchiseItemEntity<RegularSeries>, IImdbIdentifyable, ITmdbIdentifyable, IRottenTomatoesIdentifyable
 {
     private SeriesKind kind;
 

@@ -31,6 +31,7 @@ public sealed partial class MovieService(
         var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
 
         var movie = request.ToMovie(Id.Create<Movie>(), kind);
+        await movie.SetImdbRating(this.dbContext, token);
 
         if (request.Value.ParentFranchiseId is Guid franchiseId)
         {
@@ -61,10 +62,17 @@ public sealed partial class MovieService(
 
         var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
 
+        var oldImdbId = movie.ImdbId;
+
         movie.Update(request, kind);
         movie.ListItem?.SetProperties(movie);
 
         list.SortItems();
+
+        if (oldImdbId != movie.ImdbId)
+        {
+            await movie.SetImdbRating(this.dbContext, token);
+        }
 
         await this.dbContext.SaveChangesAsync(token);
 

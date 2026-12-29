@@ -32,6 +32,7 @@ public sealed partial class RegularSeriesService(
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
         var regularSeries = request.ToRegularSeries(Id.Create<RegularSeries>(), kind);
+        await regularSeries.SetImdbRating(this.dbContext, token);
 
         if (request.Value.ParentFranchiseId is Guid franchiseId)
         {
@@ -62,10 +63,17 @@ public sealed partial class RegularSeriesService(
 
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
+        var oldImdbId = regularSeries.ImdbId;
+
         regularSeries.Update(request, kind);
         regularSeries.ListItem?.SetProperties(regularSeries);
 
         list.SortItems();
+
+        if (oldImdbId != regularSeries.ImdbId)
+        {
+            await regularSeries.SetImdbRating(this.dbContext, token);
+        }
 
         await dbContext.SaveChangesAsync(token);
 
