@@ -110,7 +110,8 @@ public class RegularSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         // Assert
 
-        var regularSeries = dbContext.RegularSeries.Find(Id.For<RegularSeries>(model.Id));
+        var regularSeries = await dbContext.RegularSeries.FindAsync(
+            [Id.For<RegularSeries>(model.Id)], TestContext.Current.CancellationToken);
 
         Assert.NotNull(regularSeries);
 
@@ -266,7 +267,8 @@ public class RegularSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         // Assert
 
-        var dbRegularSeries = dbContext.RegularSeries.Find(Id.For<RegularSeries>(model.Id));
+        var dbRegularSeries = await dbContext.RegularSeries.FindAsync(
+            [Id.For<RegularSeries>(model.Id)], TestContext.Current.CancellationToken);
 
         Assert.NotNull(dbRegularSeries);
 
@@ -465,7 +467,8 @@ public class RegularSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         Assert.True(dbContext.RegularSeries.All(m => m.Id != regularSeries.Id));
 
-        var limitedSeries = dbContext.LimitedSeries.Find(Id.For<LimitedSeries>(model.Id));
+        var limitedSeries = await dbContext.LimitedSeries.FindAsync(
+            [Id.For<LimitedSeries>(model.Id)], TestContext.Current.CancellationToken);
 
         Assert.NotNull(limitedSeries);
 
@@ -508,7 +511,8 @@ public class RegularSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         // Assert
 
-        var limitedSeries = dbContext.LimitedSeries.Find(Id.For<LimitedSeries>(model.Id));
+        var limitedSeries = await dbContext.LimitedSeries.FindAsync(
+            [Id.For<LimitedSeries>(model.Id)], TestContext.Current.CancellationToken);
 
         Assert.NotNull(limitedSeries);
 

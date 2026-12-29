@@ -71,7 +71,7 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         // Assert
 
-        var movie = dbContext.Movies.Find(Id.For<Movie>(model.Id));
+        var movie = await dbContext.Movies.FindAsync([Id.For<Movie>(model.Id)], TestContext.Current.CancellationToken);
 
         Assert.NotNull(movie);
 
@@ -150,7 +150,8 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         // Assert
 
-        var dbMovie = dbContext.Movies.Find(Id.For<Movie>(model.Id));
+        var dbMovie = await dbContext.Movies.FindAsync(
+            [Id.For<Movie>(model.Id)], TestContext.Current.CancellationToken);
 
         Assert.NotNull(dbMovie);
 

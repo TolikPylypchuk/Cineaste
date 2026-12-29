@@ -108,7 +108,8 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
 
         // Assert
 
-        var franchise = dbContext.Franchises.Find(Id.For<Franchise>(model.Id));
+        var franchise = await dbContext.Franchises.FindAsync(
+            [Id.For<Franchise>(model.Id)], TestContext.Current.CancellationToken);
 
         Assert.NotNull(franchise);
 
@@ -236,7 +237,8 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
 
         // Assert
 
-        var dbFranchise = dbContext.Franchises.Find(Id.For<Franchise>(model.Id));
+        var dbFranchise = await dbContext.Franchises.FindAsync(
+            [Id.For<Franchise>(model.Id)], TestContext.Current.CancellationToken);
 
         Assert.NotNull(dbFranchise);
 

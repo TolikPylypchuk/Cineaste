@@ -30,7 +30,7 @@ public sealed class ListSettingsServiceConfigurationTests(DbFixture dbFixture, I
 
         // Assert
 
-        var dbList = dbContext.Lists.Find(list.Id);
+        var dbList = await dbContext.Lists.FindAsync([list.Id], TestContext.Current.CancellationToken);
         Assert.NotNull(dbList);
 
         var dbConfiguration = dbList.Configuration;
