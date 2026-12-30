@@ -252,7 +252,13 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
     }
 
     private MovieService CreateMovieService(CineasteDbContext dbContext) =>
-        new(dbContext, this.data.PosterProvider, this.data.PosterUrlProvider, this.data.ImdbRatingUpdater, this.logger);
+        new(
+            dbContext,
+            this.data.PosterProvider,
+            this.data.PosterUrlProvider,
+            this.data.ImdbRatingUpdater,
+            this.data.TmdbRatingUpdater,
+            this.logger);
 
     private MovieRequest CreateMovieRequest() =>
         new(

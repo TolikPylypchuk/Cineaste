@@ -46,6 +46,7 @@ public static class ServiceCollectionExtensions
                     sp.GetRequiredService<TmdbDataProvider>(),
                     sp.GetRequiredService<IDistributedCache>(),
                     TMDbJsonSerializer.Instance,
-                    sp.GetRequiredService<IOptions<TmdbOptions>>()));
+                    sp.GetRequiredService<IOptions<TmdbOptions>>()))
+                .AddSingleton<ITmdbRatingUpdater, TmdbRatingUpdater>();
     }
 }

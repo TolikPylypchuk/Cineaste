@@ -238,5 +238,11 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
     }
 
     private MovieService CreateMovieService(CineasteDbContext dbContext) =>
-        new(dbContext, this.data.PosterProvider, this.data.PosterUrlProvider, this.data.ImdbRatingUpdater, this.logger);
+        new(
+            dbContext,
+            this.data.PosterProvider,
+            this.data.PosterUrlProvider,
+            this.data.ImdbRatingUpdater,
+            this.data.TmdbRatingUpdater,
+            this.logger);
 }

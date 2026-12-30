@@ -11,14 +11,16 @@ public abstract class TitledEntity<TEntity> : Entity<TEntity>
         this.allTitles.AsReadOnly();
 
     public IReadOnlyCollection<Title> Titles =>
-        [.. this.allTitles
+        this.allTitles
             .Where(title => !title.IsOriginal)
-            .OrderBy(title => title.SequenceNumber)];
+            .OrderBy(title => title.SequenceNumber)
+            .ToImmutableList();
 
     public IReadOnlyCollection<Title> OriginalTitles =>
-        [.. this.allTitles
+        this.allTitles
             .Where(title => title.IsOriginal)
-            .OrderBy(title => title.SequenceNumber)];
+            .OrderBy(title => title.SequenceNumber)
+            .ToImmutableList();
 
     public Title Title =>
         this.AllTitles

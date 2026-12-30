@@ -49,6 +49,12 @@ public static class RegularSeriesEndpoints
                 .WithName(nameof(ConvertToLimitedSeries))
                 .WithSummary("Convert a regular series to a limited series");
 
+            regularSeries.MapPut("/{id}/tmdb-id", UpdateRegularSeriesTmdbId)
+                .ProducesRegularSeriesNotFoundProblem()
+                .ProducesListNotFoundProblem()
+                .WithName(nameof(UpdateRegularSeriesTmdbId))
+                .WithSummary("Update a regular series TMDB ID");
+
             regularSeries.MapGet("/{id}/poster", GetRegularSeriesPoster)
                 .ProducesPosterContentTypes()
                 .ProducesRegularSeriesNotFoundProblem()
@@ -147,19 +153,20 @@ public static class RegularSeriesEndpoints
 
     public static async Task<Ok<RegularSeriesModel>> GetRegularSeries(
         Guid id,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token) =>
-        TypedResults.Ok(await seriesService.GetRegularSeries(principal.ListId, Id.For<RegularSeries>(id), token));
+        TypedResults.Ok(await regularSeriesService.GetRegularSeries(
+            principal.ListId, Id.For<RegularSeries>(id), token));
 
     public static async Task<Created<RegularSeriesModel>> AddRegularSeries(
         RegularSeriesRequest request,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         LinkGenerator linkGenerator,
         HttpContext httpContext,
         CancellationToken token)
     {
-        var series = await seriesService.AddRegularSeries(httpContext.User.ListId, request.Validated(), token);
+        var series = await regularSeriesService.AddRegularSeries(httpContext.User.ListId, request.Validated(), token);
         var uri = linkGenerator.GetUriByName(httpContext, nameof(GetRegularSeries), new { id = series.Id });
         return TypedResults.Created(uri, series);
     }
@@ -167,43 +174,54 @@ public static class RegularSeriesEndpoints
     public static async Task<Ok<RegularSeriesModel>> UpdateRegularSeries(
         Guid id,
         RegularSeriesRequest request,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token) =>
-        TypedResults.Ok(await seriesService.UpdateRegularSeries(
+        TypedResults.Ok(await regularSeriesService.UpdateRegularSeries(
             principal.ListId, Id.For<RegularSeries>(id), request.Validated(), token));
 
     public static async Task<NoContent> RemoveRegularSeries(
         Guid id,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token)
     {
-        await seriesService.RemoveRegularSeries(principal.ListId, Id.For<RegularSeries>(id), token);
+        await regularSeriesService.RemoveRegularSeries(principal.ListId, Id.For<RegularSeries>(id), token);
         return TypedResults.NoContent();
     }
 
     public static async Task<Ok<LimitedSeriesModel>> ConvertToLimitedSeries(
         Guid id,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token) =>
-        TypedResults.Ok(await seriesService.ConvertToLimitedSeries(principal.ListId, Id.For<RegularSeries>(id), token));
+        TypedResults.Ok(await regularSeriesService.ConvertToLimitedSeries(
+            principal.ListId, Id.For<RegularSeries>(id), token));
+
+    public static async Task<Ok<RegularSeriesModel>> UpdateRegularSeriesTmdbId(
+        Guid id,
+        RegularSeriesService regularSeriesService,
+        ClaimsPrincipal principal,
+        CancellationToken token) =>
+        TypedResults.Ok(await regularSeriesService.UpdateRegularSeriesTmdbRating(
+            principal.ListId, Id.For<RegularSeries>(id), token));
 
     public static async Task<FileContentHttpResult> GetRegularSeriesPoster(
         Guid id,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token)
     {
-        var poster = await seriesService.GetRegularSeriesPoster(principal.ListId, Id.For<RegularSeries>(id), token);
+        var poster = await regularSeriesService.GetRegularSeriesPoster(
+            principal.ListId, Id.For<RegularSeries>(id), token);
+
         return TypedResults.File(poster.Data, poster.Type);
     }
 
     public static async Task<Created> SetRegularSeriesPoster(
         Guid id,
         IFormFile file,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
         CancellationToken token)
@@ -211,7 +229,7 @@ public static class RegularSeriesEndpoints
         var seriesId = Id.For<RegularSeries>(id);
         var content = new StreamableContent(file.OpenReadStream, file.Length, file.ContentType);
 
-        var posterHash = await seriesService.SetRegularSeriesPoster(principal.ListId, seriesId, content, token);
+        var posterHash = await regularSeriesService.SetRegularSeriesPoster(principal.ListId, seriesId, content, token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(seriesId, posterHash));
     }
@@ -219,36 +237,37 @@ public static class RegularSeriesEndpoints
     public static async Task<Created> SetIndirectRegularSeriesPoster(
         Guid id,
         PosterUrlRequest request,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
         CancellationToken token)
     {
         var seriesId = Id.For<RegularSeries>(id);
 
-        var posterHash = await seriesService.SetRegularSeriesPoster(principal.ListId, seriesId, request.Validated(), token);
+        var posterHash = await regularSeriesService.SetRegularSeriesPoster(
+            principal.ListId, seriesId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(seriesId, posterHash));
     }
 
     public static async Task<NoContent> RemoveRegularSeriesPoster(
         Guid id,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token)
     {
-        await seriesService.RemoveRegularSeriesPoster(principal.ListId, Id.For<RegularSeries>(id), token);
+        await regularSeriesService.RemoveRegularSeriesPoster(principal.ListId, Id.For<RegularSeries>(id), token);
         return TypedResults.NoContent();
     }
 
     public static async Task<FileContentHttpResult> GetSeasonPoster(
         Guid seriesId,
         Guid periodId,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token)
     {
-        var poster = await seriesService.GetSeasonPoster(
+        var poster = await regularSeriesService.GetSeasonPoster(
             principal.ListId, Id.For<RegularSeries>(seriesId), Id.For<SeasonPart>(periodId), token);
 
         return TypedResults.File(poster.Data, poster.Type);
@@ -258,7 +277,7 @@ public static class RegularSeriesEndpoints
         Guid seriesId,
         Guid periodId,
         IFormFile file,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
         CancellationToken token)
@@ -268,7 +287,7 @@ public static class RegularSeriesEndpoints
 
         var content = new StreamableContent(file.OpenReadStream, file.Length, file.ContentType);
 
-        var posterHash = await seriesService.SetSeasonPoster(
+        var posterHash = await regularSeriesService.SetSeasonPoster(
             principal.ListId, typedSeriesId, typedPeriodId, content, token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedPeriodId, posterHash));
@@ -278,7 +297,7 @@ public static class RegularSeriesEndpoints
         Guid seriesId,
         Guid periodId,
         PosterUrlRequest request,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
         CancellationToken token)
@@ -286,7 +305,7 @@ public static class RegularSeriesEndpoints
         var typedSeriesId = Id.For<RegularSeries>(seriesId);
         var typedPeriodId = Id.For<SeasonPart>(periodId);
 
-        var posterHash = await seriesService.SetSeasonPoster(
+        var posterHash = await regularSeriesService.SetSeasonPoster(
             principal.ListId, typedSeriesId, typedPeriodId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedPeriodId, posterHash));
@@ -295,11 +314,11 @@ public static class RegularSeriesEndpoints
     public static async Task<NoContent> RemoveSeasonPoster(
         Guid seriesId,
         Guid periodId,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token)
     {
-        await seriesService.RemoveSeasonPoster(
+        await regularSeriesService.RemoveSeasonPoster(
             principal.ListId, Id.For<RegularSeries>(seriesId), Id.For<SeasonPart>(periodId), token);
 
         return TypedResults.NoContent();
@@ -308,11 +327,11 @@ public static class RegularSeriesEndpoints
     public static async Task<FileContentHttpResult> GetSpecialEpisodePoster(
         Guid seriesId,
         Guid episodeId,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token)
     {
-        var poster = await seriesService.GetSpecialEpisodePoster(
+        var poster = await regularSeriesService.GetSpecialEpisodePoster(
             principal.ListId, Id.For<RegularSeries>(seriesId), Id.For<SpecialEpisode>(episodeId), token);
 
         return TypedResults.File(poster.Data, poster.Type);
@@ -322,7 +341,7 @@ public static class RegularSeriesEndpoints
         Guid seriesId,
         Guid episodeId,
         IFormFile file,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
         CancellationToken token)
@@ -331,7 +350,7 @@ public static class RegularSeriesEndpoints
         var typedEpisodeId = Id.For<SpecialEpisode>(episodeId);
         var content = new StreamableContent(file.OpenReadStream, file.Length, file.ContentType);
 
-        var posterHash = await seriesService.SetSpecialEpisodePoster(
+        var posterHash = await regularSeriesService.SetSpecialEpisodePoster(
             principal.ListId, typedSeriesId, typedEpisodeId, content, token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedEpisodeId, posterHash));
@@ -341,7 +360,7 @@ public static class RegularSeriesEndpoints
         Guid seriesId,
         Guid episodeId,
         PosterUrlRequest request,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
         CancellationToken token)
@@ -349,7 +368,7 @@ public static class RegularSeriesEndpoints
         var typedSeriesId = Id.For<RegularSeries>(seriesId);
         var typedEpisodeId = Id.For<SpecialEpisode>(episodeId);
 
-        var posterHash = await seriesService.SetSpecialEpisodePoster(
+        var posterHash = await regularSeriesService.SetSpecialEpisodePoster(
             principal.ListId, typedSeriesId, typedEpisodeId, request.Validated(), token);
 
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedEpisodeId, posterHash));
@@ -358,11 +377,11 @@ public static class RegularSeriesEndpoints
     public static async Task<NoContent> RemoveSpecialEpisodePoster(
         Guid seriesId,
         Guid episodeId,
-        RegularSeriesService seriesService,
+        RegularSeriesService regularSeriesService,
         ClaimsPrincipal principal,
         CancellationToken token)
     {
-        await seriesService.RemoveSpecialEpisodePoster(
+        await regularSeriesService.RemoveSpecialEpisodePoster(
             principal.ListId, Id.For<RegularSeries>(seriesId), Id.For<SpecialEpisode>(episodeId), token);
 
         return TypedResults.NoContent();

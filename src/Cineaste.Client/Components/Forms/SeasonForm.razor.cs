@@ -74,7 +74,10 @@ public partial class SeasonForm
         if (this.Season is not null && this.State.Value.Model is { Seasons: var seasons })
         {
             this.FormModel.CopyFrom(seasons.FirstOrDefault(e => e.Id == this.Season.Id));
-            this.PosterUrls = [.. this.FormModel.Parts.Select(p => p.BackingModel?.PosterUrl).WhereNotNull()];
+            this.PosterUrls = this.FormModel.Parts
+                .Select(p => p.BackingModel?.PosterUrl)
+                .WhereNotNull()
+                .ToImmutableList();
         }
     }
 

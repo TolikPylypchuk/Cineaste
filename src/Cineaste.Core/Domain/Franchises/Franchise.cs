@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Cineaste.Core.Domain.Franchises;
 
 public sealed class Franchise : FranchiseItemEntity<Franchise>
@@ -37,7 +39,9 @@ public sealed class Franchise : FranchiseItemEntity<Franchise>
     public PosterHash? PosterHash { get; set; }
 
     public IReadOnlyCollection<FranchiseItem> Children =>
-        [.. this.children.OrderBy(item => item.SequenceNumber)];
+        this.children
+            .OrderBy(item => item.SequenceNumber)
+            .ToImmutableList();
 
     public int? StartYear =>
         this.Children.Min(item => item.Select(

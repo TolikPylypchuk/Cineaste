@@ -5,12 +5,14 @@ public sealed partial class MovieService(
     IPosterProvider posterProvider,
     IPosterUrlProvider posterUrlProvider,
     IImdbRatingUpdater imdbRatingUpdater,
+    ITmdbRatingUpdater tmdbRatingUpdater,
     ILogger<MovieService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly IPosterProvider posterProvider = posterProvider;
     private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
     private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
+    private readonly ITmdbRatingUpdater tmdbRatingUpdater = tmdbRatingUpdater;
 
     public async Task<MovieModel> GetMovie(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
     {
@@ -33,7 +35,6 @@ public sealed partial class MovieService(
         var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
 
         var movie = request.ToMovie(Id.Create<Movie>(), kind);
-        await this.imdbRatingUpdater.UpdateImdbRating(movie, token);
 
         if (request.Value.ParentFranchiseId is Guid franchiseId)
         {
@@ -44,6 +45,9 @@ public sealed partial class MovieService(
 
         list.AddMovie(movie);
         list.SortItems();
+
+        await this.imdbRatingUpdater.UpdateImdbRating(movie, token);
+        await this.tmdbRatingUpdater.UpdateTmdbRating(movie, token);
 
         this.dbContext.Movies.Add(movie);
         await this.dbContext.SaveChangesAsync(token);
@@ -65,6 +69,7 @@ public sealed partial class MovieService(
         var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
 
         var oldImdbId = movie.ImdbId;
+        var oldTmdbId = movie.TmdbId;
 
         movie.Update(request, kind);
         movie.ListItem?.SetProperties(movie);
@@ -74,6 +79,11 @@ public sealed partial class MovieService(
         if (oldImdbId != movie.ImdbId)
         {
             await this.imdbRatingUpdater.UpdateImdbRating(movie, token);
+        }
+
+        if (oldTmdbId != movie.TmdbId)
+        {
+            await this.tmdbRatingUpdater.UpdateTmdbRating(movie, token);
         }
 
         await this.dbContext.SaveChangesAsync(token);
@@ -99,6 +109,20 @@ public sealed partial class MovieService(
         this.dbContext.ListItems.Remove(movie.ListItem!);
         this.dbContext.Movies.Remove(movie);
         await this.dbContext.SaveChangesAsync(token);
+    }
+
+    public async Task<MovieModel> UpdateMovieTmdbRating(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
+    {
+        this.LogUpdateMovieTmdbId(id, listId);
+
+        var list = await this.FindList(listId, token);
+        var movie = await this.FindMovie(list, id, token);
+
+        await this.tmdbRatingUpdater.UpdateTmdbRating(movie, token);
+
+        await this.dbContext.SaveChangesAsync(token);
+
+        return movie.ToMovieModel(this.posterUrlProvider);
     }
 
     public async Task<BinaryContent> GetMoviePoster(Id<CineasteList> listId, Id<Movie> movieId, CancellationToken token)
@@ -334,6 +358,9 @@ public sealed partial class MovieService(
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Removing movie {MovieId} from list {ListId}")]
     private partial void LogRemoveMovie(Id<Movie> movieId, Id<CineasteList> listId);
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Updating the TMDB rating for movie {MovieId} in list {ListId}")]
+    private partial void LogUpdateMovieTmdbId(Id<Movie> movieId, Id<CineasteList> listId);
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Getting the poster for movie {MovieId} in list {ListId}")]
     private partial void LogGetMoviePoster(Id<Movie> movieId, Id<CineasteList> listId);

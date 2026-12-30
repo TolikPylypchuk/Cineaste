@@ -110,7 +110,9 @@ public sealed partial class ErrorPresenter : ComponentBase, IDisposable
         if (this.isInitialized && !this.isSuspended && this.errorCodeRegex is not null)
         {
             var errorCodes = this.ValidationExecutor?.ValidationErrors ?? ImmutableHashSet<string>.Empty;
-            this.CurrentErrors = [.. errorCodes.Distinct().Where(errorCode => this.errorCodeRegex.IsMatch(errorCode))];
+            this.CurrentErrors = errorCodes.Distinct()
+                .Where(errorCode => this.errorCodeRegex.IsMatch(errorCode))
+                .ToImmutableList();
         }
     }
 

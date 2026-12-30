@@ -14,6 +14,12 @@ public partial class LimitedSeriesForm
 
     private string FormTitle { get; set; } = String.Empty;
 
+    protected override decimal? ImdbRating =>
+        this.State.Value.Model?.ImdbRating;
+
+    protected override decimal? TmdbRating =>
+        this.State.Value.Model?.TmdbRating;
+
     private ImmutableArray<SeriesWatchStatus> AllWatchStatuses { get; } =
         Enum.GetValues<SeriesWatchStatus>().ToImmutableArray();
 
@@ -129,6 +135,14 @@ public partial class LimitedSeriesForm
         } else if (this.FormModel.IsNew)
         {
             this.Close();
+        }
+    }
+
+    private void UpdateTmdbRating()
+    {
+        if (this.State.Value.Model is { Id: var id })
+        {
+            this.Dispatcher.Dispatch(new UpdateLimitedSeriesTmdbIdAction(id));
         }
     }
 

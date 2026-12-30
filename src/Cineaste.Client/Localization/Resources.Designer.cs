@@ -29,7 +29,7 @@ namespace Cineaste.Client.Localization {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        public Resources() {
+        internal Resources() {
         }
         
         /// <summary>
@@ -129,6 +129,15 @@ namespace Cineaste.Client.Localization {
         public static string AriaLabel_Previous {
             get {
                 return ResourceManager.GetString("AriaLabel.Previous", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh.
+        /// </summary>
+        public static string AriaLabel_Refresh {
+            get {
+                return ResourceManager.GetString("AriaLabel.Refresh", resourceCulture);
             }
         }
         
@@ -660,6 +669,15 @@ namespace Cineaste.Client.Localization {
         public static string FranchiseKindSource_Series {
             get {
                 return ResourceManager.GetString("FranchiseKindSource.Series", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to N/A.
+        /// </summary>
+        public static string ImdbRating_NotAvailable {
+            get {
+                return ResourceManager.GetString("ImdbRating.NotAvailable", resourceCulture);
             }
         }
         
@@ -3045,6 +3063,15 @@ namespace Cineaste.Client.Localization {
         public static string SpecialEpisodeForm_Title {
             get {
                 return ResourceManager.GetString("SpecialEpisodeForm.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to N/A.
+        /// </summary>
+        public static string TmdbRating_NotAvailable {
+            get {
+                return ResourceManager.GetString("TmdbRating.NotAvailable", resourceCulture);
             }
         }
         

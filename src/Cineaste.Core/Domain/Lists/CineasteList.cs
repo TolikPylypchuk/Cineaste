@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.ComponentModel;
 using System.Globalization;
 
@@ -17,10 +18,10 @@ public sealed class CineasteList : Entity<CineasteList>
         [.. this.items];
 
     public IReadOnlyCollection<MovieKind> MovieKinds =>
-        [.. this.movieKinds.OrderBy(kind => kind.SequenceNumber)];
+        this.movieKinds.OrderBy(kind => kind.SequenceNumber).ToImmutableList();
 
     public IReadOnlyCollection<SeriesKind> SeriesKinds =>
-        [.. this.seriesKinds.OrderBy(kind => kind.SequenceNumber)];
+        this.seriesKinds.OrderBy(kind => kind.SequenceNumber).ToImmutableList();
 
     public IReadOnlyCollection<Tag> Tags =>
         [.. this.tags];

@@ -389,7 +389,13 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
     }
 
     private LimitedSeriesService CreateLimitedSeriesService(CineasteDbContext dbContext) =>
-        new(dbContext, this.data.PosterProvider, this.data.PosterUrlProvider, this.data.ImdbRatingUpdater, this.logger);
+        new(
+            dbContext,
+            this.data.PosterProvider,
+            this.data.PosterUrlProvider,
+            this.data.ImdbRatingUpdater,
+            this.data.TmdbRatingUpdater,
+            this.logger);
 
     private LimitedSeriesRequest CreateLimitedSeriesRequest() =>
         new(

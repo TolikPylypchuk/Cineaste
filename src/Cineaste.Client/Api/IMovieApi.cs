@@ -5,26 +5,29 @@ namespace Cineaste.Client.Api;
 public interface IMovieApi
 {
     [Get("/movies/{id}")]
-    public Task<IApiResponse<MovieModel>> GetMovie(Guid id);
+    Task<IApiResponse<MovieModel>> GetMovie(Guid id);
 
     [Post("/movies")]
-    public Task<IApiResponse<MovieModel>> AddMovie([Body] MovieRequest request);
+    Task<IApiResponse<MovieModel>> AddMovie([Body] MovieRequest request);
 
     [Put("/movies/{id}")]
-    public Task<IApiResponse<MovieModel>> UpdateMovie(Guid id, [Body] MovieRequest request);
+    Task<IApiResponse<MovieModel>> UpdateMovie(Guid id, [Body] MovieRequest request);
 
     [Delete("/movies/{id}")]
-    public Task<IApiResponse> RemoveMovie(Guid id);
+    Task<IApiResponse> RemoveMovie(Guid id);
+
+    [Put("/movies/{id}/tmdb-id")]
+    Task<IApiResponse<MovieModel>> UpdateMovieTmdbId(Guid id);
 
     [Multipart]
     [Put("/movies/{id}/poster")]
-    public Task<IApiResponse> SetMoviePoster(Guid id, StreamPart file);
+    Task<IApiResponse> SetMoviePoster(Guid id, StreamPart file);
 
     [Put("/movies/{id}/poster")]
-    public Task<IApiResponse> SetMoviePoster(Guid id, [Body] PosterUrlRequest request);
+    Task<IApiResponse> SetMoviePoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/movies/{id}/poster")]
-    public Task<IApiResponse> RemoveMoviePoster(Guid id);
+    Task<IApiResponse> RemoveMoviePoster(Guid id);
 }
 
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]

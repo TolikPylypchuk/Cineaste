@@ -195,7 +195,7 @@ public static class FranchiseMappingExtensions
     extension(IEnumerable<FranchiseItem> items)
     {
         private ImmutableList<FranchiseItemModel> ToItemModels() =>
-            [.. items
+            items
                 .OrderBy(item => item.SequenceNumber)
                 .Select(item => item.Select(
                     movie => new FranchiseItemModel(
@@ -241,7 +241,8 @@ public static class FranchiseMappingExtensions
                         franchise.StartYear,
                         franchise.EndYear,
                         franchise.ActiveColor.HexValue,
-                        franchise.ListItem!.SequenceNumber)))];
+                        franchise.ListItem!.SequenceNumber)))
+                .ToImmutableList();
     }
 
     private static void UpdateItems<T>(

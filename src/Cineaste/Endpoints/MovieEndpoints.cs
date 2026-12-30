@@ -42,6 +42,12 @@ public static class MovieEndpoints
                 .WithName(nameof(RemoveMovie))
                 .WithSummary("Remove a movie from the list");
 
+            movies.MapPut("/{id}/tmdb-id", UpdateMovieTmdbId)
+                .ProducesMovieNotFoundProblem()
+                .ProducesListNotFoundProblem()
+                .WithName(nameof(UpdateMovieTmdbId))
+                .WithSummary("Update a movie TMDB ID");
+
             movies.MapGet("/{id}/poster", GetMoviePoster)
                 .ProducesPosterContentTypes()
                 .ProducesMovieNotFoundProblem()
@@ -111,6 +117,13 @@ public static class MovieEndpoints
         await movieService.RemoveMovie(principal.ListId, Id.For<Movie>(id), token);
         return TypedResults.NoContent();
     }
+
+    public static async Task<Ok<MovieModel>> UpdateMovieTmdbId(
+        Guid id,
+        MovieService movieService,
+        ClaimsPrincipal principal,
+        CancellationToken token) =>
+        TypedResults.Ok(await movieService.UpdateMovieTmdbRating(principal.ListId, Id.For<Movie>(id), token));
 
     public static async Task<FileContentHttpResult> GetMoviePoster(
         Guid id,

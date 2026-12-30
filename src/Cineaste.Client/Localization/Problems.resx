@@ -204,4 +204,7 @@
   <data name="/problem/validation" xml:space="preserve">
     <value>Validation has failed</value>
   </data>
+  <data name="/problem/integration/tmdb/not-configured" xml:space="preserve">
+    <value>TMDB integration is not configured</value>
+  </data>
 </root>

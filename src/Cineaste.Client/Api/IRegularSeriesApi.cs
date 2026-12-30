@@ -7,50 +7,52 @@ namespace Cineaste.Client.Api;
 public interface IRegularSeriesApi
 {
     [Get("/regular-series/{id}")]
-    public Task<IApiResponse<RegularSeriesModel>> GetRegularSeries(Guid id);
+    Task<IApiResponse<RegularSeriesModel>> GetRegularSeries(Guid id);
 
     [Post("/series")]
-    public Task<IApiResponse<RegularSeriesModel>> AddRegularSeries([Body] RegularSeriesRequest request);
+    Task<IApiResponse<RegularSeriesModel>> AddRegularSeries([Body] RegularSeriesRequest request);
 
     [Put("/regular-series/{id}")]
-    public Task<IApiResponse<RegularSeriesModel>> UpdateRegularSeries(Guid id, [Body] RegularSeriesRequest request);
+    Task<IApiResponse<RegularSeriesModel>> UpdateRegularSeries(Guid id, [Body] RegularSeriesRequest request);
 
     [Delete("/regular-series/{id}")]
-    public Task<IApiResponse> RemoveRegularSeries(Guid id);
+    Task<IApiResponse> RemoveRegularSeries(Guid id);
 
     [Post("/regular-series/{id}/convert-to-limited-series")]
-    public Task<IApiResponse<LimitedSeriesModel>> ConvertToLimitedSeries(Guid id);
+    Task<IApiResponse<LimitedSeriesModel>> ConvertToLimitedSeries(Guid id);
+
+    [Put("/regular-series/{id}/tmdb-id")]
+    Task<IApiResponse<RegularSeriesModel>> UpdateRegularSeriesTmdbId(Guid id);
 
     [Multipart]
     [Put("/regular-series/{id}/poster")]
-    public Task<IApiResponse> SetRegularSeriesPoster(Guid id, StreamPart file);
+    Task<IApiResponse> SetRegularSeriesPoster(Guid id, StreamPart file);
 
     [Put("/regular-series/{id}/poster")]
-    public Task<IApiResponse> SetRegularSeriesPoster(Guid id, [Body] PosterUrlRequest request);
+    Task<IApiResponse> SetRegularSeriesPoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/regular-series/{id}/poster")]
-    public Task<IApiResponse> RemoveRegularSeriesPoster(Guid id);
+    Task<IApiResponse> RemoveRegularSeriesPoster(Guid id);
 
     [Multipart]
     [Put("/regular-series/{regularSeriesId}/seasons/periods/{periodId}/poster")]
-    public Task<IApiResponse> SetSeasonPoster(Guid regularSeriesId, Guid periodId, StreamPart file);
+    Task<IApiResponse> SetSeasonPoster(Guid regularSeriesId, Guid periodId, StreamPart file);
 
     [Put("/regular-series/{regularSeriesId}/seasons/periods/{periodId}/poster")]
-    public Task<IApiResponse> SetSeasonPoster(Guid regularSeriesId, Guid periodId, [Body] PosterUrlRequest request);
+    Task<IApiResponse> SetSeasonPoster(Guid regularSeriesId, Guid periodId, [Body] PosterUrlRequest request);
 
     [Delete("/regular-series/{regularSeriesId}/seasons/periods/{periodId}/poster")]
-    public Task<IApiResponse> RemoveSeasonPoster(Guid regularSeriesId, Guid periodId);
+    Task<IApiResponse> RemoveSeasonPoster(Guid regularSeriesId, Guid periodId);
 
     [Multipart]
     [Put("/regular-series/{regularSeriesId}/special-episodes/{episodeId}/poster")]
-    public Task<IApiResponse> SetSpecialEpisodePoster(Guid regularSeriesId, Guid episodeId, StreamPart file);
+    Task<IApiResponse> SetSpecialEpisodePoster(Guid regularSeriesId, Guid episodeId, StreamPart file);
 
     [Put("/regular-series/{regularSeriesId}/special-episodes/{episodeId}/poster")]
-    public Task<IApiResponse> SetSpecialEpisodePoster(
-        Guid regularSeriesId, Guid episodeId, [Body] PosterUrlRequest request);
+    Task<IApiResponse> SetSpecialEpisodePoster(Guid regularSeriesId, Guid episodeId, [Body] PosterUrlRequest request);
 
     [Delete("/regular-series/{regularSeriesId}/special-episodes/{episodeId}/poster")]
-    public Task<IApiResponse> RemoveSpecialEpisodePoster(Guid regularSeriesId, Guid episodeId);
+    Task<IApiResponse> RemoveSpecialEpisodePoster(Guid regularSeriesId, Guid episodeId);
 }
 
 [JsonSourceGenerationOptions(JsonSerializerDefaults.Web, Converters = [typeof(ImmutableValueListConverterFactory)])]

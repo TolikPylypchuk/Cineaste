@@ -1,6 +1,7 @@
 using System.Globalization;
 
 using Cineaste.Application.External.Imdb;
+using Cineaste.Application.External.Tmdb;
 using Cineaste.Application.Posters;
 using Cineaste.Core.Domain.External.Imdb;
 using Cineaste.Shared.Models.Posters;
@@ -34,16 +35,28 @@ public sealed class DataFixture : IAsyncLifetime
 
         this.PosterProvider = Substitute.For<IPosterProvider>();
         this.PosterUrlProvider = Substitute.For<IPosterUrlProvider>();
+
         this.ImdbRatingUpdater = Substitute.For<IImdbRatingUpdater>();
+        this.TmdbRatingUpdater = Substitute.For<ITmdbRatingUpdater>();
 
         this.ImdbRatingUpdater.UpdateImdbRating(Arg.Any<IImdbEntity>(), Arg.Any<CancellationToken>())
+            .Returns(Task.CompletedTask);
+
+        this.TmdbRatingUpdater.UpdateTmdbRating(Arg.Any<Movie>(), Arg.Any<CancellationToken>())
+            .Returns(Task.CompletedTask);
+
+        this.TmdbRatingUpdater.UpdateTmdbRating(Arg.Any<RegularSeries>(), Arg.Any<CancellationToken>())
+            .Returns(Task.CompletedTask);
+
+        this.TmdbRatingUpdater.UpdateTmdbRating(Arg.Any<LimitedSeries>(), Arg.Any<CancellationToken>())
             .Returns(Task.CompletedTask);
     }
 
     public IPosterProvider PosterProvider { get; private set; }
-
     public IPosterUrlProvider PosterUrlProvider { get; private set; }
+
     public IImdbRatingUpdater ImdbRatingUpdater { get; private set; }
+    public ITmdbRatingUpdater TmdbRatingUpdater { get; private set; }
 
     public Id<CineasteList> ListId => this.list.Id;
     public Id<MovieKind> MovieKindId => this.movieKind.Id;
@@ -159,9 +172,10 @@ public sealed class DataFixture : IAsyncLifetime
             SeasonReleaseStatus.Finished,
             "Test",
             num,
-            [.. Enumerable.Range(num, numParts).Select(year => new SeasonPart(
-                Id.Create<SeasonPart>(), new(Month.January, 2000 + year, Month.February, 2000 + year, false, 10))
-            )]);
+            Enumerable.Range(num, numParts)
+                .Select(year => new SeasonPart(
+                    Id.Create<SeasonPart>(), new(Month.January, 2000 + year, Month.February, 2000 + year, false, 10)))
+                .ToImmutableList());
 
     public SpecialEpisode CreateSpecialEpisode(int num) =>
         new(Id.Create<SpecialEpisode>(), this.CreateTitles(), Month.January, 2000 + num, false, true, "Test", num);

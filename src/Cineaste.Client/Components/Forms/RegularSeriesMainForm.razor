@@ -1,4 +1,8 @@
-@inherits PosterCineasteForm<RegularSeriesFormModel, RegularSeriesRequest, RegularSeriesModel, RegularSeriesFormState>
+@inherits ImdbTmdbRatedCineasteForm<
+    RegularSeriesFormModel,
+    RegularSeriesRequest,
+    RegularSeriesModel,
+    RegularSeriesFormState>
 
 <FormParamsProvider For="this">
     <div class="container list-sidebar">
@@ -70,24 +74,41 @@
                     {
                         <img src="@posterUrl" alt="@this.FormTitle" title="@this.FormTitle" class="poster" />
                     }
-
+                    
                     <div class="form-links">
                         @if (this.HasImdbId())
                         {
                             string href = String.Format(this.Loc["Link.ImdbUrlFormat"], this.FormModel.ImdbId);
 
-                            <MudLink Href="@href" Target="_blank">
+                            <MudLink Href="@href" Target="_blank" Class="form-link-imdb-id">
                                 @this.Loc["Link.Imdb"]
                             </MudLink>
+
+                            <p class="form-link-imdb-rating" style="@($"color: var({this.ImdbRatingColor})")">
+                                @this.FormattedImdbRating
+                            </p>
                         }
 
                         @if (this.HasTmdbId())
                         {
-                            string href = String.Format(this.Loc["Link.TmdbUrlFormat.Tv"], this.FormModel.TmdbId);
+                            string href = String.Format(this.Loc["Link.TmdbUrlFormat.Movie"], this.FormModel.TmdbId);
 
-                            <MudLink Href="@href" Target="_blank">
+                            <MudLink Href="@href" Target="_blank" Class="form-link-tmdb-id">
                                 @this.Loc["Link.Tmdb"]
                             </MudLink>
+
+                            <div class="form-link-tmdb-rating">
+                                <p style="@($"color: var({this.TmdbRatingColor})")">
+                                    @this.FormattedTmdbRating
+                                </p>
+                                
+                                <MudIconButton
+                                    Icon="@Icons.Material.Filled.Refresh"
+                                    Size="Size.Small"
+                                    @onclick="this.UpdateTmdbRating"
+                                    aria-label="@this.Loc["AriaLabel.Refresh"]"
+                                />
+                            </div>
                         }
 
                         @if (this.HasRottenTomatoesId())
@@ -96,12 +117,12 @@
                                 this.Loc["Link.RottenTomatoesUrlFormat"],
                                 this.FormModel.RottenTomatoesId);
 
-                            <MudLink Href="@href" Target="_blank">
+                            <MudLink Href="@href" Target="_blank" Class="form-link-rotten-tomatoes-id">
                                 @this.Loc["Link.RottenTomatoes"]
                             </MudLink>
                         }
                     </div>
-
+                    
                     <TitlesForm
                         Titles="@this.FormModel.Titles"
                         Label="RegularSeriesForm.Title"

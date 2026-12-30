@@ -12,6 +12,12 @@ public partial class MovieForm
     [Parameter]
     public ListItemModel? ListItem { get; set; }
 
+    protected override decimal? ImdbRating =>
+        this.State.Value.Model?.ImdbRating;
+
+    protected override decimal? TmdbRating =>
+        this.State.Value.Model?.TmdbRating;
+
     private string FormTitle { get; set; } = String.Empty;
 
     private bool CanChangeIsWatched { get; set; } = true;
@@ -162,6 +168,14 @@ public partial class MovieForm
         } else if (this.FormModel.IsNew)
         {
             this.Close();
+        }
+    }
+
+    private void UpdateTmdbRating()
+    {
+        if (this.State.Value.Model is { Id: var id })
+        {
+            this.Dispatcher.Dispatch(new UpdateMovieTmdbIdAction(id));
         }
     }
 

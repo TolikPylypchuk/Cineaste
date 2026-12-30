@@ -1,9 +1,7 @@
 namespace Cineaste.Client.Store.Forms.RegularSeriesForm;
 
 [FeatureState]
-public sealed record RegularSeriesFormState : PosterFormState<RegularSeriesModel>
+public sealed record RegularSeriesFormState : SeriesFormState<RegularSeriesModel>
 {
     public ISeriesComponentFormModel? SelectedSeriesComponent { get; init; }
-
-    public ApiCall Convert { get; init; } = ApiCall.NotStarted();
 }

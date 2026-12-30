@@ -5,12 +5,14 @@ public sealed partial class RegularSeriesService(
     IPosterProvider posterProvider,
     IPosterUrlProvider posterUrlProvider,
     IImdbRatingUpdater imdbRatingUpdater,
+    ITmdbRatingUpdater tmdbRatingUpdater,
     ILogger<RegularSeriesService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly IPosterProvider posterProvider = posterProvider;
     private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
     private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
+    private readonly ITmdbRatingUpdater tmdbRatingUpdater = tmdbRatingUpdater;
 
     public async Task<RegularSeriesModel> GetRegularSeries(
         Id<CineasteList> listId, Id<RegularSeries> id, CancellationToken token)
@@ -34,7 +36,6 @@ public sealed partial class RegularSeriesService(
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
         var regularSeries = request.ToRegularSeries(Id.Create<RegularSeries>(), kind);
-        await this.imdbRatingUpdater.UpdateImdbRating(regularSeries, token);
 
         if (request.Value.ParentFranchiseId is Guid franchiseId)
         {
@@ -45,6 +46,9 @@ public sealed partial class RegularSeriesService(
 
         list.AddRegularSeries(regularSeries);
         list.SortItems();
+
+        await this.imdbRatingUpdater.UpdateImdbRating(regularSeries, token);
+        await this.tmdbRatingUpdater.UpdateTmdbRating(regularSeries, token);
 
         dbContext.RegularSeries.Add(regularSeries);
         await dbContext.SaveChangesAsync(token);
@@ -66,6 +70,7 @@ public sealed partial class RegularSeriesService(
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
         var oldImdbId = regularSeries.ImdbId;
+        var oldTmdbId = regularSeries.TmdbId;
 
         regularSeries.Update(request, kind);
         regularSeries.ListItem?.SetProperties(regularSeries);
@@ -75,6 +80,11 @@ public sealed partial class RegularSeriesService(
         if (oldImdbId != regularSeries.ImdbId)
         {
             await this.imdbRatingUpdater.UpdateImdbRating(regularSeries, token);
+        }
+
+        if (oldTmdbId != regularSeries.TmdbId)
+        {
+            await this.tmdbRatingUpdater.UpdateTmdbRating(regularSeries, token);
         }
 
         await dbContext.SaveChangesAsync(token);
@@ -159,6 +169,21 @@ public sealed partial class RegularSeriesService(
         await this.dbContext.SaveChangesAsync(token);
 
         return limitedSeries.ToLimitedSeriesModel(this.posterUrlProvider);
+    }
+
+    public async Task<RegularSeriesModel> UpdateRegularSeriesTmdbRating(
+        Id<CineasteList> listId, Id<RegularSeries> id, CancellationToken token)
+    {
+        this.LogUpdateRegularSeriesTmdbId(id, listId);
+
+        var list = await this.FindList(listId, token);
+        var regularSeries = await this.FindRegularSeries(list, id, token);
+
+        await this.tmdbRatingUpdater.UpdateTmdbRating(regularSeries, token);
+
+        await this.dbContext.SaveChangesAsync(token);
+
+        return regularSeries.ToRegularSeriesModel(this.posterUrlProvider);
     }
 
     public async Task<BinaryContent> GetRegularSeriesPoster(
@@ -639,6 +664,11 @@ public sealed partial class RegularSeriesService(
         Message = "Converting regular series {RegularSeriesId} to a limited series in list {ListId}")]
     private partial void LogConvertRegularSeriesToLimitedSeries(
         Id<RegularSeries> regularSeriesId, Id<CineasteList> listId);
+
+    [LoggerMessage(
+        Level = LogLevel.Debug,
+        Message = "Updating the TMDB rating for regular series {RegularSeriesId} in list {ListId}")]
+    private partial void LogUpdateRegularSeriesTmdbId(Id<RegularSeries> regularSeriesId, Id<CineasteList> listId);
 
     [LoggerMessage(
         Level = LogLevel.Debug, Message = "Getting the poster for regular series {RegularSeriesId} in list {ListId}")]

@@ -1341,4 +1341,13 @@
   <data name="ListKindForm.MoveNext" xml:space="preserve">
     <value>Move to next position</value>
   </data>
+  <data name="ImdbRating.NotAvailable" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="TmdbRating.NotAvailable" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="AriaLabel.Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
 </root>

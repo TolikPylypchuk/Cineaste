@@ -79,6 +79,15 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to TMDB integration is not configured.
+        /// </summary>
+        public static string _problem_integration_tmdb_not_configured {
+            get {
+                return ResourceManager.GetString("/problem/integration/tmdb/not-configured", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The requested resource was not found.
         /// </summary>
         public static string _problem_not_found {

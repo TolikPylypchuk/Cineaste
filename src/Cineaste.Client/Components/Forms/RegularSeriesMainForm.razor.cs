@@ -32,6 +32,12 @@ public partial class RegularSeriesMainForm
 
     public required MudDataGrid<ISeriesComponentFormModel> ComponentGrid { get; set; }
 
+    protected override decimal? ImdbRating =>
+        this.State.Value.Model?.ImdbRating;
+
+    protected override decimal? TmdbRating =>
+        this.State.Value.Model?.TmdbRating;
+
     private ImmutableArray<SeriesWatchStatus> AllWatchStatuses { get; } =
         Enum.GetValues<SeriesWatchStatus>().ToImmutableArray();
 
@@ -131,6 +137,14 @@ public partial class RegularSeriesMainForm
         } else if (this.FormModel.IsNew)
         {
             this.Close();
+        }
+    }
+
+    private void UpdateTmdbRating()
+    {
+        if (this.State.Value.Model is { Id: var id })
+        {
+            this.Dispatcher.Dispatch(new UpdateRegularSeriesTmdbIdAction(id));
         }
     }
 
