@@ -1,16 +1,16 @@
-using TMDbLib.Objects.Movies;
-
 namespace Cineaste.Application.Series;
 
 public sealed partial class LimitedSeriesService(
     CineasteDbContext dbContext,
     IPosterProvider posterProvider,
     IPosterUrlProvider posterUrlProvider,
+    IImdbRatingUpdater imdbRatingUpdater,
     ILogger<LimitedSeriesService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly IPosterProvider posterProvider = posterProvider;
     private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
+    private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
 
     public async Task<LimitedSeriesModel> GetLimitedSeries(
         Id<CineasteList> listId, Id<LimitedSeries> id, CancellationToken token)
@@ -34,7 +34,7 @@ public sealed partial class LimitedSeriesService(
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
         var limitedSeries = request.ToLimitedSeries(Id.Create<LimitedSeries>(), kind);
-        await limitedSeries.SetImdbRating(this.dbContext, token);
+        await this.imdbRatingUpdater.UpdateImdbRating(limitedSeries, token);
 
         if (request.Value.ParentFranchiseId is Guid franchiseId)
         {
@@ -74,7 +74,7 @@ public sealed partial class LimitedSeriesService(
 
         if (oldImdbId != limitedSeries.ImdbId)
         {
-            await limitedSeries.SetImdbRating(this.dbContext, token);
+            await this.imdbRatingUpdater.UpdateImdbRating(limitedSeries, token);
         }
 
         await this.dbContext.SaveChangesAsync(token);

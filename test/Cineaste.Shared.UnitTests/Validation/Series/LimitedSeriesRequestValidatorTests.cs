@@ -1,4 +1,4 @@
-using Cineaste.Shared.Models.Movie;
+using Cineaste.Shared.Models.Movies;
 using Cineaste.Shared.Models.Series;
 using Cineaste.Shared.TestData;
 

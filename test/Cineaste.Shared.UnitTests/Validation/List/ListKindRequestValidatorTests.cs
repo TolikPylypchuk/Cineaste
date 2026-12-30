@@ -1,6 +1,6 @@
-using Cineaste.Shared.Models.List;
+using Cineaste.Shared.Models.Lists;
 
-namespace Cineaste.Shared.Validation.List;
+namespace Cineaste.Shared.Validation.Lists;
 
 public class ListKindRequestValidatorTests
 {

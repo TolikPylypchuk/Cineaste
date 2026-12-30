@@ -2,5 +2,5 @@ namespace Cineaste.Application.External.Imdb;
 
 public interface IImdbRatingUpdater
 {
-    Task UpdateImdbRatings(CancellationToken token = default);
+    Task UpdateImdbRating(IImdbEntity entity, CancellationToken token = default);
 }

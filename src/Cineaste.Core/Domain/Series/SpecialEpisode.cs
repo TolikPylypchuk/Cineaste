@@ -1,6 +1,6 @@
 namespace Cineaste.Core.Domain.Series;
 
-public sealed class SpecialEpisode : TitledEntity<SpecialEpisode>, IRottenTomatoesIdentifyable
+public sealed class SpecialEpisode : TitledEntity<SpecialEpisode>, IRottenTomatoesEntity
 {
     private string network;
 

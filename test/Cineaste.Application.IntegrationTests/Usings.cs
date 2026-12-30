@@ -1,5 +1,8 @@
 global using System.Collections.Immutable;
 
+global using Cineaste.Application.Testing;
+global using Cineaste.Application.Testing.Fixture;
+global using Cineaste.Application.Testing.Logging;
 global using Cineaste.Common;
 global using Cineaste.Core.Domain;
 global using Cineaste.Core.Domain.Base;
@@ -11,8 +14,6 @@ global using Cineaste.Core.Domain.Posters;
 global using Cineaste.Core.Domain.Series;
 global using Cineaste.Core.Domain.Titles;
 global using Cineaste.Persistence;
-global using Cineaste.Application.Fixture;
-global using Cineaste.Application.Logging;
 global using Cineaste.Shared.Collections;
 global using Cineaste.Shared.Models;
 global using Cineaste.Shared.Models.Shared;
@@ -26,4 +27,4 @@ global using NSubstitute;
 
 global using Xunit;
 
-global using static Cineaste.Application.Services.AssertUtils;
+global using static Cineaste.Application.Testing.AssertUtils;

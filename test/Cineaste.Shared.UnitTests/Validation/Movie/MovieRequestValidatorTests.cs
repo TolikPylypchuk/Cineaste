@@ -1,9 +1,9 @@
-using Cineaste.Shared.Models.Movie;
+using Cineaste.Shared.Models.Movies;
 using Cineaste.Shared.TestData;
 
 using static Cineaste.Shared.TestData.TitleUtils;
 
-namespace Cineaste.Shared.Validation.Movie;
+namespace Cineaste.Shared.Validation.Movies;
 
 public sealed class MovieRequestValidatorTests
 {

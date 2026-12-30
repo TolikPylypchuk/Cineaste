@@ -1,7 +1,7 @@
 namespace Cineaste.Core.Domain.Movies;
 
 public sealed class Movie
-    : FranchiseItemEntity<Movie>, IImdbIdentifyable, ITmdbIdentifyable, IRottenTomatoesIdentifyable
+    : FranchiseItemEntity<Movie>, IImdbEntity, ITmdbEntity, IRottenTomatoesEntity
 {
     private MovieKind kind;
 

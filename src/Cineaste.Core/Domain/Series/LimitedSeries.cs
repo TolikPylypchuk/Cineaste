@@ -1,7 +1,7 @@
 namespace Cineaste.Core.Domain.Series;
 
 public sealed class LimitedSeries
-    : FranchiseItemEntity<LimitedSeries>, IImdbIdentifyable, ITmdbIdentifyable, IRottenTomatoesIdentifyable
+    : FranchiseItemEntity<LimitedSeries>, IImdbEntity, ITmdbEntity, IRottenTomatoesEntity
 {
     private string network;
     private SeriesKind kind;

@@ -211,8 +211,8 @@ using (var scope = app.Services.CreateScope())
     var dbContext = scope.ServiceProvider.GetRequiredService<CineasteDbContext>();
     if (!await dbContext.SavedImdbRatings.AnyAsync())
     {
-        var imdbRatingUpdater = scope.ServiceProvider.GetRequiredService<IImdbRatingUpdater>();
-        await imdbRatingUpdater.UpdateImdbRatings();
+        var imdbRatingImporter = scope.ServiceProvider.GetRequiredService<IImdbRatingImporter>();
+        await imdbRatingImporter.ImportImdbRatings();
     }
 }
 

@@ -5,14 +5,14 @@ namespace Cineaste.Application.External.Imdb;
 internal sealed partial class DbImdbRatingUpdater(
     NpgsqlDataSource dataSource,
     IImdbRatingProvider ratingProvider,
-    ILogger<DbImdbRatingUpdater> logger) : IImdbRatingUpdater
+    ILogger<DbImdbRatingUpdater> logger) : IImdbRatingImporter
 {
     private readonly IImdbRatingProvider ratingProvider = ratingProvider;
     private readonly NpgsqlDataSource dataSource = dataSource;
 
-    public async Task UpdateImdbRatings(CancellationToken token = default)
+    public async Task ImportImdbRatings(CancellationToken token = default)
     {
-        this.LogStartedUpdatingRatings();
+        this.LogStartedImportingRatings();
 
         var ratingsStream = await this.ratingProvider.GetRawImdbRatings(token);
 
@@ -21,7 +21,7 @@ internal sealed partial class DbImdbRatingUpdater(
             await this.CopyRatingsIntoDb(ratingsStream, token);
         }
 
-        this.LogFinishedUpdatingRatings();
+        this.LogFinishedImportingRatings();
     }
 
     private async Task CopyRatingsIntoDb(Stream ratingsStream, CancellationToken token)
@@ -80,11 +80,11 @@ internal sealed partial class DbImdbRatingUpdater(
         }
     }
 
-    [LoggerMessage(Level = LogLevel.Debug, Message = "Started updating IMDb ratings from the open dataset")]
-    private partial void LogStartedUpdatingRatings();
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Started importing IMDb ratings from the open dataset")]
+    private partial void LogStartedImportingRatings();
 
-    [LoggerMessage(Level = LogLevel.Debug, Message = "Finished updating IMDb ratings from the open dataset")]
-    private partial void LogFinishedUpdatingRatings();
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Finished importing IMDb ratings from the open dataset")]
+    private partial void LogFinishedImportingRatings();
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Updating IMDb ratings in the database")]
     private partial void LogUpdatingRatings();

@@ -1,6 +1,6 @@
-using Cineaste.Shared.Models.Poster;
+using Cineaste.Shared.Models.Posters;
 
-namespace Cineaste.Shared.Validation.Poster;
+namespace Cineaste.Shared.Validation.Posters;
 
 public sealed class PosterUrlRequestValidatorTests
 {

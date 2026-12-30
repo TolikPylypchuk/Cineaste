@@ -4,11 +4,13 @@ public sealed partial class MovieService(
     CineasteDbContext dbContext,
     IPosterProvider posterProvider,
     IPosterUrlProvider posterUrlProvider,
+    IImdbRatingUpdater imdbRatingUpdater,
     ILogger<MovieService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly IPosterProvider posterProvider = posterProvider;
     private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
+    private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
 
     public async Task<MovieModel> GetMovie(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
     {
@@ -31,7 +33,7 @@ public sealed partial class MovieService(
         var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
 
         var movie = request.ToMovie(Id.Create<Movie>(), kind);
-        await movie.SetImdbRating(this.dbContext, token);
+        await this.imdbRatingUpdater.UpdateImdbRating(movie, token);
 
         if (request.Value.ParentFranchiseId is Guid franchiseId)
         {
@@ -71,7 +73,7 @@ public sealed partial class MovieService(
 
         if (oldImdbId != movie.ImdbId)
         {
-            await movie.SetImdbRating(this.dbContext, token);
+            await this.imdbRatingUpdater.UpdateImdbRating(movie, token);
         }
 
         await this.dbContext.SaveChangesAsync(token);

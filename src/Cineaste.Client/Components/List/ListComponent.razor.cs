@@ -7,7 +7,7 @@ using Cineaste.Client.Store.Forms.RegularSeriesForm;
 using Cineaste.Client.Store.ListPage;
 
 using ListItemModelSource = System.Threading.Tasks.TaskCompletionSource<
-    Cineaste.Shared.Models.OffsettableDataModel<Cineaste.Shared.Models.List.ListItemModel>?>;
+    Cineaste.Shared.Models.OffsettableDataModel<Cineaste.Shared.Models.Lists.ListItemModel>?>;
 
 namespace Cineaste.Client.Components.List;
 

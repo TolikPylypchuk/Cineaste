@@ -30,7 +30,8 @@ public static class ServiceCollectionExtensions
             services
                 .Configure<ImdbOptions>(config.GetSection("Imdb"))
                 .AddScoped<IImdbRatingProvider, DatasetImdbRatingProvider>()
-                .AddScoped<IImdbRatingUpdater, DbImdbRatingUpdater>();
+                .AddScoped<IImdbRatingImporter, DbImdbRatingUpdater>()
+                .AddScoped<IImdbRatingUpdater, ImdbRatingUpdater>();
 
         private IServiceCollection AddTmdbIntegration(IConfiguration config) =>
             services

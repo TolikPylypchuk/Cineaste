@@ -2,7 +2,7 @@ using Cineaste.Shared.Models.Franchise;
 
 using static Cineaste.Shared.TestData.TitleUtils;
 
-namespace Cineaste.Shared.Validation.Franchise;
+namespace Cineaste.Shared.Validation.Franchises;
 
 public class FranchiseRequestValidatorTests
 {

@@ -1,5 +1,5 @@
 using Cineaste.Application.External.Tmdb;
-using Cineaste.Shared.Models.Integration;
+using Cineaste.Shared.Models.External;
 
 namespace Cineaste.Endpoints;
 

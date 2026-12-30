@@ -8,8 +8,8 @@ public static class Extensions
     {
         public void ConfigureScheduledJobs() =>
             app.Services.GetRequiredService<IRecurringJobManager>()
-                .AddOrUpdate<UpdateImdbRatingsJob>(
-                    "update-imdb-ratings",
+                .AddOrUpdate<ImportImdbRatingsJob>(
+                    "import-imdb-ratings",
                     job => job.RunAsync(CancellationToken.None),
                     Cron.Weekly(DayOfWeek.Tuesday),
                     new()
