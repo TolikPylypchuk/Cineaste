@@ -268,6 +268,15 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Error response when getting a poster.
+        /// </summary>
+        public static string _problem_poster_error_response {
+            get {
+                return ResourceManager.GetString("/problem/poster/error-response", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Unsuccessful response when fetching a poster.
         /// </summary>
         public static string _problem_poster_fetch {

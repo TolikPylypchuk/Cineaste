@@ -1168,6 +1168,24 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to https://www.themoviedb.org/tv/{0}/season/{1}/episode/{2}.
+        /// </summary>
+        public static string Link_TmdbUrlFormat_Tv_Episode {
+            get {
+                return ResourceManager.GetString("Link.TmdbUrlFormat.Tv.Episode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to https://www.themoviedb.org/tv/{0}/season/{1}.
+        /// </summary>
+        public static string Link_TmdbUrlFormat_Tv_Season {
+            get {
+                return ResourceManager.GetString("Link.TmdbUrlFormat.Tv.Season", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add new limited series.
         /// </summary>
         public static string ListActionsPanel_AddLimitedSeries {
@@ -3067,6 +3085,24 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to TMDB episode number.
+        /// </summary>
+        public static string SpecialEpisodeForm_TmdbEpisodeNumber {
+            get {
+                return ResourceManager.GetString("SpecialEpisodeForm.TmdbEpisodeNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TMDB season number.
+        /// </summary>
+        public static string SpecialEpisodeForm_TmdbSeasonNumber {
+            get {
+                return ResourceManager.GetString("SpecialEpisodeForm.TmdbSeasonNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to N/A.
         /// </summary>
         public static string TmdbRating_NotAvailable {
@@ -3729,6 +3765,42 @@ namespace Cineaste.Client.Localization {
         public static string Validation_SpecialEpisode_Titles_Distinct_Names {
             get {
                 return ResourceManager.GetString("Validation.SpecialEpisode.Titles.Distinct.Names", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The TMDB episode number is invalid.
+        /// </summary>
+        public static string Validation_SpecialEpisode_TmdbEpisodeNumber_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.SpecialEpisode.TmdbEpisodeNumber.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The TMDB episode number must be specified.
+        /// </summary>
+        public static string Validation_SpecialEpisode_TmdbEpisodeNumber_Null {
+            get {
+                return ResourceManager.GetString("Validation.SpecialEpisode.TmdbEpisodeNumber.Null", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The TMDB season number is invalid.
+        /// </summary>
+        public static string Validation_SpecialEpisode_TmdbSeasonNumber_Invalid {
+            get {
+                return ResourceManager.GetString("Validation.SpecialEpisode.TmdbSeasonNumber.Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The TMDB season number must be specified.
+        /// </summary>
+        public static string Validation_SpecialEpisode_TmdbSeasonNumber_Null {
+            get {
+                return ResourceManager.GetString("Validation.SpecialEpisode.TmdbSeasonNumber.Null", resourceCulture);
             }
         }
         

@@ -29,32 +29,20 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
     public override int EndYear =>
         this.Parts.Max<SeasonPartFormModel, int>(part => part.Period.EndYear);
 
-    public SeasonFormModel(
-        string title,
-        string originalTitle,
-        string network,
-        Func<ISeriesComponentFormModel, int> getSequenceNumber,
-        Func<int> lastSequenceNumber,
-        Func<bool> canSetPoster)
-        : this(
-              title,
-              originalTitle,
-              DateOnly.FromDateTime(DateTime.Now),
-              network,
-              getSequenceNumber,
-              lastSequenceNumber,
-              canSetPoster)
+    public int SeasonNumber =>
+        this.parentModel.GetSeasonNumber(this);
+
+    public SeasonFormModel(RegularSeriesFormModel parentModel, string title, string originalTitle, string network)
+        : this(parentModel, title, originalTitle, DateOnly.FromDateTime(DateTime.Now), network)
     { }
 
     public SeasonFormModel(
+        RegularSeriesFormModel parentModel,
         string title,
         string originalTitle,
         DateOnly date,
-        string network,
-        Func<ISeriesComponentFormModel, int> getSequenceNumber,
-        Func<int> lastSequenceNumber,
-        Func<bool> canSetPoster)
-        : base(getSequenceNumber, lastSequenceNumber, canSetPoster)
+        string network)
+        : base(parentModel)
     {
         var part = new SeasonPartFormModel(date);
         part.PropertyChanged += this.OnPartUpdated;

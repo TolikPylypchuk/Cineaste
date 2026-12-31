@@ -4,9 +4,11 @@ using TMDbLib.Objects.TvShows;
 
 namespace Cineaste.Application.External.Tmdb;
 
-public sealed class TmdbRatingUpdaterTests(DbFixture dbFixture)
+public sealed class TmdbRatingUpdaterTests(DbFixture dbFixture, ITestOutputHelper output)
     : TestClassBase(dbFixture)
 {
+    private readonly ILogger<TmdbRatingUpdater> logger = XUnitLogger.Create<TmdbRatingUpdater>(output);
+
     [Fact(DisplayName = "UpdateTmdbRating should set the TMDB rating for a movie if it's found in TMDB")]
     public async Task UpdateTmdbRatingMovie()
     {
@@ -361,5 +363,5 @@ public sealed class TmdbRatingUpdaterTests(DbFixture dbFixture)
     }
 
     private TmdbRatingUpdater CreateTmdbRatingUpdater(ITmdbDataProvider tmdbDataProvider) =>
-        new(tmdbDataProvider);
+        new(tmdbDataProvider, this.logger);
 }

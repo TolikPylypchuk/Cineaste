@@ -18,6 +18,7 @@ builder.Services.Configure<JsonSerializerOptions>(options =>
 
     var chain = options.TypeInfoResolverChain;
     chain.Add(CultureApiContext.Default);
+    chain.Add(IntegrationApiContext.Default);
     chain.Add(ListApiContext.Default);
     chain.Add(MovieApiContext.Default);
     chain.Add(SeriesApiContext.Default);

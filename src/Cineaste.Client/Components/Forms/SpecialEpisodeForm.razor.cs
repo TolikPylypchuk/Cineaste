@@ -20,6 +20,9 @@ public partial class SpecialEpisodeForm
     [Parameter]
     public EventCallback GoToPreviousComponent { get; set; }
 
+    protected override decimal? TmdbRating =>
+        this.Episode?.TmdbRating;
+
     private string FormTitle { get; set; } = String.Empty;
 
     private bool CanChangeIsWatched { get; set; } = true;
@@ -121,6 +124,9 @@ public partial class SpecialEpisodeForm
             this.FormModel.IsWatched = false;
         }
     }
+
+    private bool HasTmdbId() =>
+        this.FormModel.TmdbId is not null;
 
     private async Task OpenPosterDialog()
     {

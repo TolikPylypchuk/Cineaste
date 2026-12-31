@@ -20,6 +20,9 @@ public partial class SeasonForm
     [Parameter]
     public EventCallback GoToPreviousComponent { get; set; }
 
+    protected override decimal? TmdbRating =>
+        this.Season?.TmdbRating;
+
     private string FormTitle { get; set; } = String.Empty;
 
     private object StatusErrorTrigger =>
@@ -86,6 +89,9 @@ public partial class SeasonForm
         this.FormModel.CopyFrom(this.Season);
         this.UpdateFormTitle();
     }
+
+    private bool HasTmdbId() =>
+        this.FormModel.TmdbId is not null;
 
     private string RottenTomatoesLinkText(int part, bool multiple) =>
         multiple

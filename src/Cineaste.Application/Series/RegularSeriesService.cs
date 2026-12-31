@@ -70,7 +70,6 @@ public sealed partial class RegularSeriesService(
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
         var oldImdbId = regularSeries.ImdbId;
-        var oldTmdbId = regularSeries.TmdbId;
 
         regularSeries.Update(request, kind);
         regularSeries.ListItem?.SetProperties(regularSeries);
@@ -82,10 +81,7 @@ public sealed partial class RegularSeriesService(
             await this.imdbRatingUpdater.UpdateImdbRating(regularSeries, token);
         }
 
-        if (oldTmdbId != regularSeries.TmdbId)
-        {
-            await this.tmdbRatingUpdater.UpdateTmdbRating(regularSeries, token);
-        }
+        await this.tmdbRatingUpdater.UpdateTmdbRating(regularSeries, token);
 
         await dbContext.SaveChangesAsync(token);
 

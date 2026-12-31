@@ -58,13 +58,11 @@ public sealed class RegularSeriesFormModel : TitledFormModelBase<RegularSeriesRe
         string seasonNumber = (this.components.OfType<SeasonFormModel>().Count() + 1).ToString();
 
         var season = new SeasonFormModel(
+            this,
             this.defaultSeasonTitle.Replace(SeasonTitleNumberPlaceholder, seasonNumber),
             this.defaultSeasonOriginalTitle.Replace(SeasonTitleNumberPlaceholder, seasonNumber),
             new DateOnly(this.YearForNewComponent, 1, 1),
-            this.components.Count > 0 ? this.components[^1].Network : String.Empty,
-            this.GetSequenceNumberForComponent,
-            this.GetLastSequenceNumber,
-            this.CanComponentSetPoster);
+            this.components.Count > 0 ? this.components[^1].Network : String.Empty);
 
         this.components.Add(season);
         season.PropertyChanged += this.OnComponentUpdated;
@@ -77,11 +75,9 @@ public sealed class RegularSeriesFormModel : TitledFormModelBase<RegularSeriesRe
     public SpecialEpisodeFormModel AddSpecialEpisode()
     {
         var episode = new SpecialEpisodeFormModel(
+            this,
             new DateOnly(this.YearForNewComponent, 1, 1),
-            this.components.Count > 0 ? this.components[^1].Network : String.Empty,
-            this.GetSequenceNumberForComponent,
-            this.GetLastSequenceNumber,
-            this.CanComponentSetPoster);
+            this.components.Count > 0 ? this.components[^1].Network : String.Empty);
 
         this.components.Add(episode);
         episode.PropertyChanged += this.OnComponentUpdated;
@@ -157,6 +153,25 @@ public sealed class RegularSeriesFormModel : TitledFormModelBase<RegularSeriesRe
         }
     }
 
+    public int GetSequenceNumberForComponent(ISeriesComponentFormModel component) =>
+        this.components.Contains(component)
+            ? this.components.IndexOf(component) + 1
+            : (this.components.Max(c => c.SequenceNumber as int?) ?? 0) + 1;
+
+    public int GetSeasonNumber(SeasonFormModel seasonFormModel) =>
+        this.components
+            .Where(component => component is SeasonFormModel)
+            .Select((component, index) => (Component: component, Index: index))
+            .Where(componentAndIndex => componentAndIndex.Component == seasonFormModel)
+            .Select(componentAndIndex => componentAndIndex.Index + 1)
+            .FirstOrDefault(0);
+
+    public int GetLastSequenceNumber() =>
+        this.components.Count;
+
+    public bool CanComponentSetPoster() =>
+        !(this.IsNew || this.HasChanges);
+
     public override RegularSeriesRequest CreateRequest() =>
         new(
             this.ToTitleRequests(this.Titles),
@@ -216,17 +231,6 @@ public sealed class RegularSeriesFormModel : TitledFormModelBase<RegularSeriesRe
         }
     }
 
-    private int GetSequenceNumberForComponent(ISeriesComponentFormModel component) =>
-        this.components.Contains(component)
-            ? this.components.IndexOf(component) + 1
-            : (this.components.Max(c => c.SequenceNumber as int?) ?? 0) + 1;
-
-    private int GetLastSequenceNumber() =>
-        this.components.Count;
-
     private void OnComponentUpdated(object? sender, PropertyChangedEventArgs e) =>
         this.UpdateRequest();
-
-    private bool CanComponentSetPoster() =>
-        !(this.IsNew || this.HasChanges);
 }

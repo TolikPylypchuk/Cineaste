@@ -1,12 +1,11 @@
 namespace Cineaste.Client.FormModels;
 
-public abstract class SeriesComponentFormModelBase<TRequest, TModel>
+public abstract class SeriesComponentFormModelBase<TRequest, TModel>(RegularSeriesFormModel parentModel)
     : TitledFormModelBase<TRequest, TModel>, ISeriesComponentFormModel
     where TRequest : IValidatable<TRequest>, ITitledRequest
     where TModel : SeriesComponentModel
 {
-    private readonly Func<int> lastSequenceNumber;
-    private readonly Func<bool> canSetPoster;
+    protected readonly RegularSeriesFormModel parentModel = parentModel;
 
     public string Title =>
         this.Titles.FirstOrDefault() ?? String.Empty;
@@ -23,19 +22,14 @@ public abstract class SeriesComponentFormModelBase<TRequest, TModel>
         this.SequenceNumber == FirstSequenceNumber;
 
     public bool IsLast =>
-        this.SequenceNumber == this.lastSequenceNumber();
+        this.SequenceNumber == this.parentModel.GetLastSequenceNumber();
 
-    public bool CanSetPoster => this.canSetPoster();
+    public bool CanSetPoster =>
+        this.parentModel.CanComponentSetPoster();
 
-    protected Func<int> GetSequenceNumber { get; }
+    public int? TmdbId =>
+        this.parentModel.TmdbId;
 
-    public SeriesComponentFormModelBase(
-        Func<ISeriesComponentFormModel, int> getSequenceNumber,
-        Func<int> lastSequenceNumber,
-        Func<bool> canSetPoster)
-    {
-        this.GetSequenceNumber = () => getSequenceNumber(this);
-        this.lastSequenceNumber = lastSequenceNumber;
-        this.canSetPoster = canSetPoster;
-    }
+    protected int GetSequenceNumber() =>
+        this.parentModel.GetSequenceNumberForComponent(this);
 }

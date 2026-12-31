@@ -8,4 +8,5 @@ public sealed record SeasonModel(
     SeasonWatchStatus WatchStatus,
     SeasonReleaseStatus ReleaseStatus,
     string Network,
-    ImmutableList<SeasonPartModel> Parts) : SeriesComponentModel;
+    ImmutableList<SeasonPartModel> Parts,
+    decimal? TmdbRating) : SeriesComponentModel;

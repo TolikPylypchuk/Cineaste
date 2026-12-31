@@ -207,4 +207,7 @@
   <data name="/problem/integration/tmdb/not-configured" xml:space="preserve">
     <value>TMDB integration is not configured</value>
   </data>
+  <data name="/problem/poster/error-response" xml:space="preserve">
+    <value>Error response when getting a poster</value>
+  </data>
 </root>

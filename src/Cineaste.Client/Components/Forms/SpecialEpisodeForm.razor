@@ -1,4 +1,4 @@
-@inherits PosterCineasteForm<
+@inherits TmdbRatedCineasteForm<
     SpecialEpisodeFormModel,
     SpecialEpisodeRequest,
     SpecialEpisodeModel,
@@ -56,16 +56,39 @@
                 }
 
                 <div class="form-links">
-                    @if (this.HasRottenTomatoesId())
-                    {
-                        string href = String.Format(
-                            this.Loc["Link.RottenTomatoesUrlFormat"],
-                            this.FormModel.RottenTomatoesId);
+                    <div class="form-link-tmdb-container">
+                        @if (this.HasTmdbId() &&
+                            this.FormModel.TmdbSeasonNumber is int seasonNumber &&
+                            this.FormModel.TmdbEpisodeNumber is int episodeNumber)
+                        {
+                            string href = String.Format(
+                                this.Loc["Link.TmdbUrlFormat.Tv.Episode"],
+                                this.FormModel.TmdbId,
+                                seasonNumber,
+                                episodeNumber);
 
-                        <MudLink Href="@href" Target="_blank">
-                            @this.Loc["Link.RottenTomatoes"]
-                        </MudLink>
-                    }
+                            <MudLink Href="@href" Target="_blank" Class="form-link-tmdb">
+                                @this.Loc["Link.Tmdb"]
+                            </MudLink>
+
+                            <p class="form-link-tmdb-rating" style="@($"color: var({this.TmdbRatingColor})")">
+                                @this.FormattedTmdbRating
+                            </p>
+                        }
+                    </div>
+
+                    <div class="form-link-rotten-tomatoes-container">
+                        @if (this.HasRottenTomatoesId())
+                        {
+                            string href = String.Format(
+                                this.Loc["Link.RottenTomatoesUrlFormat"],
+                                this.FormModel.RottenTomatoesId);
+
+                            <MudLink Href="@href" Target="_blank">
+                                @this.Loc["Link.RottenTomatoes"]
+                            </MudLink>
+                        }
+                    </div>
                 </div>
 
                 <div class="form-checkboxes">
@@ -132,6 +155,38 @@
                         Adornment="Adornment.None"
                         Class="form-field"
                     />
+                </div>
+                
+                <div class="form-tmdb">
+                    <div>
+                        <MudNumericField
+                            @bind-Value="@this.FormModel.TmdbSeasonNumber"
+                            Label="@this.Loc["SpecialEpisodeForm.TmdbSeasonNumber"]"
+                            Min="0"
+                            Immediate="true"
+                            Class="form-field"
+                        />
+
+                        <ErrorPresenter
+                            ErrorCode="SpecialEpisode.TmdbSeasonNumber.*"
+                            Trigger="@this.FormModel.TmdbSeasonNumber"
+                        />
+                    </div>
+
+                    <div>
+                        <MudNumericField
+                            @bind-Value="@this.FormModel.TmdbEpisodeNumber"
+                            Label="@this.Loc["SpecialEpisodeForm.TmdbEpisodeNumber"]"
+                            Min="1"
+                            Immediate="true"
+                            Class="form-field"
+                        />
+
+                        <ErrorPresenter
+                            ErrorCode="SpecialEpisode.TmdbEpisodeNumber.*"
+                            Trigger="@this.FormModel.TmdbEpisodeNumber"
+                        />
+                    </div>
                 </div>
 
                 <div>

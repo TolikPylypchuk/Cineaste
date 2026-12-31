@@ -29,9 +29,9 @@ public sealed class SpecialEpisode : TitledEntity<SpecialEpisode>, IRottenTomato
         set => field = Require.Positive(value);
     }
 
-    public RottenTomatoesId? RottenTomatoesId { get; set; }
-
     public TmdbSpecialEpisode? TmdbSpecialEpisode { get; set; }
+
+    public RottenTomatoesId? RottenTomatoesId { get; set; }
 
     public TmdbRating? TmdbRating { get; set; }
 

@@ -276,6 +276,12 @@
   <data name="Link.TmdbUrlFormat.Tv" xml:space="preserve">
     <value>https://www.themoviedb.org/tv/{0}</value>
   </data>
+  <data name="Link.TmdbUrlFormat.Tv.Season" xml:space="preserve">
+    <value>https://www.themoviedb.org/tv/{0}/season/{1}</value>
+  </data>
+  <data name="Link.TmdbUrlFormat.Tv.Episode" xml:space="preserve">
+    <value>https://www.themoviedb.org/tv/{0}/season/{1}/episode/{2}</value>
+  </data>
   <data name="Link.TmdbUrlFormat.Collection" xml:space="preserve">
     <value>https://www.themoviedb.org/collection/{0}</value>
   </data>
@@ -1038,6 +1044,18 @@
   <data name="Validation.SpecialEpisode.Titles.Distinct.Names" xml:space="preserve">
     <value>The titles must all be different</value>
   </data>
+  <data name="Validation.SpecialEpisode.TmdbSeasonNumber.Invalid" xml:space="preserve">
+    <value>The TMDB season number is invalid</value>
+  </data>
+  <data name="Validation.SpecialEpisode.TmdbSeasonNumber.Null" xml:space="preserve">
+    <value>The TMDB season number must be specified</value>
+  </data>
+  <data name="Validation.SpecialEpisode.TmdbEpisodeNumber.Invalid" xml:space="preserve">
+    <value>The TMDB episode number is invalid</value>
+  </data>
+  <data name="Validation.SpecialEpisode.TmdbEpisodeNumber.Null" xml:space="preserve">
+    <value>The TMDB episode number must be specified</value>
+  </data>
   <data name="Validation.SpecialEpisode.Year.TooLow" xml:space="preserve">
     <value>The year must be after 1900</value>
   </data>
@@ -1349,5 +1367,11 @@
   </data>
   <data name="AriaLabel.Refresh" xml:space="preserve">
     <value>Refresh</value>
+  </data>
+  <data name="SpecialEpisodeForm.TmdbSeasonNumber" xml:space="preserve">
+    <value>TMDB season number</value>
+  </data>
+  <data name="SpecialEpisodeForm.TmdbEpisodeNumber" xml:space="preserve">
+    <value>TMDB episode number</value>
   </data>
 </root>

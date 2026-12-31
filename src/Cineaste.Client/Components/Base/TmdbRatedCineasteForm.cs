@@ -1,3 +1,5 @@
+using Cineaste.Client.Store.ListPage;
+
 namespace Cineaste.Client.Components.Base;
 
 public abstract class TmdbRatedCineasteForm<TFormModel, TRequest, TModel, TState>
@@ -6,6 +8,10 @@ public abstract class TmdbRatedCineasteForm<TFormModel, TRequest, TModel, TState
     where TRequest : IValidatable<TRequest>
     where TModel : IIdentifyableModel
 {
+
+    [Inject]
+    public required IState<ListPageState> ListPageState { get; init; }
+
     protected abstract decimal? TmdbRating { get; }
 
     protected string FormattedTmdbRating =>

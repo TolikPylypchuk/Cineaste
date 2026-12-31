@@ -86,44 +86,38 @@
 }
 
 .form-links {
-  display: grid;
-  grid-template-rows: auto auto auto;
-  grid-template-columns: 50% 50%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
   justify-content: center;
   align-content: center;
   gap: var(--s2);
 }
 
-::deep .form-link-imdb-id {
-  grid-row: 1;
-  grid-column: 1;
-  justify-self: end;
-}
-
-.form-link-imdb-rating {
-  grid-row: 1;
-  grid-column: 2;
-  font-weight: var(--rating-font-weight);
-  justify-self: start;
-}
-
-::deep .form-link-tmdb-id {
-  grid-row: 2;
-  grid-column: 1;
-  justify-self: end;
-}
-
-.form-link-tmdb-rating {
-  grid-row: 2;
-  grid-column: 2;
-  font-weight: var(--rating-font-weight);
-  justify-self: start;
+.form-link-imdb {
   display: flex;
   flex-direction: row;
   gap: var(--s2);
 }
 
-::deep .form-link-rotten-tomatoes-id {
+.form-link-imdb-rating {
+  font-weight: var(--rating-font-weight);
+}
+
+.form-link-tmdb {
+  display: flex;
+  flex-direction: row;
+  gap: var(--s2);
+}
+
+.form-link-tmdb-rating {
+  font-weight: var(--rating-font-weight);
+  display: flex;
+  flex-direction: row;
+  gap: var(--s2);
+}
+
+::deep .form-link-rotten-tomatoes {
   grid-row: 3;
   grid-column-start: 1;
   grid-column-end: 3;

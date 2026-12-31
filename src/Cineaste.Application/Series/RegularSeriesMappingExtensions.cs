@@ -1,6 +1,6 @@
 namespace Cineaste.Application.Series;
 
-public static class SeriesMappingExtensions
+public static class RegularSeriesMappingExtensions
 {
     extension(RegularSeries regularSeries)
     {
@@ -127,7 +127,8 @@ public static class SeriesMappingExtensions
                     .ThenBy(part => part.Period.StartMonth)
                     .ThenBy(part => part.Period.EndYear)
                     .ThenBy(part => part.Period.EndMonth)
-                    .ToImmutableList());
+                    .ToImmutableList(),
+                season.TmdbRating?.Value);
 
         private void Update(SeasonRequest request)
         {
@@ -216,6 +217,8 @@ public static class SeriesMappingExtensions
             episode.IsReleased = request.IsReleased;
             episode.Network = request.Network;
             episode.SequenceNumber = request.SequenceNumber;
+            episode.TmdbSpecialEpisode =
+                TmdbSpecialEpisode.Nullable(request.TmdbSeasonNumber, request.TmdbEpisodeNumber);
             episode.RottenTomatoesId = RottenTomatoesId.Nullable(request.RottenTomatoesId);
         }
     }

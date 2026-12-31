@@ -12,6 +12,8 @@ public sealed record SpecialEpisodeRequest(
     string Network,
     int Month,
     int Year,
+    int? TmdbSeasonNumber,
+    int? TmdbEpisodeNumber,
     string? RottenTomatoesId) : IValidatable<SpecialEpisodeRequest>, ITitledRequest
 {
     public static IValidator<SpecialEpisodeRequest> Validator { get; } = new SpecialEpisodeRequestValidator();

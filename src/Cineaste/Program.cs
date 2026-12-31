@@ -55,6 +55,7 @@ builder.Services.Configure<JsonOptions>(options =>
 
     var chain = options.SerializerOptions.TypeInfoResolverChain;
     chain.Add(CultureApiContext.Default);
+    chain.Add(IntegrationApiContext.Default);
     chain.Add(ListApiContext.Default);
     chain.Add(MovieApiContext.Default);
     chain.Add(SeriesApiContext.Default);

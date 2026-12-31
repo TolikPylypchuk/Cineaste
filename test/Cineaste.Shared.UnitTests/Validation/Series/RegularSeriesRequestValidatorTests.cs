@@ -198,6 +198,8 @@ public class RegularSeriesRequestValidatorTests
                 "",
                 1,
                 2000,
+                null,
+                null,
                 null)
         ]));
 
@@ -277,5 +279,17 @@ public class RegularSeriesRequestValidatorTests
             ImmutableList.Create(new SeasonPartRequest(null, new(1, 2000, 2, 2000, 5, false), null)).AsValue());
 
     private SpecialEpisodeRequest SpecialEpisode(int sequenceNumber) =>
-        new(null, TitleRequests("Test"), TitleRequests("Test"), sequenceNumber, false, true, "Test", 1, 2000, null);
+        new(
+            null,
+            TitleRequests("Test"),
+            TitleRequests("Test"),
+            sequenceNumber,
+            false,
+            true,
+            "Test",
+            1,
+            2000,
+            null,
+            null,
+            null);
 }

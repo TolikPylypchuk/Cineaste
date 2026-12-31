@@ -140,7 +140,10 @@ public partial class LimitedSeriesForm
 
     private void UpdateTmdbRating()
     {
-        if (this.State.Value.Model is { Id: var id })
+        if (this.ListPageState.Value.IsTmdbAvailable &&
+            this.State.Value.Model is { Id: var id } &&
+            !this.FormModel.IsNew &&
+            !this.FormModel.HasChanges)
         {
             this.Dispatcher.Dispatch(new UpdateLimitedSeriesTmdbIdAction(id));
         }

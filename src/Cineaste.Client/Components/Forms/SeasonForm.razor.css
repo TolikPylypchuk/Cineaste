@@ -78,6 +78,30 @@
 
 .form-links {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.form-link-tmdb-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.form-link-tmdb {
+  grid-column: 1;
+  align-self: end;
+}
+
+.form-link-tmdb-rating {
+  grid-column: 2;
+  align-self: start;
+  font-weight: var(--rating-font-weight);
+}
+
+.rotten-tomatoes-links {
+  display: flex;
   flex-direction: row;
   justify-content: center;
   gap: var(--s2);

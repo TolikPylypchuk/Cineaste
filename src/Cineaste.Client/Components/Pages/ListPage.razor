@@ -49,3 +49,11 @@
         }
     </div>
 </div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        this.Dispatcher.Dispatch(new CheckTmdbAvailabilityAction());
+    }
+}

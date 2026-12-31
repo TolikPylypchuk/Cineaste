@@ -179,6 +179,72 @@ public class SpecialEpisodeRequestValidatorTests
         }
     }
 
+    [Property(DisplayName = "Validator should validate TMDB season number")]
+    public void ValidatorShouldValidateTmdbSeasonNumber(int? seasonNumber)
+    {
+        var result = validator.TestValidate(
+            this.Request(tmdbSeasonNumber: seasonNumber, tmdbEpisodeNumber: seasonNumber is null ? null : 1));
+
+        if (seasonNumber is null || seasonNumber >= 0)
+        {
+            result.ShouldNotHaveValidationErrorFor(req => req.TmdbSeasonNumber);
+        } else
+        {
+            result.ShouldHaveValidationErrorFor(req => req.TmdbSeasonNumber)
+                .WithErrorCode("SpecialEpisode.TmdbSeasonNumber.Invalid");
+        }
+    }
+
+    [Property(DisplayName = "Validator should validate TMDB episode number")]
+    public void ValidatorShouldValidateTmdbEpisodeNumber(int? episodeNumber)
+    {
+        var result = validator.TestValidate(
+            this.Request(tmdbSeasonNumber: episodeNumber is null ? null : 1, tmdbEpisodeNumber: episodeNumber));
+
+        if (episodeNumber is null || episodeNumber > 0)
+        {
+            result.ShouldNotHaveValidationErrorFor(req => req.TmdbEpisodeNumber);
+        } else
+        {
+            result.ShouldHaveValidationErrorFor(req => req.TmdbEpisodeNumber)
+                .WithErrorCode("SpecialEpisode.TmdbEpisodeNumber.Invalid");
+        }
+    }
+
+    [Property(DisplayName =
+        "Validator should validate that TMDB season number is not null if TMDB episode number is not null")]
+    public void ValidatorShouldValidateTmdbSeasonNumberNotNull(PositiveInt? seasonNumber, int episodeNumber)
+    {
+        var result = validator.TestValidate(
+            this.Request(tmdbSeasonNumber: seasonNumber?.Get, tmdbEpisodeNumber: episodeNumber));
+
+        if (seasonNumber is not null)
+        {
+            result.ShouldNotHaveValidationErrorFor(req => req.TmdbSeasonNumber);
+        } else
+        {
+            result.ShouldHaveValidationErrorFor(req => req.TmdbSeasonNumber)
+                .WithErrorCode("SpecialEpisode.TmdbSeasonNumber.Null");
+        }
+    }
+
+    [Property(DisplayName =
+        "Validator should validate that TMDB episode number is not null if TMDB season number is not null")]
+    public void ValidatorShouldValidateTmdbEpisodeNumberNotNull(int seasonNumber, PositiveInt? episodeNumber)
+    {
+        var result = validator.TestValidate(
+            this.Request(tmdbSeasonNumber: seasonNumber, tmdbEpisodeNumber: episodeNumber?.Get));
+
+        if (episodeNumber is not null)
+        {
+            result.ShouldNotHaveValidationErrorFor(req => req.TmdbEpisodeNumber);
+        } else
+        {
+            result.ShouldHaveValidationErrorFor(req => req.TmdbEpisodeNumber)
+                .WithErrorCode("SpecialEpisode.TmdbEpisodeNumber.Null");
+        }
+    }
+
     [ClassData(typeof(RottenTomatoesIdTestData))]
     [Theory(DisplayName = "Validator should validate Rotten Tomatoes ID")]
     public void ValidatorShouldValidateRottenTomatoesId(string? rottenTomatoesId, bool isValid)
@@ -206,7 +272,9 @@ public class SpecialEpisodeRequestValidatorTests
         string network = "Test",
         int? month = null,
         int? year = null,
-        string? rottenTomatoesId = null) =>
+        string? rottenTomatoesId = null,
+        int? tmdbSeasonNumber = null,
+        int? tmdbEpisodeNumber = null) =>
         new(
             null,
             TitleRequests(titles, differentTitleSequenceNumbers),
@@ -217,5 +285,7 @@ public class SpecialEpisodeRequestValidatorTests
             network,
             month ?? DateTime.Now.Month,
             year ?? DateTime.Now.Year,
+            tmdbSeasonNumber,
+            tmdbEpisodeNumber,
             rottenTomatoesId);
 }

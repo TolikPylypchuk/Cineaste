@@ -640,5 +640,7 @@ public class RegularSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
             "Test",
             1,
             2000 + num,
+            null,
+            null,
             null);
 }

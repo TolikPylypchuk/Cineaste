@@ -61,6 +61,7 @@ public partial class RegularSeriesMainForm
             this.StateHasChanged();
         });
 
+        this.SubsribeToSuccessfulResult<UpdateRegularSeriesTmdbIdResultAction>(this.UpdateFormModel);
         this.SubsribeToSuccessfulResult<SetRegularSeriesPosterResultAction>(this.OnPosterUpdated);
         this.SubsribeToSuccessfulResult<RemoveRegularSeriesPosterResultAction>(this.OnPosterUpdated);
 
@@ -142,7 +143,10 @@ public partial class RegularSeriesMainForm
 
     private void UpdateTmdbRating()
     {
-        if (this.State.Value.Model is { Id: var id })
+        if (this.ListPageState.Value.IsTmdbAvailable &&
+            this.State.Value.Model is { Id: var id } &&
+            !this.FormModel.IsNew &&
+            !this.FormModel.HasChanges)
         {
             this.Dispatcher.Dispatch(new UpdateRegularSeriesTmdbIdAction(id));
         }

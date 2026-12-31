@@ -25,6 +25,8 @@ public sealed record ListPageState
     public ListPageSelectionMode SelectionMode { get; init; }
 
     public ProblemDetails? Problem { get; init; }
+
+    public bool IsTmdbAvailable { get; init; }
 }
 
 public static class Extensions

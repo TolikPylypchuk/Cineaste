@@ -10,17 +10,18 @@ public static class RefitExtensions
     {
         public IServiceCollection AddCineasteRefitClients()
         {
-            services.AddCineasteRefitClient<ICultureApi>(CultureApiContext.Default);
-            services.AddCineasteRefitClient<IListApi>(ListApiContext.Default);
-            services.AddCineasteRefitClient<IMovieApi>(MovieApiContext.Default);
-            services.AddCineasteRefitClient<IRegularSeriesApi>(SeriesApiContext.Default);
-            services.AddCineasteRefitClient<ILimitedSeriesApi>(LimitedSeriesApiContext.Default);
-            services.AddCineasteRefitClient<IFranchiseApi>(FranchiseApiContext.Default);
+            services.AddCineasteRefitClient<ICultureApi>();
+            services.AddCineasteRefitClient<IIntegrationApi>();
+            services.AddCineasteRefitClient<IListApi>();
+            services.AddCineasteRefitClient<IMovieApi>();
+            services.AddCineasteRefitClient<IRegularSeriesApi>();
+            services.AddCineasteRefitClient<ILimitedSeriesApi>();
+            services.AddCineasteRefitClient<IFranchiseApi>();
 
             return services;
         }
 
-        private IHttpClientBuilder AddCineasteRefitClient<T>(JsonSerializerContext context)
+        private IHttpClientBuilder AddCineasteRefitClient<T>()
             where T : class =>
             services.AddRefitGeneratedClient<T>(provider =>
                 new RefitSettings()

@@ -10,6 +10,9 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
 
     public DateTime? Date { get; set; }
 
+    public int? TmdbSeasonNumber { get; set; }
+    public int? TmdbEpisodeNumber { get; set; }
+
     public string RottenTomatoesId { get; set; } = String.Empty;
 
     public int Month =>
@@ -24,21 +27,12 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
     public override int EndYear =>
         this.Year;
 
-    public SpecialEpisodeFormModel(
-        string network,
-        Func<ISeriesComponentFormModel, int> getSequenceNumber,
-        Func<int> lastSequenceNumber,
-        Func<bool> canSetPoster)
-        : this(DateOnly.FromDateTime(DateTime.Now), network, getSequenceNumber, lastSequenceNumber, canSetPoster)
+    public SpecialEpisodeFormModel(RegularSeriesFormModel parentModel, string network)
+        : this(parentModel, DateOnly.FromDateTime(DateTime.Now), network)
     { }
 
-    public SpecialEpisodeFormModel(
-        DateOnly date,
-        string network,
-        Func<ISeriesComponentFormModel, int> getSequenceNumber,
-        Func<int> lastSequenceNumber,
-        Func<bool> canSetPoster)
-        : base(getSequenceNumber, lastSequenceNumber, canSetPoster)
+    public SpecialEpisodeFormModel(RegularSeriesFormModel parentModel, DateOnly date, string network)
+        : base(parentModel)
     {
         this.defaultDate = date.ToDateTime(TimeOnly.MinValue);
 
@@ -60,6 +54,8 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
             this.Network,
             this.Month,
             this.Year,
+            this.TmdbSeasonNumber,
+            this.TmdbEpisodeNumber,
             this.RottenTomatoesId);
 
     protected override void CopyFromModel()
@@ -77,6 +73,8 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
             ? new DateTime(episode.Year, episode.Month, 1)
             : this.defaultDate;
 
+        this.TmdbSeasonNumber = episode?.TmdbSeasonNumber;
+        this.TmdbEpisodeNumber = episode?.TmdbEpisodeNumber;
         this.RottenTomatoesId = episode?.RottenTomatoesId ?? String.Empty;
         this.SequenceNumber = episode?.SequenceNumber ?? this.GetSequenceNumber();
     }

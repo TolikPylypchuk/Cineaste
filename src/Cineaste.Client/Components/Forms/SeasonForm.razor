@@ -1,4 +1,4 @@
-@inherits PosterCineasteForm<SeasonFormModel, SeasonRequest, SeasonModel, RegularSeriesFormState>
+@inherits TmdbRatedCineasteForm<SeasonFormModel, SeasonRequest, SeasonModel, RegularSeriesFormState>
 
 <FormParamsProvider For="this">
     <div class="container list-sidebar">
@@ -85,26 +85,46 @@
                 }
 
                 <div class="form-links">
-                    @{
-                        int part = 1;
+                    <div class="form-link-tmdb-container">
+                        @if (this.HasTmdbId())
+                        {
+                            string href = String.Format(
+                                this.Loc["Link.TmdbUrlFormat.Tv.Season"],
+                                this.FormModel.TmdbId,
+                                this.FormModel.SeasonNumber);
 
-                        var periods = this.FormModel.Parts
-                            .Where(p => !String.IsNullOrWhiteSpace(p.RottenTomatoesId))
-                            .ToList();
+                            <MudLink Href="@href" Target="_blank" Class="form-link-tmdb">
+                                @this.Loc["Link.Tmdb"]
+                            </MudLink>
 
-                        bool multiple = periods.Count > 1;
-                    }
+                            <p class="form-link-tmdb-rating" style="@($"color: var({this.TmdbRatingColor})")">
+                                @this.FormattedTmdbRating
+                            </p>
+                        }
+                    </div>
 
-                    @foreach (var period in periods)
-                    {
-                        string href = String.Format(this.Loc["Link.RottenTomatoesUrlFormat"], period.RottenTomatoesId);
+                    <div class="rotten-tomatoes-links">
+                        @{
+                            int part = 1;
 
-                        <MudLink Href="@href" Target="_blank">
-                            @this.RottenTomatoesLinkText(part, multiple)
-                        </MudLink>
+                            var periods = this.FormModel.Parts
+                                .Where(p => !String.IsNullOrWhiteSpace(p.RottenTomatoesId))
+                                .ToList();
 
-                        part++;
-                    }
+                            bool multiple = periods.Count > 1;
+                        }
+
+                        @foreach (var period in periods)
+                        {
+                            string href = String.Format(this.Loc["Link.RottenTomatoesUrlFormat"], period.RottenTomatoesId);
+
+                            <MudLink Href="@href" Target="_blank">
+                                @this.RottenTomatoesLinkText(part, multiple)
+                            </MudLink>
+
+                            part++;
+                        }
+                    </div>
                 </div>
 
                 <TitlesForm

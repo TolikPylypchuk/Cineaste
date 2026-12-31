@@ -69,7 +69,6 @@ public sealed partial class MovieService(
         var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
 
         var oldImdbId = movie.ImdbId;
-        var oldTmdbId = movie.TmdbId;
 
         movie.Update(request, kind);
         movie.ListItem?.SetProperties(movie);
@@ -81,10 +80,7 @@ public sealed partial class MovieService(
             await this.imdbRatingUpdater.UpdateImdbRating(movie, token);
         }
 
-        if (oldTmdbId != movie.TmdbId)
-        {
-            await this.tmdbRatingUpdater.UpdateTmdbRating(movie, token);
-        }
+        await this.tmdbRatingUpdater.UpdateTmdbRating(movie, token);
 
         await this.dbContext.SaveChangesAsync(token);
 

@@ -40,6 +40,22 @@ public sealed class SpecialEpisodeRequestValidator : TitledRequestValidator<Spec
             .GreaterThan(MinYear)
             .WithErrorCode(this.ErrorCode(req => req.Year, TooLow));
 
+        this.RuleFor(req => req.TmdbSeasonNumber)
+            .Must(tmdbSeasonNum => !tmdbSeasonNum.HasValue || tmdbSeasonNum.Value >= 0)
+            .WithErrorCode(this.ErrorCode(req => req.TmdbSeasonNumber, Invalid));
+
+        this.RuleFor(req => new { req.TmdbSeasonNumber, req.TmdbEpisodeNumber })
+            .Must(numbers => !numbers.TmdbEpisodeNumber.HasValue || numbers.TmdbSeasonNumber.HasValue)
+            .WithErrorCode(this.ErrorCode(req => req.TmdbSeasonNumber, Null));
+
+        this.RuleFor(req => req.TmdbEpisodeNumber)
+            .Must(tmdbEpisodeNumber => !tmdbEpisodeNumber.HasValue || tmdbEpisodeNumber.Value > 0)
+            .WithErrorCode(this.ErrorCode(req => req.TmdbEpisodeNumber, Invalid));
+
+        this.RuleFor(req => new { req.TmdbSeasonNumber, req.TmdbEpisodeNumber })
+            .Must(numbers => !numbers.TmdbSeasonNumber.HasValue || numbers.TmdbEpisodeNumber.HasValue)
+            .WithErrorCode(this.ErrorCode(req => req.TmdbEpisodeNumber, Null));
+
         this.RuleFor(req => req.RottenTomatoesId)
             .Matches(RottenTomatoesIdRegex)
             .WithErrorCode(this.ErrorCode(req => req.RottenTomatoesId, Invalid));
