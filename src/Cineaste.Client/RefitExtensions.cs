@@ -1,6 +1,5 @@
-using System.Text.Json.Serialization;
-
 using Cineaste.Client.BaseUri;
+using Cineaste.Client.Security;
 
 namespace Cineaste.Client;
 
@@ -30,6 +29,7 @@ public static class RefitExtensions
                         provider.GetRequiredService<IOptions<JsonSerializerOptions>>().Value),
                 })
                 .ConfigureHttpClient((provider, client) =>
-                    client.BaseAddress = new Uri(provider.GetRequiredService<IBaseUriProvider>().BaseUri, "/api"));
+                    client.BaseAddress = new Uri(provider.GetRequiredService<IBaseUriProvider>().BaseUri, "/api"))
+                .AddHttpMessageHandler<AntiforgeryHandler>();
     }
 }

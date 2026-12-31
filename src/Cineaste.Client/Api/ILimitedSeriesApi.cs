@@ -25,10 +25,10 @@ public interface ILimitedSeriesApi
     Task<IApiResponse<LimitedSeriesModel>> UpdateLimitedSeriesTmdbId(Guid id);
 
     [Multipart]
-    [Put("/limited-series/{id}/poster")]
+    [Put("/limited-series/{id}/poster/file")]
     Task<IApiResponse> SetLimitedSeriesPoster(Guid id, StreamPart file);
 
-    [Put("/limited-series/{id}/poster")]
+    [Put("/limited-series/{id}/poster/url")]
     Task<IApiResponse> SetLimitedSeriesPoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/limited-series/{id}/poster")]

@@ -1,5 +1,8 @@
+using System.ComponentModel.DataAnnotations;
+
 using Cineaste.Application.Posters;
 using Cineaste.Application.Series;
+using Cineaste.Posters;
 
 namespace Cineaste.Endpoints;
 
@@ -62,19 +65,19 @@ public static class LimitedSeriesEndpoints
                 .WithName(nameof(GetLimitedSeriesPoster))
                 .WithSummary("Get a poster for a limited series");
 
-            limitedSeries.MapPut("/{id}/poster", SetLimitedSeriesPoster)
-                .AcceptsPosterContentTypes()
+            limitedSeries.MapPut("/{id}/poster/file", SetLimitedSeriesPosterFromFile)
+                .AcceptsMultipartFormData()
                 .ProducesPosterProblems()
                 .ProducesLimitedSeriesNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetLimitedSeriesPoster))
-                .WithSummary("Set a poster for a limited series");
+                .WithName(nameof(SetLimitedSeriesPosterFromFile))
+                .WithSummary("Set a poster for a limited series from a file");
 
-            limitedSeries.MapPut("/{id}/poster", SetIndirectLimitedSeriesPoster)
+            limitedSeries.MapPut("/{id}/poster/url", SetLimitedSeriesPosterFromUrl)
                 .ProducesLimitedSeriesNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetIndirectLimitedSeriesPoster))
-                .WithSummary("Set a poster for a limited series");
+                .WithName(nameof(SetLimitedSeriesPosterFromUrl))
+                .WithSummary("Set a poster for a limited series from a URL");
 
             limitedSeries.MapDelete("/{id}/poster", RemoveLimitedSeriesPoster)
                 .ProducesLimitedSeriesNotFoundProblem()
@@ -154,9 +157,9 @@ public static class LimitedSeriesEndpoints
         return TypedResults.File(poster.Data, poster.Type);
     }
 
-    public static async Task<Created> SetLimitedSeriesPoster(
+    public static async Task<Created> SetLimitedSeriesPosterFromFile(
         Guid id,
-        IFormFile file,
+        [Required, Poster] IFormFile file,
         LimitedSeriesService limitedSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -171,7 +174,7 @@ public static class LimitedSeriesEndpoints
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(limitedSeriesId, posterHash));
     }
 
-    public static async Task<Created> SetIndirectLimitedSeriesPoster(
+    public static async Task<Created> SetLimitedSeriesPosterFromUrl(
         Guid id,
         PosterUrlRequest request,
         LimitedSeriesService limitedSeriesService,

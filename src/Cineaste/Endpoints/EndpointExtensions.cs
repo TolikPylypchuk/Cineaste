@@ -21,8 +21,8 @@ public static class EndpointExtensions
 
     extension(RouteHandlerBuilder endpoint)
     {
-        public RouteHandlerBuilder AcceptsPosterContentTypes() =>
-            endpoint.Accepts<byte[]>(ImageApng, ImageAvif, ImageGif, ImageJpeg, ImagePng, ImageSvg, ImageWebp);
+        public RouteHandlerBuilder AcceptsMultipartFormData() =>
+            endpoint.Accepts<byte[]>("multipart/form-data");
 
         public RouteHandlerBuilder ProducesPosterContentTypes(int statusCode = StatusCodes.Status200OK) =>
             endpoint.Produces<byte[]>(

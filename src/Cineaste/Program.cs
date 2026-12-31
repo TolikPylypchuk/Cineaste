@@ -9,6 +9,7 @@ using Cineaste.Client.Api;
 using Cineaste.Client.BaseUri;
 using Cineaste.Client.Navigation;
 using Cineaste.Client.Problems;
+using Cineaste.Client.Security;
 using Cineaste.Components;
 using Cineaste.Core.Converters;
 using Cineaste.Endpoints;
@@ -19,10 +20,12 @@ using Cineaste.Posters;
 using Cineaste.Problems;
 using Cineaste.ServiceDefaults;
 using Cineaste.Shared.Json;
+using Cineaste.Shared.Models.Security;
 
 using Hangfire;
 using Hangfire.PostgreSql;
 
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Identity;
@@ -115,7 +118,8 @@ builder.Services.AddDataProtection()
 
 builder.Services.AddAntiforgery(options =>
 {
-    options.Cookie.Name = "Cineaste.Antiforgery";
+    options.Cookie.Name = AntiforgeryConstants.CookieName;
+    options.HeaderName = AntiforgeryConstants.HeaderName;
 });
 
 TypeDescriptor.AddAttributes(typeof(Id<CineasteUser>), new TypeConverterAttribute(typeof(IdConverter<CineasteUser>)));
@@ -135,6 +139,8 @@ builder.Services
     .AddMemoryCache()
     .AddDistributedMemoryCache();
 
+builder.Services.AddValidation();
+
 builder.Services.AddHttpClient();
 builder.Services.AddCineasteOpenApi(builder.Configuration);
 builder.Services.AddCors();
@@ -153,6 +159,8 @@ builder.Services.AddCineasteProblemDetails();
 
 builder.Services.AddMudServices();
 builder.Services.AddLocalization();
+
+builder.Services.AddTransient<AntiforgeryHandler>();
 
 builder.Services.AddCineasteRefitClients();
 builder.Services.AddCineasteFluxor();
@@ -176,14 +184,21 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseRouting();
-app.UseAntiforgery();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.UseAntiforgery();
+
 app.MapApiEndpoints();
 app.MapAdditionalIdentityEndpoints();
 app.MapDefaultEndpoints();
+
+app.MapGet(AntiforgeryConstants.TokenPath, (IAntiforgery antiforgery, HttpContext context) =>
+{
+    var tokens = antiforgery.GetAndStoreTokens(context);
+    return Results.Ok(new AntiforgeryTokenModel(tokens.RequestToken));
+});
 
 app.MapStaticAssets();
 

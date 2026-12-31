@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 
 using Cineaste.Client.BaseUri;
+using Cineaste.Client.Security;
 using Cineaste.Client.Problems;
 using Cineaste.Shared.Json;
 
@@ -42,6 +43,8 @@ builder.Services.AddAuthorizationCore()
 
 builder.Services.AddMudServices();
 builder.Services.AddLocalization();
+
+builder.Services.AddTransient<AntiforgeryHandler>();
 
 builder.Services.AddCineasteRefitClients();
 builder.Services.AddCineasteFluxor();

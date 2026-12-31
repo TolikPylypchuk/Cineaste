@@ -1,5 +1,8 @@
+using System.ComponentModel.DataAnnotations;
+
 using Cineaste.Application.Franchises;
 using Cineaste.Application.Posters;
+using Cineaste.Posters;
 
 namespace Cineaste.Endpoints;
 
@@ -53,19 +56,19 @@ public static class FranchiseEndpoints
                 .WithName(nameof(GetFranchisePoster))
                 .WithSummary("Get a poster for a franchise");
 
-            franchises.MapPut("/{id}/poster", SetFranchisePoster)
-                .AcceptsPosterContentTypes()
+            franchises.MapPut("/{id}/poster/file", SetFranchisePosterFromFile)
+                .AcceptsMultipartFormData()
                 .ProducesPosterProblems()
                 .ProducesFranchiseNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetFranchisePoster))
-                .WithSummary("Set a poster for a franchise");
+                .WithName(nameof(SetFranchisePosterFromFile))
+                .WithSummary("Set a poster for a franchise from a file");
 
-            franchises.MapPut("/{id}/poster", SetIndirectFranchisePoster)
+            franchises.MapPut("/{id}/poster/url", SetFranchisePosterFromUrl)
                 .ProducesFranchiseNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetIndirectFranchisePoster))
-                .WithSummary("Set a poster for a franchise");
+                .WithName(nameof(SetFranchisePosterFromUrl))
+                .WithSummary("Set a poster for a franchise from a URL");
 
             franchises.MapDelete("/{id}/poster", RemoveFranchisePoster)
                 .ProducesFranchiseNotFoundProblem()
@@ -125,9 +128,9 @@ public static class FranchiseEndpoints
         return TypedResults.File(poster.Data, poster.Type);
     }
 
-    private static async Task<Created> SetFranchisePoster(
+    private static async Task<Created> SetFranchisePosterFromFile(
         Guid id,
-        IFormFile file,
+        [Required, Poster] IFormFile file,
         FranchiseService franchiseService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -141,7 +144,7 @@ public static class FranchiseEndpoints
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(franchiseId, posterHash));
     }
 
-    private static async Task<Created> SetIndirectFranchisePoster(
+    private static async Task<Created> SetFranchisePosterFromUrl(
         Guid id,
         PosterUrlRequest request,
         FranchiseService franchiseService,

@@ -1,5 +1,8 @@
+using System.ComponentModel.DataAnnotations;
+
 using Cineaste.Application.Movies;
 using Cineaste.Application.Posters;
+using Cineaste.Posters;
 
 namespace Cineaste.Endpoints;
 
@@ -56,19 +59,19 @@ public static class MovieEndpoints
                 .WithName(nameof(GetMoviePoster))
                 .WithSummary("Get a poster for a movie");
 
-            movies.MapPut("/{id}/poster", SetMoviePoster)
-                .AcceptsPosterContentTypes()
+            movies.MapPut("/{id}/poster/file", SetMoviePosterFromFile)
+                .AcceptsMultipartFormData()
                 .ProducesPosterProblems()
                 .ProducesMovieNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetMoviePoster))
-                .WithSummary("Set a poster for a movie");
+                .WithName(nameof(SetMoviePosterFromFile))
+                .WithSummary("Set a poster for a movie from a file");
 
-            movies.MapPut("/{id}/poster", SetIndirectMoviePoster)
+            movies.MapPut("/{id}/poster/url", SetMoviePosterFromUrl)
                 .ProducesMovieNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetIndirectMoviePoster))
-                .WithSummary("Set a poster for a movie");
+                .WithName(nameof(SetMoviePosterFromUrl))
+                .WithSummary("Set a poster for a movie from a URL");
 
             movies.MapDelete("/{id}/poster", RemoveMoviePoster)
                 .ProducesMovieNotFoundProblem()
@@ -135,9 +138,9 @@ public static class MovieEndpoints
         return TypedResults.File(poster.Data, poster.Type);
     }
 
-    public static async Task<Created> SetMoviePoster(
+    public static async Task<Created> SetMoviePosterFromFile(
         Guid id,
-        IFormFile file,
+        [Required, Poster] IFormFile file,
         MovieService movieService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -151,7 +154,7 @@ public static class MovieEndpoints
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(movieId, posterHash));
     }
 
-    public static async Task<Created> SetIndirectMoviePoster(
+    public static async Task<Created> SetMoviePosterFromUrl(
         Guid id,
         PosterUrlRequest request,
         MovieService movieService,

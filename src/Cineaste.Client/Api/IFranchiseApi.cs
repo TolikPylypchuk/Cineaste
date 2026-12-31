@@ -19,10 +19,10 @@ public interface IFranchiseApi
     Task<IApiResponse> RemoveFranchise(Guid id);
 
     [Multipart]
-    [Put("/franchises/{id}/poster")]
+    [Put("/franchises/{id}/poster/file")]
     Task<IApiResponse> SetFranchisePoster(Guid id, StreamPart file);
 
-    [Put("/franchises/{id}/poster")]
+    [Put("/franchises/{id}/poster/url")]
     Task<IApiResponse> SetFranchisePoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/franchises/{id}/poster")]

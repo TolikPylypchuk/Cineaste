@@ -1,5 +1,8 @@
+using System.ComponentModel.DataAnnotations;
+
 using Cineaste.Application.Posters;
 using Cineaste.Application.Series;
+using Cineaste.Posters;
 
 namespace Cineaste.Endpoints;
 
@@ -63,19 +66,19 @@ public static class RegularSeriesEndpoints
                 .WithName(nameof(GetRegularSeriesPoster))
                 .WithSummary("Get a poster for a regular series");
 
-            regularSeries.MapPut("/{id}/poster", SetRegularSeriesPoster)
-                .AcceptsPosterContentTypes()
+            regularSeries.MapPut("/{id}/poster/file", SetRegularSeriesPosterFromFile)
+                .AcceptsMultipartFormData()
                 .ProducesPosterProblems()
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetRegularSeriesPoster))
-                .WithSummary("Set a poster for a regular series");
+                .WithName(nameof(SetRegularSeriesPosterFromFile))
+                .WithSummary("Set a poster for a regular series from a file");
 
-            regularSeries.MapPut("/{id}/poster", SetIndirectRegularSeriesPoster)
+            regularSeries.MapPut("/{id}/poster/url", SetRegularSeriesPosterFromUrl)
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetIndirectRegularSeriesPoster))
-                .WithSummary("Set a poster for a regular series");
+                .WithName(nameof(SetRegularSeriesPosterFromUrl))
+                .WithSummary("Set a poster for a regular series from a URL");
 
             regularSeries.MapDelete("/{id}/poster", RemoveRegularSeriesPoster)
                 .ProducesRegularSeriesNotFoundProblem()
@@ -83,7 +86,7 @@ public static class RegularSeriesEndpoints
                 .WithName(nameof(RemoveRegularSeriesPoster))
                 .WithSummary("Remove a poster for a regular series");
 
-            regularSeries.MapGet("/{seriesId}/seasons/periods/{periodId}/poster", GetSeasonPoster)
+            regularSeries.MapGet("/{seriesId}/seasons/parts/{periodId}/poster", GetSeasonPoster)
                 .ProducesPosterContentTypes()
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesSeasonPartNotFoundProblem()
@@ -92,28 +95,28 @@ public static class RegularSeriesEndpoints
                 .WithName(nameof(GetSeasonPoster))
                 .WithSummary("Get a poster for a season");
 
-            regularSeries.MapPut("/{seriesId}/seasons/periods/{periodId}/poster", SetSeasonPoster)
-                .AcceptsPosterContentTypes()
+            regularSeries.MapPut("/{seriesId}/seasons/parts/{periodId}/poster/file", SetSeasonPosterFromFile)
+                .AcceptsMultipartFormData()
                 .ProducesPosterProblems()
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesSeasonPartNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetSeasonPoster))
+                .WithName(nameof(SetSeasonPosterFromFile))
                 .WithSummary("Set a poster for a season");
 
-            regularSeries.MapPut("/{seriesId}/seasons/periods/{periodId}/poster", SetIndirectSeasonPoster)
+            regularSeries.MapPut("/{seriesId}/seasons/parts/{periodId}/poster/url", SetSeasonPosterFromUrl)
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesSeasonPartNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetIndirectSeasonPoster))
-                .WithSummary("Set a poster for a season");
+                .WithName(nameof(SetSeasonPosterFromUrl))
+                .WithSummary("Set a poster for a season from a file");
 
-            regularSeries.MapDelete("/{seriesId}/seasons/periods/{periodId}/poster", RemoveSeasonPoster)
+            regularSeries.MapDelete("/{seriesId}/seasons/parts/{periodId}/poster", RemoveSeasonPoster)
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesSeasonPartNotFoundProblem()
                 .ProducesListNotFoundProblem()
                 .WithName(nameof(RemoveSeasonPoster))
-                .WithSummary("Remove a poster for a season");
+                .WithSummary("Remove a poster for a season from a URL");
 
             regularSeries.MapGet("/{seriesId}/special-episodes/{episodeId}/poster", GetSpecialEpisodePoster)
                 .ProducesPosterContentTypes()
@@ -124,21 +127,22 @@ public static class RegularSeriesEndpoints
                 .WithName(nameof(GetSpecialEpisodePoster))
                 .WithSummary("Get a poster for a special episode");
 
-            regularSeries.MapPut("/{seriesId}/special-episodes/{episodeId}/poster", SetSpecialEpisodePoster)
-                .AcceptsPosterContentTypes()
+            regularSeries.MapPut(
+                "/{seriesId}/special-episodes/{episodeId}/poster/file", SetSpecialEpisodePosterFromFile)
+                .AcceptsMultipartFormData()
                 .ProducesPosterProblems()
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesSpecialEpisodeNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetSpecialEpisodePoster))
-                .WithSummary("Set a poster for a special episode");
+                .WithName(nameof(SetSpecialEpisodePosterFromFile))
+                .WithSummary("Set a poster for a special episode from a file");
 
-            regularSeries.MapPut("/{seriesId}/special-episodes/{episodeId}/poster", SetIndirectSpecialEpisodePoster)
+            regularSeries.MapPut("/{seriesId}/special-episodes/{episodeId}/poster/url", SetSpecialEpisodePosterFromUrl)
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesSpecialEpisodeNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(SetIndirectSpecialEpisodePoster))
-                .WithSummary("Set a poster for a special episode");
+                .WithName(nameof(SetSpecialEpisodePosterFromUrl))
+                .WithSummary("Set a poster for a special episode from a URL");
 
             regularSeries.MapDelete("/{seriesId}/special-episodes/{episodeId}/poster", RemoveSpecialEpisodePoster)
                 .ProducesRegularSeriesNotFoundProblem()
@@ -218,9 +222,9 @@ public static class RegularSeriesEndpoints
         return TypedResults.File(poster.Data, poster.Type);
     }
 
-    public static async Task<Created> SetRegularSeriesPoster(
+    public static async Task<Created> SetRegularSeriesPosterFromFile(
         Guid id,
-        IFormFile file,
+        [Required, Poster] IFormFile file,
         RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -234,7 +238,7 @@ public static class RegularSeriesEndpoints
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(seriesId, posterHash));
     }
 
-    public static async Task<Created> SetIndirectRegularSeriesPoster(
+    public static async Task<Created> SetRegularSeriesPosterFromUrl(
         Guid id,
         PosterUrlRequest request,
         RegularSeriesService regularSeriesService,
@@ -273,10 +277,10 @@ public static class RegularSeriesEndpoints
         return TypedResults.File(poster.Data, poster.Type);
     }
 
-    public static async Task<Created> SetSeasonPoster(
+    public static async Task<Created> SetSeasonPosterFromFile(
         Guid seriesId,
         Guid periodId,
-        IFormFile file,
+        [Required, Poster] IFormFile file,
         RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -293,7 +297,7 @@ public static class RegularSeriesEndpoints
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedPeriodId, posterHash));
     }
 
-    public static async Task<Created> SetIndirectSeasonPoster(
+    public static async Task<Created> SetSeasonPosterFromUrl(
         Guid seriesId,
         Guid periodId,
         PosterUrlRequest request,
@@ -337,10 +341,10 @@ public static class RegularSeriesEndpoints
         return TypedResults.File(poster.Data, poster.Type);
     }
 
-    public static async Task<Created> SetSpecialEpisodePoster(
+    public static async Task<Created> SetSpecialEpisodePosterFromFile(
         Guid seriesId,
         Guid episodeId,
-        IFormFile file,
+        [Required, Poster] IFormFile file,
         RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
@@ -356,7 +360,7 @@ public static class RegularSeriesEndpoints
         return TypedResults.Created(posterUrlProvider.GetPosterUrl(typedSeriesId, typedEpisodeId, posterHash));
     }
 
-    public static async Task<Created> SetIndirectSpecialEpisodePoster(
+    public static async Task<Created> SetSpecialEpisodePosterFromUrl(
         Guid seriesId,
         Guid episodeId,
         PosterUrlRequest request,

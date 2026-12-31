@@ -20,10 +20,10 @@ public interface IMovieApi
     Task<IApiResponse<MovieModel>> UpdateMovieTmdbId(Guid id);
 
     [Multipart]
-    [Put("/movies/{id}/poster")]
+    [Put("/movies/{id}/poster/file")]
     Task<IApiResponse> SetMoviePoster(Guid id, StreamPart file);
 
-    [Put("/movies/{id}/poster")]
+    [Put("/movies/{id}/poster/url")]
     Task<IApiResponse> SetMoviePoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/movies/{id}/poster")]

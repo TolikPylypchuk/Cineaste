@@ -25,30 +25,30 @@ public interface IRegularSeriesApi
     Task<IApiResponse<RegularSeriesModel>> UpdateRegularSeriesTmdbId(Guid id);
 
     [Multipart]
-    [Put("/regular-series/{id}/poster")]
+    [Put("/regular-series/{id}/poster/file")]
     Task<IApiResponse> SetRegularSeriesPoster(Guid id, StreamPart file);
 
-    [Put("/regular-series/{id}/poster")]
+    [Put("/regular-series/{id}/poster/url")]
     Task<IApiResponse> SetRegularSeriesPoster(Guid id, [Body] PosterUrlRequest request);
 
     [Delete("/regular-series/{id}/poster")]
     Task<IApiResponse> RemoveRegularSeriesPoster(Guid id);
 
     [Multipart]
-    [Put("/regular-series/{regularSeriesId}/seasons/periods/{periodId}/poster")]
+    [Put("/regular-series/{regularSeriesId}/seasons/parts/{periodId}/poster/file")]
     Task<IApiResponse> SetSeasonPoster(Guid regularSeriesId, Guid periodId, StreamPart file);
 
-    [Put("/regular-series/{regularSeriesId}/seasons/periods/{periodId}/poster")]
+    [Put("/regular-series/{regularSeriesId}/seasons/parts/{periodId}/poster/url")]
     Task<IApiResponse> SetSeasonPoster(Guid regularSeriesId, Guid periodId, [Body] PosterUrlRequest request);
 
-    [Delete("/regular-series/{regularSeriesId}/seasons/periods/{periodId}/poster")]
+    [Delete("/regular-series/{regularSeriesId}/seasons/parts/{periodId}/poster")]
     Task<IApiResponse> RemoveSeasonPoster(Guid regularSeriesId, Guid periodId);
 
     [Multipart]
-    [Put("/regular-series/{regularSeriesId}/special-episodes/{episodeId}/poster")]
+    [Put("/regular-series/{regularSeriesId}/special-episodes/{episodeId}/poster/file")]
     Task<IApiResponse> SetSpecialEpisodePoster(Guid regularSeriesId, Guid episodeId, StreamPart file);
 
-    [Put("/regular-series/{regularSeriesId}/special-episodes/{episodeId}/poster")]
+    [Put("/regular-series/{regularSeriesId}/special-episodes/{episodeId}/poster/url")]
     Task<IApiResponse> SetSpecialEpisodePoster(Guid regularSeriesId, Guid episodeId, [Body] PosterUrlRequest request);
 
     [Delete("/regular-series/{regularSeriesId}/special-episodes/{episodeId}/poster")]
