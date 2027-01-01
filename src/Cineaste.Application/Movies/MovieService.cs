@@ -4,7 +4,6 @@ public sealed partial class MovieService(
     CineasteDbContext dbContext,
     ListProvider listProvider,
     IPosterProvider posterProvider,
-    IPosterUrlProvider posterUrlProvider,
     IImdbRatingUpdater imdbRatingUpdater,
     ITmdbRatingUpdater tmdbRatingUpdater,
     ILogger<MovieService> logger)
@@ -12,21 +11,18 @@ public sealed partial class MovieService(
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly ListProvider listProvider = listProvider;
     private readonly IPosterProvider posterProvider = posterProvider;
-    private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
     private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
     private readonly ITmdbRatingUpdater tmdbRatingUpdater = tmdbRatingUpdater;
 
-    public async Task<MovieModel> GetMovie(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
+    public async Task<Movie> GetMovie(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
     {
         this.LogGetMovie(id, listId);
 
         var list = await this.listProvider.FindList(listId, token);
-        var movie = await this.FindMovie(list, id, token);
-
-        return movie.ToMovieModel(this.posterUrlProvider);
+        return await this.FindMovie(list, id, token);
     }
 
-    public async Task<MovieModel> AddMovie(
+    public async Task<Movie> AddMovie(
         Id<CineasteList> listId,
         Validated<MovieRequest> request,
         CancellationToken token)
@@ -54,10 +50,10 @@ public sealed partial class MovieService(
         this.dbContext.Movies.Add(movie);
         await this.dbContext.SaveChangesAsync(token);
 
-        return movie.ToMovieModel(this.posterUrlProvider);
+        return movie;
     }
 
-    public async Task<MovieModel> UpdateMovie(
+    public async Task<Movie> UpdateMovie(
         Id<CineasteList> listId,
         Id<Movie> id,
         Validated<MovieRequest> request,
@@ -86,7 +82,7 @@ public sealed partial class MovieService(
 
         await this.dbContext.SaveChangesAsync(token);
 
-        return movie.ToMovieModel(this.posterUrlProvider);
+        return movie;
     }
 
     public async Task RemoveMovie(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
@@ -109,7 +105,7 @@ public sealed partial class MovieService(
         await this.dbContext.SaveChangesAsync(token);
     }
 
-    public async Task<MovieModel> UpdateMovieTmdbRating(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
+    public async Task<Movie> UpdateMovieTmdbRating(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
     {
         this.LogUpdateMovieTmdbId(id, listId);
 
@@ -120,22 +116,20 @@ public sealed partial class MovieService(
 
         await this.dbContext.SaveChangesAsync(token);
 
-        return movie.ToMovieModel(this.posterUrlProvider);
+        return movie;
     }
 
-    public async Task<BinaryContent> GetMoviePoster(Id<CineasteList> listId, Id<Movie> movieId, CancellationToken token)
+    public async Task<MoviePoster> GetMoviePoster(Id<CineasteList> listId, Id<Movie> movieId, CancellationToken token)
     {
         this.LogGetMoviePoster(movieId, listId);
 
         var list = await this.listProvider.FindList(listId, token);
         var movie = await this.FindMovie(list, movieId, token);
 
-        var poster = await this.dbContext.MoviePosters
+        return await this.dbContext.MoviePosters
             .Where(poster => poster.Movie == movie)
             .FirstOrDefaultAsync(token)
             ?? throw new MoviePosterNotFoundException(movieId);
-
-        return poster.ToPosterModel();
     }
 
     public Task<PosterHash> SetMoviePoster(

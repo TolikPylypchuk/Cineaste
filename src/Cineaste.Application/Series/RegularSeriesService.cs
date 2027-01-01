@@ -4,7 +4,6 @@ public sealed partial class RegularSeriesService(
     CineasteDbContext dbContext,
     ListProvider listProvider,
     IPosterProvider posterProvider,
-    IPosterUrlProvider posterUrlProvider,
     IImdbRatingUpdater imdbRatingUpdater,
     ITmdbRatingUpdater tmdbRatingUpdater,
     ILogger<RegularSeriesService> logger)
@@ -12,22 +11,19 @@ public sealed partial class RegularSeriesService(
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly ListProvider listProvider = listProvider;
     private readonly IPosterProvider posterProvider = posterProvider;
-    private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
     private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
     private readonly ITmdbRatingUpdater tmdbRatingUpdater = tmdbRatingUpdater;
 
-    public async Task<RegularSeriesModel> GetRegularSeries(
+    public async Task<RegularSeries> GetRegularSeries(
         Id<CineasteList> listId, Id<RegularSeries> id, CancellationToken token)
     {
         this.LogGetRegularSeries(id, listId);
 
         var list = await this.listProvider.FindList(listId, token);
-        var regularSeries = await this.FindRegularSeries(list, id, token);
-
-        return regularSeries.ToRegularSeriesModel(this.posterUrlProvider);
+        return await this.FindRegularSeries(list, id, token);
     }
 
-    public async Task<RegularSeriesModel> AddRegularSeries(
+    public async Task<RegularSeries> AddRegularSeries(
         Id<CineasteList> listId,
         Validated<RegularSeriesRequest> request,
         CancellationToken token)
@@ -55,10 +51,10 @@ public sealed partial class RegularSeriesService(
         dbContext.RegularSeries.Add(regularSeries);
         await dbContext.SaveChangesAsync(token);
 
-        return regularSeries.ToRegularSeriesModel(this.posterUrlProvider);
+        return regularSeries;
     }
 
-    public async Task<RegularSeriesModel> UpdateRegularSeries(
+    public async Task<RegularSeries> UpdateRegularSeries(
         Id<CineasteList> listId,
         Id<RegularSeries> id,
         Validated<RegularSeriesRequest> request,
@@ -87,7 +83,7 @@ public sealed partial class RegularSeriesService(
 
         await dbContext.SaveChangesAsync(token);
 
-        return regularSeries.ToRegularSeriesModel(this.posterUrlProvider);
+        return regularSeries;
     }
 
     public async Task RemoveRegularSeries(Id<CineasteList> listId, Id<RegularSeries> id, CancellationToken token)
@@ -110,7 +106,7 @@ public sealed partial class RegularSeriesService(
         await this.dbContext.SaveChangesAsync(token);
     }
 
-    public async Task<LimitedSeriesModel> ConvertToLimitedSeries(
+    public async Task<LimitedSeries> ConvertToLimitedSeries(
         Id<CineasteList> listId,
         Id<RegularSeries> id,
         CancellationToken token)
@@ -166,10 +162,10 @@ public sealed partial class RegularSeriesService(
 
         await this.dbContext.SaveChangesAsync(token);
 
-        return limitedSeries.ToLimitedSeriesModel(this.posterUrlProvider);
+        return limitedSeries;
     }
 
-    public async Task<RegularSeriesModel> UpdateRegularSeriesTmdbRating(
+    public async Task<RegularSeries> UpdateRegularSeriesTmdbRating(
         Id<CineasteList> listId, Id<RegularSeries> id, CancellationToken token)
     {
         this.LogUpdateRegularSeriesTmdbId(id, listId);
@@ -181,10 +177,10 @@ public sealed partial class RegularSeriesService(
 
         await this.dbContext.SaveChangesAsync(token);
 
-        return regularSeries.ToRegularSeriesModel(this.posterUrlProvider);
+        return regularSeries;
     }
 
-    public async Task<BinaryContent> GetRegularSeriesPoster(
+    public async Task<RegularSeriesPoster> GetRegularSeriesPoster(
         Id<CineasteList> listId,
         Id<RegularSeries> regularSeriesId,
         CancellationToken token)
@@ -194,12 +190,10 @@ public sealed partial class RegularSeriesService(
         var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
 
-        var poster = await this.dbContext.RegularSeriesPosters
+        return await this.dbContext.RegularSeriesPosters
             .Where(poster => poster.RegularSeries == regularSeries)
             .FirstOrDefaultAsync(token)
             ?? throw new RegularSeriesPosterNotFoundException(regularSeriesId);
-
-        return poster.ToPosterModel();
     }
 
     public async Task<PosterHash> SetRegularSeriesPoster(
@@ -238,7 +232,7 @@ public sealed partial class RegularSeriesService(
         await this.dbContext.SaveChangesAsync(token);
     }
 
-    public async Task<BinaryContent> GetSeasonPoster(
+    public async Task<SeasonPoster> GetSeasonPoster(
         Id<CineasteList> listId,
         Id<RegularSeries> regularSeriesId,
         Id<SeasonPart> partId,
@@ -250,12 +244,10 @@ public sealed partial class RegularSeriesService(
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
         var part = this.FindSeasonPart(regularSeries, partId);
 
-        var poster = await this.dbContext.SeasonPosters
+        return await this.dbContext.SeasonPosters
             .Where(poster => poster.SeasonPart == part)
             .FirstOrDefaultAsync(token)
             ?? throw new SeasonPosterNotFoundException(partId);
-
-        return poster.ToPosterModel();
     }
 
     public async Task<PosterHash> SetSeasonPoster(
@@ -300,7 +292,7 @@ public sealed partial class RegularSeriesService(
         await this.dbContext.SaveChangesAsync(token);
     }
 
-    public async Task<BinaryContent> GetSpecialEpisodePoster(
+    public async Task<SpecialEpisodePoster> GetSpecialEpisodePoster(
         Id<CineasteList> listId,
         Id<RegularSeries> regularSeriesId,
         Id<SpecialEpisode> episodeId,
@@ -312,12 +304,10 @@ public sealed partial class RegularSeriesService(
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
         var episode = this.FindSpecialEpisode(regularSeries, episodeId);
 
-        var poster = await this.dbContext.SpecialEpisodePosters
+        return await this.dbContext.SpecialEpisodePosters
             .Where(poster => poster.SpecialEpisode == episode)
             .FirstOrDefaultAsync(token)
             ?? throw new SpecialEpisodePosterNotFoundException(episodeId);
-
-        return poster.ToPosterModel();
     }
 
     public async Task<PosterHash> SetSpecialEpisodePoster(

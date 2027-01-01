@@ -86,30 +86,41 @@ public static class MovieEndpoints
     public static async Task<Ok<MovieModel>> GetMovie(
         Guid id,
         MovieService movieService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(await movieService.GetMovie(principal.ListId, Id.For<Movie>(id), token));
+        CancellationToken token)
+    {
+        var movie = await movieService.GetMovie(principal.ListId, Id.For<Movie>(id), token);
+        return TypedResults.Ok(movie.ToMovieModel(posterUrlProvider));
+    }
 
     public static async Task<Created<MovieModel>> AddMovie(
         MovieRequest request,
         MovieService movieService,
+        IPosterUrlProvider posterUrlProvider,
         LinkGenerator linkGenerator,
         HttpContext httpContext,
         CancellationToken token)
     {
         var movie = await movieService.AddMovie(httpContext.User.ListId, request.Validated(), token);
+
         var uri = linkGenerator.GetUriByName(httpContext, nameof(GetMovie), new { id = movie.Id });
-        return TypedResults.Created(uri, movie);
+        var movieModel = movie.ToMovieModel(posterUrlProvider);
+
+        return TypedResults.Created(uri, movieModel);
     }
 
     public static async Task<Ok<MovieModel>> UpdateMovie(
         Guid id,
         MovieRequest request,
         MovieService movieService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(await movieService.UpdateMovie(
-            principal.ListId, Id.For<Movie>(id), request.Validated(), token));
+        CancellationToken token)
+    {
+        var movie = await movieService.UpdateMovie(principal.ListId, Id.For<Movie>(id), request.Validated(), token);
+        return TypedResults.Ok(movie.ToMovieModel(posterUrlProvider));
+    }
 
     public static async Task<NoContent> RemoveMovie(
         Guid id,
@@ -124,9 +135,13 @@ public static class MovieEndpoints
     public static async Task<Ok<MovieModel>> UpdateMovieTmdbId(
         Guid id,
         MovieService movieService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(await movieService.UpdateMovieTmdbRating(principal.ListId, Id.For<Movie>(id), token));
+        CancellationToken token)
+    {
+        var movie = await movieService.UpdateMovieTmdbRating(principal.ListId, Id.For<Movie>(id), token);
+        return TypedResults.Ok(movie.ToMovieModel(posterUrlProvider));
+    }
 
     public static async Task<FileContentHttpResult> GetMoviePoster(
         Guid id,
@@ -135,7 +150,7 @@ public static class MovieEndpoints
         CancellationToken token)
     {
         var poster = await movieService.GetMoviePoster(principal.ListId, Id.For<Movie>(id), token);
-        return TypedResults.File(poster.Data, poster.Type);
+        return TypedResults.File(poster.Data, poster.ContentType);
     }
 
     public static async Task<Created> SetMoviePosterFromFile(

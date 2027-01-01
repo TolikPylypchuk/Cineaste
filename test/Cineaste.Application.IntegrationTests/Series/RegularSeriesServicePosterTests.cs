@@ -18,15 +18,17 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var regularSeries = await this.data.CreateRegularSeries(dbContext);
         var poster = await this.data.CreateRegularSeriesPoster(regularSeries, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var posterContent = await regularSeriesService.GetRegularSeriesPoster(
+        var actualPoster = await regularSeriesService.GetRegularSeriesPoster(
             this.data.ListId, regularSeries.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        Assert.Equal(poster.Data, posterContent.Data);
-        Assert.Equal(poster.ContentType, posterContent.Type);
+        Assert.Equal(poster.Data, actualPoster.Data);
+        Assert.Equal(poster.ContentType, actualPoster.ContentType);
     }
 
     [Fact(DisplayName = "GetRegularSeriesPoster should throw if series isn't found")]
@@ -39,7 +41,9 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var dummyId = Id.Create<RegularSeries>();
 
-        // Assert
+        dbContext.ChangeTracker.Clear();
+
+        // Act + Assert
 
         var exception = await Assert.ThrowsAsync<RegularSeriesNotFoundException>(() =>
             regularSeriesService.GetRegularSeriesPoster(
@@ -58,7 +62,9 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var series = await this.data.CreateRegularSeries(dbContext);
 
-        // Assert
+        dbContext.ChangeTracker.Clear();
+
+        // Act + Assert
 
         var exception = await Assert.ThrowsAsync<RegularSeriesPosterNotFoundException>(() =>
             regularSeriesService.GetRegularSeriesPoster(
@@ -79,15 +85,17 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var part = series.Seasons.First().Parts.First();
         var poster = await this.data.CreateSeasonPoster(part, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var posterContent = await regularSeriesService.GetSeasonPoster(
+        var actualPoster = await regularSeriesService.GetSeasonPoster(
             this.data.ListId, series.Id, part.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        Assert.Equal(poster.Data, posterContent.Data);
-        Assert.Equal(poster.ContentType, posterContent.Type);
+        Assert.Equal(poster.Data, actualPoster.Data);
+        Assert.Equal(poster.ContentType, actualPoster.ContentType);
     }
 
     [Fact(DisplayName = "GetSeasonPoster should throw if series isn't found")]
@@ -100,6 +108,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var dummyRegularSeriesId = Id.Create<RegularSeries>();
         var dummyPartId = Id.Create<SeasonPart>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -121,6 +131,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var series = await this.data.CreateRegularSeries(dbContext);
         var dummyId = Id.Create<SeasonPart>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<SeasonPartNotFoundException>(() =>
@@ -140,6 +152,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var series = await this.data.CreateRegularSeries(dbContext);
         var part = series.Seasons.First().Parts.First();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -162,15 +176,17 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var episode = regularSeries.SpecialEpisodes.First();
         var poster = await this.data.CreateSpecialEpisodePoster(episode, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var posterContent = await regularSeriesService.GetSpecialEpisodePoster(
+        var actualPoster = await regularSeriesService.GetSpecialEpisodePoster(
             this.data.ListId, regularSeries.Id, episode.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        Assert.Equal(poster.Data, posterContent.Data);
-        Assert.Equal(poster.ContentType, posterContent.Type);
+        Assert.Equal(poster.Data, actualPoster.Data);
+        Assert.Equal(poster.ContentType, actualPoster.ContentType);
     }
 
     [Fact(DisplayName = "GetSpecialEpisodePoster should throw if series isn't found")]
@@ -183,6 +199,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var dummyRegularSeriesId = Id.Create<RegularSeries>();
         var dummyEpisodeId = Id.Create<SpecialEpisode>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -204,6 +222,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var series = await this.data.CreateRegularSeries(dbContext);
         var dummyId = Id.Create<SpecialEpisode>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<SpecialEpisodeNotFoundException>(() =>
@@ -223,6 +243,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var series = await this.data.CreateRegularSeries(dbContext);
         var episode = series.SpecialEpisodes.First();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -246,6 +268,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var posterData = this.data.CreatePosterContent();
         var posterContent = await posterData.ReadDataAsync(TestContext.Current.CancellationToken);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -276,6 +300,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var dummyId = Id.Create<RegularSeries>();
         var posterData = this.data.CreatePosterContent();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<RegularSeriesNotFoundException>(() =>
@@ -304,6 +330,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         this.data.PosterProvider
             .FetchPoster(request, TestContext.Current.CancellationToken)
             .Returns(Task.FromResult(posterData));
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -336,6 +364,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var request = this.data.CreatePosterUrlRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<RegularSeriesNotFoundException>(() =>
@@ -363,6 +393,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var posterData = this.data.CreatePosterContent();
         var posterContent = await posterData.ReadDataAsync(TestContext.Current.CancellationToken);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -394,6 +426,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var dummyPartId = Id.Create<SeasonPart>();
         var posterData = this.data.CreatePosterContent();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<RegularSeriesNotFoundException>(() =>
@@ -418,6 +452,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var series = await this.data.CreateRegularSeries(dbContext);
         var dummyPartId = Id.Create<SeasonPart>();
         var posterData = this.data.CreatePosterContent();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -448,6 +484,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         this.data.PosterProvider
             .FetchPoster(request, TestContext.Current.CancellationToken)
             .Returns(Task.FromResult(posterData));
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -481,6 +519,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var request = this.data.CreatePosterUrlRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<RegularSeriesNotFoundException>(() =>
@@ -507,6 +547,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var posterData = this.data.CreatePosterContent();
 
         var request = this.data.CreatePosterUrlRequest();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -535,6 +577,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var posterData = this.data.CreatePosterContent();
         var posterContent = await posterData.ReadDataAsync(TestContext.Current.CancellationToken);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -566,6 +610,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var dummyEpisodeId = Id.Create<SpecialEpisode>();
         var posterData = this.data.CreatePosterContent();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<RegularSeriesNotFoundException>(() =>
@@ -590,6 +636,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var regularSeries = await this.data.CreateRegularSeries(dbContext);
         var dummyEpisodeId = Id.Create<SpecialEpisode>();
         var posterData = this.data.CreatePosterContent();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -620,6 +668,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         this.data.PosterProvider
             .FetchPoster(request, TestContext.Current.CancellationToken)
             .Returns(Task.FromResult(posterData));
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -653,6 +703,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var request = this.data.CreatePosterUrlRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<RegularSeriesNotFoundException>(() =>
@@ -684,6 +736,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var request = this.data.CreatePosterUrlRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<SpecialEpisodeNotFoundException>(() =>
@@ -708,6 +762,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var regularSeries = await this.data.CreateRegularSeries(dbContext);
         var poster = await this.data.CreateRegularSeriesPoster(regularSeries, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
         await regularSeriesService.RemoveRegularSeriesPoster(
@@ -728,6 +784,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var series = await this.data.CreateRegularSeries(dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Record.ExceptionAsync(() =>
@@ -746,6 +804,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var regularSeriesService = this.CreateRegularSeriesService(dbContext);
 
         var dummyId = Id.Create<RegularSeries>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -768,6 +828,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var part = regularSeries.Seasons.First().Parts.First();
         var poster = await this.data.CreateSeasonPoster(part, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
         await regularSeriesService.RemoveSeasonPoster(
@@ -789,6 +851,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var regularSeries = await this.data.CreateRegularSeries(dbContext);
         var part = regularSeries.Seasons.First().Parts.First();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Record.ExceptionAsync(() => regularSeriesService.RemoveSeasonPoster(
@@ -807,6 +871,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var dummyRegularSeriesId = Id.Create<RegularSeries>();
         var dummyPartId = Id.Create<SeasonPart>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -827,6 +893,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var regularSeries = await this.data.CreateRegularSeries(dbContext);
         var dummyPartId = Id.Create<SeasonPart>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -849,6 +917,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var episode = regularSeries.SpecialEpisodes.First();
         var poster = await this.data.CreateSpecialEpisodePoster(episode, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
         await regularSeriesService.RemoveSpecialEpisodePoster(
@@ -870,6 +940,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var regularSeries = await this.data.CreateRegularSeries(dbContext);
         var episode = regularSeries.SpecialEpisodes.First();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Record.ExceptionAsync(() => regularSeriesService.RemoveSpecialEpisodePoster(
@@ -888,6 +960,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var dummyRegularSeriesId = Id.Create<RegularSeries>();
         var dummyEpisodeId = Id.Create<SpecialEpisode>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -909,6 +983,8 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var regularSeries = await this.data.CreateRegularSeries(dbContext);
         var dummyEpisodeId = Id.Create<SpecialEpisode>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<SpecialEpisodeNotFoundException>(() =>
@@ -923,7 +999,6 @@ public sealed class RegularSeriesServicePosterTests(DbFixture dbFixture, ITestOu
             dbContext,
             new ListProvider(dbContext),
             this.data.PosterProvider,
-            this.data.PosterUrlProvider,
             this.data.ImdbRatingUpdater,
             this.data.TmdbRatingUpdater,
             this.logger);

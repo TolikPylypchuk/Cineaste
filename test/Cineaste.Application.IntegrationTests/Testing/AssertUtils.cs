@@ -2,6 +2,10 @@ namespace Cineaste.Application.Testing;
 
 public static class AssertUtils
 {
+    public static void AssertTitles<TEntity>(TitledEntity<TEntity> expectedEntity, TitledEntity<TEntity> actualEntity)
+        where TEntity : TitledEntity<TEntity> =>
+        AssertTitles(expectedEntity.AllTitles, actualEntity.AllTitles);
+
     public static void AssertTitles<TEntity>(TitledEntity<TEntity> entity, ITitledModel model)
         where TEntity : TitledEntity<TEntity>
     {

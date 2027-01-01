@@ -18,21 +18,25 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var movie = await this.data.CreateMovie(dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await movieService.GetMovie(this.data.ListId, movie.Id, TestContext.Current.CancellationToken);
+        var actualMovie = await movieService.GetMovie(
+            this.data.ListId, movie.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(movie, model);
+        AssertTitles(movie, actualMovie);
 
-        Assert.Equal(movie.Id.Value, model.Id);
-        Assert.Equal(movie.Year, model.Year);
-        Assert.Equal(movie.IsWatched, model.IsWatched);
-        Assert.Equal(movie.IsReleased, model.IsReleased);
-        Assert.Equal(movie.Kind.Id.Value, model.Kind.Id);
-        Assert.Equal(movie.ImdbId?.Value, model.ImdbId);
-        Assert.Equal(movie.RottenTomatoesId?.Value, model.RottenTomatoesId);
+        Assert.Equal(movie.Id, actualMovie.Id);
+        Assert.Equal(movie.Year, actualMovie.Year);
+        Assert.Equal(movie.IsWatched, actualMovie.IsWatched);
+        Assert.Equal(movie.IsReleased, actualMovie.IsReleased);
+        Assert.Equal(movie.Kind.Id, actualMovie.Kind.Id);
+        Assert.Equal(movie.ImdbId, actualMovie.ImdbId);
+        Assert.Equal(movie.TmdbId, actualMovie.TmdbId);
+        Assert.Equal(movie.RottenTomatoesId, actualMovie.RottenTomatoesId);
     }
 
     [Fact(DisplayName = "GetMovie should throw if movie isn't found")]
@@ -44,6 +48,8 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         var movieService = this.CreateMovieService(dbContext);
 
         var dummyId = Id.Create<Movie>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -63,29 +69,24 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var request = this.CreateMovieRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await movieService.AddMovie(
+        var actualMovie = await movieService.AddMovie(
             this.data.ListId, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
-        var movie = await dbContext.Movies.FindAsync([Id.For<Movie>(model.Id)], TestContext.Current.CancellationToken);
+        var movie = await dbContext.Movies.FindAsync([actualMovie.Id], TestContext.Current.CancellationToken);
 
         Assert.NotNull(movie);
 
-        AssertTitles(request, movie);
-
-        Assert.Equal(request.Year, movie.Year);
-        Assert.Equal(request.IsWatched, movie.IsWatched);
-        Assert.Equal(request.IsReleased, movie.IsReleased);
-        Assert.Equal(request.KindId, movie.Kind.Id.Value);
-        Assert.Equal(request.ImdbId, movie.ImdbId?.Value);
-        Assert.Equal(request.RottenTomatoesId, movie.RottenTomatoesId?.Value);
+        this.AssertMovieRequest(request, movie);
     }
 
-    [Fact(DisplayName = "AddMovie should return a correct model")]
-    public async Task AddMovieShouldReturnCorrectModel()
+    [Fact(DisplayName = "AddMovie should return a correct movie")]
+    public async Task AddMovieShouldReturnCorrectMovie()
     {
         // Arrange
 
@@ -94,21 +95,16 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var request = this.CreateMovieRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await movieService.AddMovie(
+        var actualMovei = await movieService.AddMovie(
             this.data.ListId, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(request, model);
-
-        Assert.Equal(request.Year, model.Year);
-        Assert.Equal(request.IsWatched, model.IsWatched);
-        Assert.Equal(request.IsReleased, model.IsReleased);
-        Assert.Equal(request.KindId, model.Kind.Id);
-        Assert.Equal(request.ImdbId, model.ImdbId);
-        Assert.Equal(request.RottenTomatoesId, model.RottenTomatoesId);
+        this.AssertMovieRequest(request, actualMovei);
     }
 
     [Fact(DisplayName = "AddMovie should throw if the kind is not found")]
@@ -121,6 +117,8 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var dummyKindId = Id.Create<MovieKind>();
         var request = this.CreateMovieRequest() with { KindId = dummyKindId.Value };
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -142,30 +140,24 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var request = this.CreateMovieRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await movieService.UpdateMovie(
+        var actualMovie = await movieService.UpdateMovie(
             this.data.ListId, movie.Id, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
-        var dbMovie = await dbContext.Movies.FindAsync(
-            [Id.For<Movie>(model.Id)], TestContext.Current.CancellationToken);
+        var dbMovie = await dbContext.Movies.FindAsync([actualMovie.Id], TestContext.Current.CancellationToken);
 
         Assert.NotNull(dbMovie);
 
-        AssertTitles(request, dbMovie);
-
-        Assert.Equal(request.Year, dbMovie.Year);
-        Assert.Equal(request.IsWatched, dbMovie.IsWatched);
-        Assert.Equal(request.IsReleased, dbMovie.IsReleased);
-        Assert.Equal(request.KindId, dbMovie.Kind.Id.Value);
-        Assert.Equal(request.ImdbId, dbMovie.ImdbId?.Value);
-        Assert.Equal(request.RottenTomatoesId, dbMovie.RottenTomatoesId?.Value);
+        this.AssertMovieRequest(request, dbMovie);
     }
 
-    [Fact(DisplayName = "UpdateMovie should return a correct model")]
-    public async Task UpdateMovieShouldReturnCorrectModel()
+    [Fact(DisplayName = "UpdateMovie should return a correct movie")]
+    public async Task UpdateMovieShouldReturnCorrectMovie()
     {
         // Arrange
 
@@ -176,21 +168,16 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var request = this.CreateMovieRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await movieService.UpdateMovie(
+        var actualMovie = await movieService.UpdateMovie(
             this.data.ListId, movie.Id, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(request, model);
-
-        Assert.Equal(request.Year, model.Year);
-        Assert.Equal(request.IsWatched, model.IsWatched);
-        Assert.Equal(request.IsReleased, model.IsReleased);
-        Assert.Equal(request.KindId, model.Kind.Id);
-        Assert.Equal(request.ImdbId, model.ImdbId);
-        Assert.Equal(request.RottenTomatoesId, model.RottenTomatoesId);
+        this.AssertMovieRequest(request, actualMovie);
     }
 
     [Fact(DisplayName = "UpdateMovie should throw if not found")]
@@ -206,10 +193,13 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         var request = this.CreateMovieRequest();
         var dummyId = Id.Create<Movie>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<MovieNotFoundException>(() =>
-            movieService.UpdateMovie(this.data.ListId, dummyId, request.Validated(), TestContext.Current.CancellationToken));
+            movieService.UpdateMovie(
+                this.data.ListId, dummyId, request.Validated(), TestContext.Current.CancellationToken));
 
         Assert.Equal(dummyId, exception.MovieId);
     }
@@ -223,6 +213,8 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         var movieService = this.CreateMovieService(dbContext);
 
         var movie = await this.data.CreateMovie(dbContext);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -243,6 +235,8 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
 
         var dummyId = Id.Create<Movie>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<MovieNotFoundException>(() =>
@@ -251,12 +245,24 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
         Assert.Equal(dummyId, exception.MovieId);
     }
 
+    private void AssertMovieRequest(MovieRequest request, Movie movie)
+    {
+        AssertTitles(request, movie);
+
+        Assert.Equal(request.Year, movie.Year);
+        Assert.Equal(request.IsWatched, movie.IsWatched);
+        Assert.Equal(request.IsReleased, movie.IsReleased);
+        Assert.Equal(request.KindId, movie.Kind.Id.Value);
+        Assert.Equal(request.ImdbId, movie.ImdbId?.Value);
+        Assert.Equal(request.TmdbId, movie.TmdbId?.Value);
+        Assert.Equal(request.RottenTomatoesId, movie.RottenTomatoesId?.Value);
+    }
+
     private MovieService CreateMovieService(CineasteDbContext dbContext) =>
         new(
             dbContext,
             new ListProvider(dbContext),
             this.data.PosterProvider,
-            this.data.PosterUrlProvider,
             this.data.ImdbRatingUpdater,
             this.data.TmdbRatingUpdater,
             this.logger);
@@ -270,7 +276,7 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
             true,
             this.data.MovieKindId.Value,
             "tt12345678",
-            null,
-            null,
+            123,
+            "m/movie",
             null);
 }

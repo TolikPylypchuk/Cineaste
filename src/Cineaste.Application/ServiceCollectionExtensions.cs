@@ -15,6 +15,7 @@ public static class ServiceCollectionExtensions
         public IServiceCollection AddApplicationServices(IConfiguration config) =>
             services.AddScoped<CultureProvider>()
                 .AddScoped<IDefaultListCreator, DefaultListCreator>()
+                .AddScoped<ListProvider>()
                 .AddScoped<ListService>()
                 .AddScoped<ListSettingsService>()
                 .AddScoped<MovieService>()

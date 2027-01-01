@@ -18,15 +18,17 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
         var franchise = await this.data.CreateFranchise(dbContext);
         var poster = await this.data.CreateFranchisePoster(franchise, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var posterContent = await franchiseService.GetFranchisePoster(
+        var actualPoster = await franchiseService.GetFranchisePoster(
             this.data.ListId, franchise.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        Assert.Equal(poster.Data, posterContent.Data);
-        Assert.Equal(poster.ContentType, posterContent.Type);
+        Assert.Equal(poster.Data, actualPoster.Data);
+        Assert.Equal(poster.ContentType, actualPoster.ContentType);
     }
 
     [Fact(DisplayName = "GetFranchisePoster should throw if franchise isn't found")]
@@ -38,6 +40,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
         var franchiseService = this.CreateFranchiseService(dbContext);
 
         var dummyId = Id.Create<Franchise>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -56,6 +60,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
         var franchiseService = this.CreateFranchiseService(dbContext);
 
         var franchise = await this.data.CreateFranchise(dbContext);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -78,6 +84,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
 
         var posterData = this.data.CreatePosterContent();
         var posterContent = await posterData.ReadDataAsync(TestContext.Current.CancellationToken);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -108,6 +116,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
         var dummyId = Id.Create<Franchise>();
         var posterData = this.data.CreatePosterContent();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<FranchiseNotFoundException>(() =>
@@ -136,6 +146,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
         this.data.PosterProvider
             .FetchPoster(request, TestContext.Current.CancellationToken)
             .Returns(Task.FromResult(posterData));
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -168,6 +180,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
 
         var request = this.data.CreatePosterUrlRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<FranchiseNotFoundException>(() =>
@@ -191,6 +205,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
         var franchise = await this.data.CreateFranchise(dbContext);
         var poster = await this.data.CreateFranchisePoster(franchise, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
         await franchiseService.RemoveFranchisePoster(this.data.ListId, franchise.Id, TestContext.Current.CancellationToken);
@@ -210,6 +226,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
 
         var franchise = await this.data.CreateFranchise(dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Record.ExceptionAsync(() =>
@@ -228,6 +246,8 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
 
         var dummyId = Id.Create<Franchise>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<FranchiseNotFoundException>(() =>
@@ -237,5 +257,5 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
     }
 
     private FranchiseService CreateFranchiseService(CineasteDbContext dbContext) =>
-        new(dbContext, new ListProvider(dbContext), this.data.PosterProvider, this.data.PosterUrlProvider, this.logger);
+        new(dbContext, new ListProvider(dbContext), this.data.PosterProvider, this.logger);
 }

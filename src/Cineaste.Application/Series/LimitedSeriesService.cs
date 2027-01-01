@@ -4,7 +4,6 @@ public sealed partial class LimitedSeriesService(
     CineasteDbContext dbContext,
     ListProvider listProvider,
     IPosterProvider posterProvider,
-    IPosterUrlProvider posterUrlProvider,
     IImdbRatingUpdater imdbRatingUpdater,
     ITmdbRatingUpdater tmdbRatingUpdater,
     ILogger<LimitedSeriesService> logger)
@@ -12,22 +11,19 @@ public sealed partial class LimitedSeriesService(
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly ListProvider listProvider = listProvider;
     private readonly IPosterProvider posterProvider = posterProvider;
-    private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
     private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
     private readonly ITmdbRatingUpdater tmdbRatingUpdater = tmdbRatingUpdater;
 
-    public async Task<LimitedSeriesModel> GetLimitedSeries(
+    public async Task<LimitedSeries> GetLimitedSeries(
         Id<CineasteList> listId, Id<LimitedSeries> id, CancellationToken token)
     {
         this.LogGetLimitedSeries(id, listId);
 
         var list = await this.listProvider.FindList(listId, token);
-        var limitedSeries = await this.FindLimitedSeries(list, id, token);
-
-        return limitedSeries.ToLimitedSeriesModel(this.posterUrlProvider);
+        return await this.FindLimitedSeries(list, id, token);
     }
 
-    public async Task<LimitedSeriesModel> AddLimitedSeries(
+    public async Task<LimitedSeries> AddLimitedSeries(
         Id<CineasteList> listId,
         Validated<LimitedSeriesRequest> request,
         CancellationToken token)
@@ -55,10 +51,10 @@ public sealed partial class LimitedSeriesService(
         this.dbContext.LimitedSeries.Add(limitedSeries);
         await this.dbContext.SaveChangesAsync(token);
 
-        return limitedSeries.ToLimitedSeriesModel(this.posterUrlProvider);
+        return limitedSeries;
     }
 
-    public async Task<LimitedSeriesModel> UpdateLimitedSeries(
+    public async Task<LimitedSeries> UpdateLimitedSeries(
         Id<CineasteList> listId,
         Id<LimitedSeries> id,
         Validated<LimitedSeriesRequest> request,
@@ -87,7 +83,7 @@ public sealed partial class LimitedSeriesService(
 
         await this.dbContext.SaveChangesAsync(token);
 
-        return limitedSeries.ToLimitedSeriesModel(this.posterUrlProvider);
+        return limitedSeries;
     }
 
     public async Task RemoveLimitedSeries(Id<CineasteList> listId, Id<LimitedSeries> id, CancellationToken token)
@@ -111,7 +107,7 @@ public sealed partial class LimitedSeriesService(
         await this.dbContext.SaveChangesAsync(token);
     }
 
-    public async Task<RegularSeriesModel> ConvertToRegularSeries(
+    public async Task<RegularSeries> ConvertToRegularSeries(
         Id<CineasteList> listId,
         Id<LimitedSeries> id,
         CancellationToken token)
@@ -175,10 +171,10 @@ public sealed partial class LimitedSeriesService(
 
         await this.dbContext.SaveChangesAsync(token);
 
-        return regularSeries.ToRegularSeriesModel(this.posterUrlProvider);
+        return regularSeries;
     }
 
-    public async Task<LimitedSeriesModel> UpdateRegularSeriesTmdbRating(
+    public async Task<LimitedSeries> UpdateLimitedSeriesTmdbRating(
         Id<CineasteList> listId, Id<LimitedSeries> id, CancellationToken token)
     {
         this.LogUpdateLimitedSeriesTmdbId(id, listId);
@@ -190,10 +186,10 @@ public sealed partial class LimitedSeriesService(
 
         await this.dbContext.SaveChangesAsync(token);
 
-        return limitedSeries.ToLimitedSeriesModel(this.posterUrlProvider);
+        return limitedSeries;
     }
 
-    public async Task<BinaryContent> GetLimitedSeriesPoster(
+    public async Task<LimitedSeriesPoster> GetLimitedSeriesPoster(
         Id<CineasteList> listId, Id<LimitedSeries> limitedSeriesId, CancellationToken token)
     {
         this.LogGetLimitedSeriesPoster(limitedSeriesId, listId);
@@ -201,12 +197,10 @@ public sealed partial class LimitedSeriesService(
         var list = await this.listProvider.FindList(listId, token);
         var limitedSeries = await this.FindLimitedSeries(list, limitedSeriesId, token);
 
-        var poster = await this.dbContext.LimitedSeriesPosters
+        return await this.dbContext.LimitedSeriesPosters
             .Where(poster => poster.LimitedSeries == limitedSeries)
             .FirstOrDefaultAsync(token)
             ?? throw new LimitedSeriesPosterNotFoundException(limitedSeriesId);
-
-        return poster.ToPosterModel();
     }
 
     public Task<PosterHash> SetLimitedSeriesPoster(

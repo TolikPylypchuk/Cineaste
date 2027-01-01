@@ -92,14 +92,20 @@ public static class LimitedSeriesEndpoints
     public static async Task<Ok<LimitedSeriesModel>> GetLimitedSeries(
         Guid id,
         LimitedSeriesService limitedSeriesService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(
-            await limitedSeriesService.GetLimitedSeries(principal.ListId, Id.For<LimitedSeries>(id), token));
+        CancellationToken token)
+    {
+        var limitedSeries = await limitedSeriesService.GetLimitedSeries(
+            principal.ListId, Id.For<LimitedSeries>(id), token);
+
+        return TypedResults.Ok(limitedSeries.ToLimitedSeriesModel(posterUrlProvider));
+    }
 
     public static async Task<Created<LimitedSeriesModel>> AddLimitedSeries(
         LimitedSeriesRequest request,
         LimitedSeriesService limitedSeriesService,
+        IPosterUrlProvider posterUrlProvider,
         LinkGenerator linkGenerator,
         HttpContext httpContext,
         CancellationToken token)
@@ -108,17 +114,24 @@ public static class LimitedSeriesEndpoints
             httpContext.User.ListId, request.Validated(), token);
 
         var uri = linkGenerator.GetUriByName(httpContext, nameof(GetLimitedSeries), new { id = limitedSeries.Id });
-        return TypedResults.Created(uri, limitedSeries);
+        var limitedSeriesModel = limitedSeries.ToLimitedSeriesModel(posterUrlProvider);
+
+        return TypedResults.Created(uri, limitedSeriesModel);
     }
 
     public static async Task<Ok<LimitedSeriesModel>> UpdateLimitedSeries(
         Guid id,
         LimitedSeriesRequest request,
         LimitedSeriesService limitedSeriesService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(await limitedSeriesService.UpdateLimitedSeries(
-            principal.ListId, Id.For<LimitedSeries>(id), request.Validated(), token));
+        CancellationToken token)
+    {
+        var limitedSeries = await limitedSeriesService.UpdateLimitedSeries(
+            principal.ListId, Id.For<LimitedSeries>(id), request.Validated(), token);
+
+        return TypedResults.Ok(limitedSeries.ToLimitedSeriesModel(posterUrlProvider));
+    }
 
     public static async Task<NoContent> RemoveLimitedSeries(
         Guid id,
@@ -133,18 +146,28 @@ public static class LimitedSeriesEndpoints
     public static async Task<Ok<RegularSeriesModel>> ConvertToRegularSeries(
         Guid id,
         LimitedSeriesService limitedSeriesService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(
-            await limitedSeriesService.ConvertToRegularSeries(principal.ListId, Id.For<LimitedSeries>(id), token));
+        CancellationToken token)
+    {
+        var regularSeries = await limitedSeriesService.ConvertToRegularSeries(
+            principal.ListId, Id.For<LimitedSeries>(id), token);
+
+        return TypedResults.Ok(regularSeries.ToRegularSeriesModel(posterUrlProvider));
+    }
 
     public static async Task<Ok<LimitedSeriesModel>> UpdateLimitedSeriesTmdbId(
         Guid id,
         LimitedSeriesService limitedSeriesService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(await limitedSeriesService.UpdateRegularSeriesTmdbRating(
-            principal.ListId, Id.For<LimitedSeries>(id), token));
+        CancellationToken token)
+    {
+        var limitedSeries = await limitedSeriesService.UpdateLimitedSeriesTmdbRating(
+            principal.ListId, Id.For<LimitedSeries>(id), token);
+
+        return TypedResults.Ok(limitedSeries.ToLimitedSeriesModel(posterUrlProvider));
+    }
 
     public static async Task<FileContentHttpResult> GetLimitedSeriesPoster(
         Guid id,
@@ -154,7 +177,7 @@ public static class LimitedSeriesEndpoints
     {
         var poster = await limitedSeriesService.GetLimitedSeriesPoster(
             principal.ListId, Id.For<LimitedSeries>(id), token);
-        return TypedResults.File(poster.Data, poster.Type);
+        return TypedResults.File(poster.Data, poster.ContentType);
     }
 
     public static async Task<Created> SetLimitedSeriesPosterFromFile(

@@ -20,15 +20,17 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
         var poster = await this.data.CreateLimitedSeriesPoster(limitedSeries, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var posterContent = await limitedSeriesService.GetLimitedSeriesPoster(
+        var actualPoster = await limitedSeriesService.GetLimitedSeriesPoster(
             this.data.ListId, limitedSeries.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        Assert.Equal(poster.Data, posterContent.Data);
-        Assert.Equal(poster.ContentType, posterContent.Type);
+        Assert.Equal(poster.Data, actualPoster.Data);
+        Assert.Equal(poster.ContentType, actualPoster.ContentType);
     }
 
     [Fact(DisplayName = "GetLimitedSeriesPoster should throw if limited series isn't found")]
@@ -40,6 +42,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var limitedSeriesService = this.CreateLimitedSeriesService(dbContext);
 
         var dummyId = Id.Create<LimitedSeries>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -59,6 +63,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var limitedSeriesService = this.CreateLimitedSeriesService(dbContext);
 
         var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -82,6 +88,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var posterData = this.data.CreatePosterContent();
         var posterContent = await posterData.ReadDataAsync(TestContext.Current.CancellationToken);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -112,6 +120,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var dummyId = Id.Create<LimitedSeries>();
         var posterData = this.data.CreatePosterContent();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<LimitedSeriesNotFoundException>(() =>
@@ -140,6 +150,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         this.data.PosterProvider
             .FetchPoster(request, TestContext.Current.CancellationToken)
             .Returns(Task.FromResult(posterData));
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -172,6 +184,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var request = this.data.CreatePosterUrlRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<LimitedSeriesNotFoundException>(() =>
@@ -196,6 +210,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
         var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
         var poster = await this.data.CreateLimitedSeriesPoster(limitedSeries, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
         await limitedSeriesService.RemoveLimitedSeriesPoster(
@@ -216,6 +232,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Record.ExceptionAsync(() =>
@@ -235,6 +253,8 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
 
         var dummyId = Id.Create<LimitedSeries>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<LimitedSeriesNotFoundException>(() =>
@@ -249,7 +269,6 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
             dbContext,
             new ListProvider(dbContext),
             this.data.PosterProvider,
-            this.data.PosterUrlProvider,
             this.data.ImdbRatingUpdater,
             this.data.TmdbRatingUpdater,
             this.logger);

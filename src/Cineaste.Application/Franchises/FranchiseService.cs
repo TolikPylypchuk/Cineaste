@@ -4,25 +4,21 @@ public sealed partial class FranchiseService(
     CineasteDbContext dbContext,
     ListProvider listProvider,
     IPosterProvider posterProvider,
-    IPosterUrlProvider posterUrlProvider,
     ILogger<FranchiseService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly ListProvider listProvider = listProvider;
     private readonly IPosterProvider posterProvider = posterProvider;
-    private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
 
-    public async Task<FranchiseModel> GetFranchise(Id<CineasteList> listId, Id<Franchise> id, CancellationToken token)
+    public async Task<Franchise> GetFranchise(Id<CineasteList> listId, Id<Franchise> id, CancellationToken token)
     {
         this.LogGetFranchise(id, listId);
 
         var list = await this.listProvider.FindList(listId, token);
-        var franchise = await this.FindFranchise(list, id, token);
-
-        return franchise.ToFranchiseModel(this.posterUrlProvider);
+        return await this.FindFranchise(list, id, token);
     }
 
-    public async Task<FranchiseModel> AddFranchise(
+    public async Task<Franchise> AddFranchise(
         Id<CineasteList> listId,
         Validated<FranchiseRequest> request,
         CancellationToken token)
@@ -46,10 +42,10 @@ public sealed partial class FranchiseService(
         this.dbContext.Franchises.Add(franchise);
         await this.dbContext.SaveChangesAsync(token);
 
-        return franchise.ToFranchiseModel(this.posterUrlProvider);
+        return franchise;
     }
 
-    public async Task<FranchiseModel> UpdateFranchise(
+    public async Task<Franchise> UpdateFranchise(
         Id<CineasteList> listId,
         Id<Franchise> id,
         Validated<FranchiseRequest> request,
@@ -72,7 +68,7 @@ public sealed partial class FranchiseService(
         this.dbContext.FranchiseItems.RemoveRange(result.RemovedItems);
         await this.dbContext.SaveChangesAsync(token);
 
-        return franchise.ToFranchiseModel(this.posterUrlProvider);
+        return franchise;
     }
 
     public async Task RemoveFranchise(Id<CineasteList> listId, Id<Franchise> id, CancellationToken token)
@@ -93,7 +89,7 @@ public sealed partial class FranchiseService(
         await this.dbContext.SaveChangesAsync(token);
     }
 
-    public async Task<BinaryContent> GetFranchisePoster(
+    public async Task<FranchisePoster> GetFranchisePoster(
         Id<CineasteList> listId,
         Id<Franchise> franchiseId,
         CancellationToken token)
@@ -103,12 +99,10 @@ public sealed partial class FranchiseService(
         var list = await this.listProvider.FindList(listId, token);
         var franchise = await this.FindFranchise(list, franchiseId, token);
 
-        var poster = await this.dbContext.FranchisePosters
+        return await this.dbContext.FranchisePosters
             .Where(poster => poster.Franchise == franchise)
             .FirstOrDefaultAsync(token)
             ?? throw new FranchisePosterNotFoundException(franchiseId);
-
-        return poster.ToPosterModel();
     }
 
     public async Task<PosterHash> SetFranchisePoster(

@@ -15,8 +15,6 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         var dbContext = this.data.CreateDbContext();
         var franchiseService = this.CreateFranchiseService(dbContext);
 
-        var list = await this.data.GetList(dbContext);
-
         var franchise = await this.data.CreateFranchise(dbContext);
 
         franchise.AttachMovie(await this.data.CreateMovie(dbContext), true);
@@ -24,50 +22,40 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
 
         await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await franchiseService.GetFranchise(
+        var actualFranchise = await franchiseService.GetFranchise(
             this.data.ListId, franchise.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(franchise, model);
+        AssertTitles(franchise, actualFranchise);
 
-        Assert.Equal(franchise.Id.Value, model.Id);
-        Assert.Equal(franchise.ShowTitles, model.ShowTitles);
-        Assert.Equal(franchise.IsLooselyConnected, model.IsLooselyConnected);
-        Assert.Equal(franchise.ContinueNumbering, model.ContinueNumbering);
+        Assert.Equal(franchise.Id, actualFranchise.Id);
+        Assert.Equal(franchise.ShowTitles, actualFranchise.ShowTitles);
+        Assert.Equal(franchise.IsLooselyConnected, actualFranchise.IsLooselyConnected);
+        Assert.Equal(franchise.ContinueNumbering, actualFranchise.ContinueNumbering);
+        Assert.Equal(franchise.TmdbId, actualFranchise.TmdbId);
 
-        Assert.Equal(franchise.Children.Count, model.Items.Count);
+        Assert.Equal(franchise.Children.Count, actualFranchise.Children.Count);
 
-        foreach (var (item, itemModel) in franchise.Children.OrderBy(item => item.SequenceNumber)
-            .Zip(model.Items.OrderBy(item => item.SequenceNumber)))
+        foreach (var (item, actualItem) in franchise.Children.OrderBy(item => item.SequenceNumber)
+            .Zip(actualFranchise.Children.OrderBy(item => item.SequenceNumber)))
         {
-            Assert.Equal(item.Title.Name, itemModel.Title);
+            Assert.Equal(item.SequenceNumber, actualItem.SequenceNumber);
+            Assert.Equal(item.DisplayNumber, actualItem.DisplayNumber);
 
-            Assert.Equal(
-                item.Select(
-                    movie => movie.Year,
-                    regularSeries => regularSeries.StartYear,
-                    limitedSeries => limitedSeries.Period.StartYear,
-                    franchise => franchise.StartYear ?? 0),
-                itemModel.StartYear);
+            Assert.Equal(item.Movie?.Id, actualItem.Movie?.Id);
+            Assert.Equal(item.RegularSeries?.Id, actualItem.RegularSeries?.Id);
+            Assert.Equal(item.LimitedSeries?.Id, actualItem.LimitedSeries?.Id);
+            Assert.Equal(item.Franchise?.Id, actualItem.Franchise?.Id);
 
-            Assert.Equal(
-                item.Select(
-                    movie => movie.Year,
-                    regularSeries => regularSeries.EndYear,
-                    limitedSeries => limitedSeries.Period.EndYear,
-                    franchise => franchise.EndYear ?? 0),
-                itemModel.EndYear);
+            AssertTitles(item.AllTitles, actualItem.AllTitles);
 
-            Assert.Equal(
-                item.Select(
-                    movie => FranchiseItemType.Movie,
-                    regularSeries => FranchiseItemType.RegularSeries,
-                    limitedSeries => FranchiseItemType.LimitedSeries,
-                    franchise => FranchiseItemType.Franchise),
-                itemModel.Type);
+            Assert.Equal(item.StartYear, actualItem.StartYear);
+            Assert.Equal(item.EndYear, actualItem.EndYear);
         }
     }
 
@@ -80,6 +68,8 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         var franchiseService = this.CreateFranchiseService(dbContext);
 
         var dummyId = Id.Create<Franchise>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -100,46 +90,25 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         var movie = await this.data.CreateMovie(dbContext);
         var request = this.CreateFranchiseRequest(movie.Id, movie.Kind.Id.Value, FranchiseKindSource.Movie);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await franchiseService.AddFranchise(
+        var actualFranchise = await franchiseService.AddFranchise(
             this.data.ListId, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
         var franchise = await dbContext.Franchises.FindAsync(
-            [Id.For<Franchise>(model.Id)], TestContext.Current.CancellationToken);
+            [actualFranchise.Id], TestContext.Current.CancellationToken);
 
         Assert.NotNull(franchise);
 
-        AssertTitles(request, franchise);
-
-        var actualKindId = franchise.KindSource == FranchiseKindSource.Movie
-            ? franchise.MovieKind.Id.Value
-            : franchise.SeriesKind.Id.Value;
-
-        Assert.Equal(request.KindId, actualKindId);
-        Assert.Equal(request.KindSource, franchise.KindSource);
-        Assert.Equal(request.ShowTitles, franchise.ShowTitles);
-        Assert.Equal(request.IsLooselyConnected, franchise.IsLooselyConnected);
-        Assert.Equal(request.ContinueNumbering, franchise.ContinueNumbering);
-
-        foreach (var (itemRequest, item) in request.Items.OrderBy(item => item.SequenceNumber)
-            .Zip(franchise.Children.OrderBy(item => item.SequenceNumber)))
-        {
-            Assert.Equal(itemRequest.SequenceNumber, item.SequenceNumber);
-            Assert.Equal(itemRequest.ShouldDisplayNumber, item.DisplayNumber is not null);
-
-            item.Do(
-                movie => Assert.Equal(FranchiseItemType.Movie, itemRequest.Type),
-                regularSeries => Assert.Equal(FranchiseItemType.RegularSeries, itemRequest.Type),
-                limitedSeries => Assert.Equal(FranchiseItemType.LimitedSeries, itemRequest.Type),
-                franchise => Assert.Equal(FranchiseItemType.Franchise, itemRequest.Type));
-        }
+        this.AssertFranchiseRequest(request, franchise);
     }
 
-    [Fact(DisplayName = "AddFranchise should return a correct model")]
-    public async Task AddFranchiseShouldReturnCorrectModel()
+    [Fact(DisplayName = "AddFranchise should return a correct franchise")]
+    public async Task AddFranchiseShouldReturnCorrectFranchise()
     {
         // Arrange
 
@@ -149,28 +118,16 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         var movie = await this.data.CreateMovie(dbContext);
         var request = this.CreateFranchiseRequest(movie.Id, movie.Kind.Id.Value, FranchiseKindSource.Movie);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await franchiseService.AddFranchise(
+        var franchise = await franchiseService.AddFranchise(
             this.data.ListId, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(request, model);
-
-        Assert.Equal(request.KindId, model.Kind.Id);
-        Assert.Equal(request.KindSource, model.KindSource);
-        Assert.Equal(request.ShowTitles, model.ShowTitles);
-        Assert.Equal(request.IsLooselyConnected, model.IsLooselyConnected);
-        Assert.Equal(request.ContinueNumbering, model.ContinueNumbering);
-
-        foreach (var (itemRequest, itemModel) in request.Items.OrderBy(item => item.SequenceNumber)
-            .Zip(model.Items.OrderBy(item => item.SequenceNumber)))
-        {
-            Assert.Equal(itemRequest.SequenceNumber, itemModel.SequenceNumber);
-            Assert.Equal(itemRequest.ShouldDisplayNumber, itemModel.DisplayNumber is not null);
-            Assert.Equal(itemRequest.Type, itemModel.Type);
-        }
+        this.AssertFranchiseRequest(request, franchise);
     }
 
     [Fact(DisplayName = "AddFranchise should throw if a franchise item is not found")]
@@ -188,6 +145,8 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
             Items = ImmutableList.Create(new FranchiseItemRequest(dummyItemId, FranchiseItemType.Movie, 1, true))
                 .AsValue()
         };
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -229,57 +188,30 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
                 new FranchiseItemRequest(movie3.Id.Value, FranchiseItemType.Movie, 2, true)
             ]);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await franchiseService.UpdateFranchise(
+        var actualFranchise = await franchiseService.UpdateFranchise(
             this.data.ListId, franchise.Id, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
         var dbFranchise = await dbContext.Franchises.FindAsync(
-            [Id.For<Franchise>(model.Id)], TestContext.Current.CancellationToken);
+            [actualFranchise.Id], TestContext.Current.CancellationToken);
 
         Assert.NotNull(dbFranchise);
 
-        AssertTitles(request, dbFranchise);
-
-        var actualKindId = dbFranchise.KindSource == FranchiseKindSource.Movie
-            ? dbFranchise.MovieKind.Id.Value
-            : dbFranchise.SeriesKind.Id.Value;
-
-        Assert.Equal(request.KindId, actualKindId);
-        Assert.Equal(request.KindSource, dbFranchise.KindSource);
-        Assert.Equal(request.ShowTitles, dbFranchise.ShowTitles);
-        Assert.Equal(request.IsLooselyConnected, dbFranchise.IsLooselyConnected);
-        Assert.Equal(request.ContinueNumbering, dbFranchise.ContinueNumbering);
-
-        foreach (var (itemRequest, item) in request.Items.OrderBy(item => item.SequenceNumber)
-            .Zip(dbFranchise.Children.OrderBy(item => item.SequenceNumber)))
-        {
-            var itemType = item.Select(
-                m => FranchiseItemType.Movie,
-                rs => FranchiseItemType.RegularSeries,
-                ls => FranchiseItemType.LimitedSeries,
-                f => FranchiseItemType.Franchise);
-
-            Assert.Equal(
-                itemRequest.Id, item.Select(m => m.Id.Value, s => s.Id.Value, ls => ls.Id.Value, f => f.Id.Value));
-
-            Assert.Equal(itemRequest.Type, itemType);
-            Assert.Equal(itemRequest.SequenceNumber, item.SequenceNumber);
-            Assert.Equal(itemRequest.ShouldDisplayNumber, item.DisplayNumber is not null);
-        }
+        this.AssertFranchiseRequest(request, dbFranchise);
     }
 
-    [Fact(DisplayName = "UpdateFranchise should return a correct model")]
-    public async Task UpdateFranchiseShouldReturnCorrectModel()
+    [Fact(DisplayName = "UpdateFranchise should return a correct franchise")]
+    public async Task UpdateFranchiseShouldReturnCorrectFranchise()
     {
         // Arrange
 
         var dbContext = this.data.CreateDbContext();
         var franchiseService = this.CreateFranchiseService(dbContext);
-
-        var list = await this.data.GetList(dbContext);
 
         var movie = await this.data.CreateMovie(dbContext);
         var franchise = await this.data.CreateFranchise(dbContext);
@@ -290,30 +222,16 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         var request = this.CreateFranchiseRequest(
             movie.Id, movie.Kind.Id.Value, FranchiseKindSource.Movie, showTitles: true);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await franchiseService.UpdateFranchise(
+        var actualFranchise = await franchiseService.UpdateFranchise(
             this.data.ListId, franchise.Id, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(request, model);
-
-        Assert.Equal(request.KindId, model.Kind.Id);
-        Assert.Equal(request.KindSource, model.KindSource);
-        Assert.Equal(request.ShowTitles, model.ShowTitles);
-        Assert.Equal(request.ShowTitles, model.ShowTitles);
-        Assert.Equal(request.IsLooselyConnected, model.IsLooselyConnected);
-        Assert.Equal(request.ContinueNumbering, model.ContinueNumbering);
-
-        foreach (var (itemRequest, itemModel) in request.Items.OrderBy(item => item.SequenceNumber)
-            .Zip(model.Items.OrderBy(item => item.SequenceNumber)))
-        {
-            Assert.Equal(itemRequest.Id, itemModel.Id);
-            Assert.Equal(itemRequest.Type, itemModel.Type);
-            Assert.Equal(itemRequest.SequenceNumber, itemModel.SequenceNumber);
-            Assert.Equal(itemRequest.ShouldDisplayNumber, itemModel.DisplayNumber is not null);
-        }
+        this.AssertFranchiseRequest(request, actualFranchise);
     }
 
     [Fact(DisplayName = "UpdateFranchise should throw if not found")]
@@ -336,6 +254,8 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
             movie.Id, list.MovieKinds.First().Id.Value, FranchiseKindSource.Movie, showTitles: true);
 
         var dummyId = Id.Create<Franchise>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -362,6 +282,8 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
 
         await dbContext.SaveChangesAsync(TestContext.Current.CancellationToken);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
         await franchiseService.RemoveFranchise(this.data.ListId, franchise.Id, TestContext.Current.CancellationToken);
@@ -381,6 +303,8 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
 
         var dummyId = Id.Create<Franchise>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<FranchiseNotFoundException>(() =>
@@ -389,33 +313,53 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
         Assert.Equal(dummyId, exception.FranchiseId);
     }
 
+    private void AssertFranchiseRequest(FranchiseRequest request, Franchise franchise)
+    {
+        AssertTitles(request, franchise);
+
+        var actualKindId = franchise.KindSource == FranchiseKindSource.Movie
+            ? franchise.MovieKind.Id.Value
+            : franchise.SeriesKind.Id.Value;
+
+        Assert.Equal(request.KindId, actualKindId);
+        Assert.Equal(request.KindSource, franchise.KindSource);
+        Assert.Equal(request.ShowTitles, franchise.ShowTitles);
+        Assert.Equal(request.IsLooselyConnected, franchise.IsLooselyConnected);
+        Assert.Equal(request.ContinueNumbering, franchise.ContinueNumbering);
+        Assert.Equal(request.TmdbId, franchise.TmdbId?.Value);
+
+        foreach (var (itemRequest, item) in request.Items.OrderBy(item => item.SequenceNumber)
+            .Zip(franchise.Children.OrderBy(item => item.SequenceNumber)))
+        {
+            Assert.Equal(itemRequest.SequenceNumber, item.SequenceNumber);
+            Assert.Equal(itemRequest.ShouldDisplayNumber, item.DisplayNumber is not null);
+
+            item.Do(
+                movie => Assert.Equal(FranchiseItemType.Movie, itemRequest.Type),
+                regularSeries => Assert.Equal(FranchiseItemType.RegularSeries, itemRequest.Type),
+                limitedSeries => Assert.Equal(FranchiseItemType.LimitedSeries, itemRequest.Type),
+                franchise => Assert.Equal(FranchiseItemType.Franchise, itemRequest.Type));
+        }
+    }
+
     private FranchiseService CreateFranchiseService(CineasteDbContext dbContext) =>
-        new(dbContext, new ListProvider(dbContext), this.data.PosterProvider, this.data.PosterUrlProvider, this.logger);
+        new(dbContext, new ListProvider(dbContext), this.data.PosterProvider, this.logger);
 
     private FranchiseRequest CreateFranchiseRequest(
         Id<Movie> movieId,
         Guid kindId,
         FranchiseKindSource kindSource,
-        int? tmdbId = null,
-        bool showTitles = false,
-        bool isLooselyConnected = false,
-        bool continueNumbering = false) =>
+        bool showTitles = false) =>
         this.CreateFranchiseRequest(
             kindId,
             kindSource,
-            tmdbId,
             showTitles,
-            isLooselyConnected,
-            continueNumbering,
             new FranchiseItemRequest(movieId.Value, FranchiseItemType.Movie, 1, true));
 
     private FranchiseRequest CreateFranchiseRequest(
         Guid kindId,
         FranchiseKindSource kindSource,
-        int? tmdbId = null,
         bool showTitles = false,
-        bool isLooselyConnected = false,
-        bool continueNumbering = false,
         params FranchiseItemRequest[] items) =>
         new(
             ImmutableList.Create(new TitleRequest("Test", 1)).AsValue(),
@@ -423,9 +367,9 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
             ImmutableList.Create(items).AsValue(),
             kindId,
             kindSource,
-            tmdbId,
+            123,
             showTitles,
-            isLooselyConnected,
-            continueNumbering,
+            false,
+            false,
             null);
 }

@@ -83,30 +83,43 @@ public static class FranchiseEndpoints
     private static async Task<Ok<FranchiseModel>> GetFranchise(
         Guid id,
         FranchiseService franchiseService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(await franchiseService.GetFranchise(principal.ListId, Id.For<Franchise>(id), token));
+        CancellationToken token)
+    {
+        var franchise = await franchiseService.GetFranchise(principal.ListId, Id.For<Franchise>(id), token);
+        return TypedResults.Ok(franchise.ToFranchiseModel(posterUrlProvider));
+    }
 
     private static async Task<Created<FranchiseModel>> AddFranchise(
         FranchiseRequest request,
         FranchiseService franchiseService,
+        IPosterUrlProvider posterUrlProvider,
         LinkGenerator linkGenerator,
         HttpContext httpContext,
         CancellationToken token)
     {
         var franchise = await franchiseService.AddFranchise(httpContext.User.ListId, request.Validated(), token);
+
         var uri = linkGenerator.GetUriByName(httpContext, nameof(GetFranchise), new { id = franchise.Id });
-        return TypedResults.Created(uri, franchise);
+        var franchiseModel = franchise.ToFranchiseModel(posterUrlProvider);
+
+        return TypedResults.Created(uri, franchiseModel);
     }
 
     private static async Task<Ok<FranchiseModel>> UpdateFranchise(
         Guid id,
         FranchiseRequest request,
         FranchiseService franchiseService,
+        IPosterUrlProvider posterUrlProvider,
         ClaimsPrincipal principal,
-        CancellationToken token) =>
-        TypedResults.Ok(await franchiseService.UpdateFranchise(
-            principal.ListId, Id.For<Franchise>(id), request.Validated(), token));
+        CancellationToken token)
+    {
+        var franchise = await franchiseService.UpdateFranchise(
+            principal.ListId, Id.For<Franchise>(id), request.Validated(), token);
+
+        return TypedResults.Ok(franchise.ToFranchiseModel(posterUrlProvider));
+    }
 
     private static async Task<NoContent> RemoveFranchise(
         Guid id,
@@ -125,7 +138,7 @@ public static class FranchiseEndpoints
         CancellationToken token)
     {
         var poster = await franchiseService.GetFranchisePoster(principal.ListId, Id.For<Franchise>(id), token);
-        return TypedResults.File(poster.Data, poster.Type);
+        return TypedResults.File(poster.Data, poster.ContentType);
     }
 
     private static async Task<Created> SetFranchisePosterFromFile(

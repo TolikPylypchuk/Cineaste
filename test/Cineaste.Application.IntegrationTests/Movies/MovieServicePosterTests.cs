@@ -18,15 +18,17 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
         var movie = await this.data.CreateMovie(dbContext);
         var poster = await this.data.CreateMoviePoster(movie, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var posterContent = await movieService.GetMoviePoster(
+        var actualPoster = await movieService.GetMoviePoster(
             this.data.ListId, movie.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        Assert.Equal(poster.Data, posterContent.Data);
-        Assert.Equal(poster.ContentType, posterContent.Type);
+        Assert.Equal(poster.Data, actualPoster.Data);
+        Assert.Equal(poster.ContentType, actualPoster.ContentType);
     }
 
     [Fact(DisplayName = "GetMoviePoster should throw if movie isn't found")]
@@ -38,6 +40,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
         var movieService = this.CreateMovieService(dbContext);
 
         var dummyId = Id.Create<Movie>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -56,6 +60,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
         var movieService = this.CreateMovieService(dbContext);
 
         var movie = await this.data.CreateMovie(dbContext);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -78,6 +84,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
 
         var posterData = this.data.CreatePosterContent();
         var posterContent = await posterData.ReadDataAsync(TestContext.Current.CancellationToken);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -108,6 +116,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
         var dummyId = Id.Create<Movie>();
         var posterData = this.data.CreatePosterContent();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<MovieNotFoundException>(() =>
@@ -135,6 +145,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
         this.data.PosterProvider
             .FetchPoster(request, TestContext.Current.CancellationToken)
             .Returns(Task.FromResult(posterData));
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -167,6 +179,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
 
         var request = this.data.CreatePosterUrlRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<MovieNotFoundException>(() =>
@@ -190,6 +204,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
         var movie = await this.data.CreateMovie(dbContext);
         var poster = await this.data.CreateMoviePoster(movie, dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
         await movieService.RemoveMoviePoster(this.data.ListId, movie.Id, TestContext.Current.CancellationToken);
@@ -209,6 +225,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
 
         var movie = await this.data.CreateMovie(dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Record.ExceptionAsync(() =>
@@ -227,6 +245,8 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
 
         var dummyId = Id.Create<Movie>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<MovieNotFoundException>(() =>
@@ -240,7 +260,6 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
             dbContext,
             new ListProvider(dbContext),
             this.data.PosterProvider,
-            this.data.PosterUrlProvider,
             this.data.ImdbRatingUpdater,
             this.data.TmdbRatingUpdater,
             this.logger);

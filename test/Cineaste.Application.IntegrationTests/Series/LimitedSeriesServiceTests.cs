@@ -18,29 +18,32 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await limitedSeriesService.GetLimitedSeries(
+        var actualLimitedSeries = await limitedSeriesService.GetLimitedSeries(
             this.data.ListId, limitedSeries.Id, TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(limitedSeries, model);
+        AssertTitles(limitedSeries, actualLimitedSeries);
 
-        Assert.Equal(limitedSeries.Id.Value, model.Id);
-        Assert.Equal(limitedSeries.Period.StartMonth.Value, model.Period.StartMonth);
-        Assert.Equal(limitedSeries.Period.StartYear, model.Period.StartYear);
-        Assert.Equal(limitedSeries.Period.EndMonth.Value, model.Period.EndMonth);
-        Assert.Equal(limitedSeries.Period.EndYear, model.Period.EndYear);
-        Assert.Equal(limitedSeries.Period.EpisodeCount, model.Period.EpisodeCount);
-        Assert.Equal(limitedSeries.Period.IsSingleDayRelease, model.Period.IsSingleDayRelease);
-        Assert.Equal(limitedSeries.WatchStatus, model.WatchStatus);
-        Assert.Equal(limitedSeries.ReleaseStatus, model.ReleaseStatus);
-        Assert.Equal(limitedSeries.Network, model.Network);
-        Assert.Equal(limitedSeries.Kind.Id.Value, model.Kind.Id);
-        Assert.Equal(limitedSeries.ImdbId?.Value, model.ImdbId);
-        Assert.Equal(limitedSeries.RottenTomatoesId?.Value, model.RottenTomatoesId);
-        Assert.Equal(limitedSeries.RottenTomatoesSubId?.Value, model.RottenTomatoesSubId);
+        Assert.Equal(limitedSeries.Id, actualLimitedSeries.Id);
+        Assert.Equal(limitedSeries.Period.StartMonth, actualLimitedSeries.Period.StartMonth);
+        Assert.Equal(limitedSeries.Period.StartYear, actualLimitedSeries.Period.StartYear);
+        Assert.Equal(limitedSeries.Period.EndMonth, actualLimitedSeries.Period.EndMonth);
+        Assert.Equal(limitedSeries.Period.EndYear, actualLimitedSeries.Period.EndYear);
+        Assert.Equal(limitedSeries.Period.EpisodeCount, actualLimitedSeries.Period.EpisodeCount);
+        Assert.Equal(limitedSeries.Period.IsSingleDayRelease, actualLimitedSeries.Period.IsSingleDayRelease);
+        Assert.Equal(limitedSeries.WatchStatus, actualLimitedSeries.WatchStatus);
+        Assert.Equal(limitedSeries.ReleaseStatus, actualLimitedSeries.ReleaseStatus);
+        Assert.Equal(limitedSeries.Network, actualLimitedSeries.Network);
+        Assert.Equal(limitedSeries.Kind.Id, actualLimitedSeries.Kind.Id);
+        Assert.Equal(limitedSeries.ImdbId, actualLimitedSeries.ImdbId);
+        Assert.Equal(limitedSeries.TmdbId, actualLimitedSeries.TmdbId);
+        Assert.Equal(limitedSeries.RottenTomatoesId, actualLimitedSeries.RottenTomatoesId);
+        Assert.Equal(limitedSeries.RottenTomatoesSubId, actualLimitedSeries.RottenTomatoesSubId);
     }
 
     [Fact(DisplayName = "GetLimitedSeries should throw if limited series isn't found")]
@@ -52,6 +55,8 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
         var limitedSeriesService = this.CreateLimitedSeriesService(dbContext);
 
         var dummyId = Id.Create<LimitedSeries>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -71,37 +76,25 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         var request = this.CreateLimitedSeriesRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await limitedSeriesService.AddLimitedSeries(
+        var actualLimitedSeries = await limitedSeriesService.AddLimitedSeries(
             this.data.ListId, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
         var limitedSeries = await dbContext.LimitedSeries.FindAsync(
-            [Id.For<LimitedSeries>(model.Id)], TestContext.Current.CancellationToken);
+            [actualLimitedSeries.Id], TestContext.Current.CancellationToken);
 
         Assert.NotNull(limitedSeries);
 
-        AssertTitles(request, limitedSeries);
-
-        Assert.Equal(request.Period.StartMonth, limitedSeries.Period.StartMonth.Value);
-        Assert.Equal(request.Period.StartYear, limitedSeries.Period.StartYear);
-        Assert.Equal(request.Period.EndMonth, limitedSeries.Period.EndMonth.Value);
-        Assert.Equal(request.Period.EndYear, limitedSeries.Period.EndYear);
-        Assert.Equal(request.Period.EpisodeCount, limitedSeries.Period.EpisodeCount);
-        Assert.Equal(request.Period.IsSingleDayRelease, limitedSeries.Period.IsSingleDayRelease);
-        Assert.Equal(request.WatchStatus, limitedSeries.WatchStatus);
-        Assert.Equal(request.ReleaseStatus, limitedSeries.ReleaseStatus);
-        Assert.Equal(request.Network, limitedSeries.Network);
-        Assert.Equal(request.KindId, limitedSeries.Kind.Id.Value);
-        Assert.Equal(request.ImdbId, limitedSeries.ImdbId?.Value);
-        Assert.Equal(request.RottenTomatoesId, limitedSeries.RottenTomatoesId?.Value);
-        Assert.Equal(request.RottenTomatoesSubId, limitedSeries.RottenTomatoesSubId?.Value);
+        this.AssertLimitedSeriesRequest(request, limitedSeries);
     }
 
-    [Fact(DisplayName = "AddLimitedSeries should return a correct model")]
-    public async Task AddLimitedSeriesShouldReturnCorrectModel()
+    [Fact(DisplayName = "AddLimitedSeries should return a correct limited series")]
+    public async Task AddLimitedSeriesShouldReturnCorrectLimitedSeries()
     {
         // Arrange
 
@@ -110,28 +103,16 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         var request = this.CreateLimitedSeriesRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await limitedSeriesService.AddLimitedSeries(
+        var actualLimitedSeries = await limitedSeriesService.AddLimitedSeries(
             this.data.ListId, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(request, model);
-
-        Assert.Equal(request.Period.StartMonth, model.Period.StartMonth);
-        Assert.Equal(request.Period.StartYear, model.Period.StartYear);
-        Assert.Equal(request.Period.EndMonth, model.Period.EndMonth);
-        Assert.Equal(request.Period.EndYear, model.Period.EndYear);
-        Assert.Equal(request.Period.EpisodeCount, model.Period.EpisodeCount);
-        Assert.Equal(request.Period.IsSingleDayRelease, model.Period.IsSingleDayRelease);
-        Assert.Equal(request.WatchStatus, model.WatchStatus);
-        Assert.Equal(request.ReleaseStatus, model.ReleaseStatus);
-        Assert.Equal(request.Network, model.Network);
-        Assert.Equal(request.KindId, model.Kind.Id);
-        Assert.Equal(request.ImdbId, model.ImdbId);
-        Assert.Equal(request.RottenTomatoesId, model.RottenTomatoesId);
-        Assert.Equal(request.RottenTomatoesSubId, model.RottenTomatoesSubId);
+        this.AssertLimitedSeriesRequest(request, actualLimitedSeries);
     }
 
     [Fact(DisplayName = "AddLimitedSeries should throw if the kind is not found")]
@@ -166,37 +147,25 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         var request = this.CreateLimitedSeriesRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await limitedSeriesService.UpdateLimitedSeries(
+        var actualLimitedSeries = await limitedSeriesService.UpdateLimitedSeries(
             this.data.ListId, limitedSeries.Id, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
         var dbLimitedSeries = await dbContext.LimitedSeries.FindAsync(
-            [Id.For<LimitedSeries>(model.Id)], TestContext.Current.CancellationToken);
+            [actualLimitedSeries.Id], TestContext.Current.CancellationToken);
 
         Assert.NotNull(dbLimitedSeries);
 
-        AssertTitles(request, dbLimitedSeries);
-
-        Assert.Equal(request.Period.StartMonth, dbLimitedSeries.Period.StartMonth.Value);
-        Assert.Equal(request.Period.StartYear, dbLimitedSeries.Period.StartYear);
-        Assert.Equal(request.Period.EndMonth, dbLimitedSeries.Period.EndMonth.Value);
-        Assert.Equal(request.Period.EndYear, dbLimitedSeries.Period.EndYear);
-        Assert.Equal(request.Period.EpisodeCount, dbLimitedSeries.Period.EpisodeCount);
-        Assert.Equal(request.Period.IsSingleDayRelease, dbLimitedSeries.Period.IsSingleDayRelease);
-        Assert.Equal(request.WatchStatus, dbLimitedSeries.WatchStatus);
-        Assert.Equal(request.ReleaseStatus, dbLimitedSeries.ReleaseStatus);
-        Assert.Equal(request.Network, dbLimitedSeries.Network);
-        Assert.Equal(request.KindId, dbLimitedSeries.Kind.Id.Value);
-        Assert.Equal(request.ImdbId, dbLimitedSeries.ImdbId?.Value);
-        Assert.Equal(request.RottenTomatoesId, dbLimitedSeries.RottenTomatoesId?.Value);
-        Assert.Equal(request.RottenTomatoesSubId, dbLimitedSeries.RottenTomatoesSubId?.Value);
+        this.AssertLimitedSeriesRequest(request, dbLimitedSeries);
     }
 
-    [Fact(DisplayName = "UpdateLimitedSeries should return a correct model")]
-    public async Task UpdateLimitedSeriesShouldReturnCorrectModel()
+    [Fact(DisplayName = "UpdateLimitedSeries should return a correct limited series")]
+    public async Task UpdateLimitedSeriesShouldReturnCorrectLimitedSeries()
     {
         // Arrange
 
@@ -207,28 +176,16 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         var request = this.CreateLimitedSeriesRequest();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await limitedSeriesService.UpdateLimitedSeries(
+        var actualLimitedSeries = await limitedSeriesService.UpdateLimitedSeries(
             this.data.ListId, limitedSeries.Id, request.Validated(), TestContext.Current.CancellationToken);
 
         // Assert
 
-        AssertTitles(request, model);
-
-        Assert.Equal(request.Period.StartMonth, model.Period.StartMonth);
-        Assert.Equal(request.Period.StartYear, model.Period.StartYear);
-        Assert.Equal(request.Period.EndMonth, model.Period.EndMonth);
-        Assert.Equal(request.Period.EndYear, model.Period.EndYear);
-        Assert.Equal(request.Period.EpisodeCount, model.Period.EpisodeCount);
-        Assert.Equal(request.Period.IsSingleDayRelease, model.Period.IsSingleDayRelease);
-        Assert.Equal(request.WatchStatus, model.WatchStatus);
-        Assert.Equal(request.ReleaseStatus, model.ReleaseStatus);
-        Assert.Equal(request.Network, model.Network);
-        Assert.Equal(request.KindId, model.Kind.Id);
-        Assert.Equal(request.ImdbId, model.ImdbId);
-        Assert.Equal(request.RottenTomatoesId, model.RottenTomatoesId);
-        Assert.Equal(request.RottenTomatoesSubId, model.RottenTomatoesSubId);
+        this.AssertLimitedSeriesRequest(request, actualLimitedSeries);
     }
 
     [Fact(DisplayName = "UpdateLimitedSeries should throw if not found")]
@@ -241,6 +198,8 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         var request = this.CreateLimitedSeriesRequest();
         var dummyId = Id.Create<LimitedSeries>();
+
+        dbContext.ChangeTracker.Clear();
 
         // Act + Assert
 
@@ -260,6 +219,8 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
         var limitedSeriesService = this.CreateLimitedSeriesService(dbContext);
 
         var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
+
+        dbContext.ChangeTracker.Clear();
 
         // Act
 
@@ -281,6 +242,8 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         var dummyId = Id.Create<LimitedSeries>();
 
+        dbContext.ChangeTracker.Clear();
+
         // Act + Assert
 
         var exception = await Assert.ThrowsAsync<LimitedSeriesNotFoundException>(() =>
@@ -299,9 +262,11 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
 
         var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
 
+        dbContext.ChangeTracker.Clear();
+
         // Act
 
-        var model = await limitedSeriesService.ConvertToRegularSeries(
+        var actualRegularSeries = await limitedSeriesService.ConvertToRegularSeries(
             this.data.ListId, limitedSeries.Id, TestContext.Current.CancellationToken);
 
         // Assert
@@ -309,10 +274,37 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
         Assert.True(dbContext.LimitedSeries.All(m => m.Id != limitedSeries.Id));
 
         var regularSeries = await dbContext.RegularSeries.FindAsync(
-            [Id.For<RegularSeries>(model.Id)], TestContext.Current.CancellationToken);
+            [actualRegularSeries.Id], TestContext.Current.CancellationToken);
 
         Assert.NotNull(regularSeries);
 
+        this.AssertRegularSeries(limitedSeries, regularSeries);
+    }
+
+    [Fact(DisplayName = "ConvertLimitedSeriesToSeries should return a correct regular series")]
+    public async Task ConvertLimitedSeriesToSeriesShouldReturnCorrectModel()
+    {
+        // Arrange
+
+        var dbContext = this.data.CreateDbContext();
+        var limitedSeriesService = this.CreateLimitedSeriesService(dbContext);
+
+        var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
+
+        dbContext.ChangeTracker.Clear();
+
+        // Act
+
+        var actualRegularSeries = await limitedSeriesService.ConvertToRegularSeries(
+            this.data.ListId, limitedSeries.Id, TestContext.Current.CancellationToken);
+
+        // Assert
+
+        this.AssertRegularSeries(limitedSeries, actualRegularSeries);
+    }
+
+    private void AssertRegularSeries(LimitedSeries limitedSeries, RegularSeries regularSeries)
+    {
         AssertTitles(limitedSeries.AllTitles, regularSeries.AllTitles);
 
         Assert.Equal(limitedSeries.WatchStatus, regularSeries.WatchStatus);
@@ -334,58 +326,24 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
         Assert.Equal(limitedSeries.RottenTomatoesSubId, part.RottenTomatoesId);
     }
 
-    [Fact(DisplayName = "ConvertLimitedSeriesToSeries should return a correct model")]
-    public async Task ConvertLimitedSeriesToSeriesShouldReturnCorrectModel()
+    private void AssertLimitedSeriesRequest(LimitedSeriesRequest request, LimitedSeries limitedSeries)
     {
-        // Arrange
+        AssertTitles(request, limitedSeries);
 
-        var dbContext = this.data.CreateDbContext();
-        var limitedSeriesService = this.CreateLimitedSeriesService(dbContext);
-
-        var limitedSeries = await this.data.CreateLimitedSeries(dbContext);
-
-        // Act
-
-        var model = await limitedSeriesService.ConvertToRegularSeries(
-            this.data.ListId, limitedSeries.Id, TestContext.Current.CancellationToken);
-
-        // Assert
-
-        var regularSeries = await dbContext.RegularSeries.FindAsync(
-            [Id.For<RegularSeries>(model.Id)], TestContext.Current.CancellationToken);
-
-        Assert.NotNull(regularSeries);
-
-        AssertTitles(regularSeries, model);
-
-        Assert.Equal(regularSeries.WatchStatus, model.WatchStatus);
-        Assert.Equal(regularSeries.ReleaseStatus, model.ReleaseStatus);
-        Assert.Equal(regularSeries.Kind.Id.Value, model.Kind.Id);
-        Assert.Equal(regularSeries.ImdbId?.Value, model.ImdbId);
-        Assert.Equal(regularSeries.RottenTomatoesId?.Value, model.RottenTomatoesId);
-
-        var seasonModel = Assert.Single(model.Seasons);
-        Assert.Empty(model.SpecialEpisodes);
-
-        var season = regularSeries.Seasons.First();
-
-        AssertTitles(season, seasonModel);
-
-        Assert.Equal(season.SequenceNumber, seasonModel.SequenceNumber);
-        Assert.Equal(season.WatchStatus, seasonModel.WatchStatus);
-        Assert.Equal(season.ReleaseStatus, seasonModel.ReleaseStatus);
-        Assert.Equal(season.Network, seasonModel.Network);
-
-        var partModel = Assert.Single(seasonModel.Parts);
-        var part = season.Parts.First();
-
-        Assert.Equal(part.Period.StartMonth.Value, partModel.Period.StartMonth);
-        Assert.Equal(part.Period.StartYear, partModel.Period.StartYear);
-        Assert.Equal(part.Period.EndMonth.Value, partModel.Period.EndMonth);
-        Assert.Equal(part.Period.EndYear, partModel.Period.EndYear);
-        Assert.Equal(part.Period.EpisodeCount, partModel.Period.EpisodeCount);
-        Assert.Equal(part.Period.IsSingleDayRelease, partModel.Period.IsSingleDayRelease);
-        Assert.Equal(part.RottenTomatoesId?.Value, partModel.RottenTomatoesId);
+        Assert.Equal(request.Period.StartMonth, limitedSeries.Period.StartMonth.Value);
+        Assert.Equal(request.Period.StartYear, limitedSeries.Period.StartYear);
+        Assert.Equal(request.Period.EndMonth, limitedSeries.Period.EndMonth.Value);
+        Assert.Equal(request.Period.EndYear, limitedSeries.Period.EndYear);
+        Assert.Equal(request.Period.EpisodeCount, limitedSeries.Period.EpisodeCount);
+        Assert.Equal(request.Period.IsSingleDayRelease, limitedSeries.Period.IsSingleDayRelease);
+        Assert.Equal(request.WatchStatus, limitedSeries.WatchStatus);
+        Assert.Equal(request.ReleaseStatus, limitedSeries.ReleaseStatus);
+        Assert.Equal(request.Network, limitedSeries.Network);
+        Assert.Equal(request.KindId, limitedSeries.Kind.Id.Value);
+        Assert.Equal(request.ImdbId, limitedSeries.ImdbId?.Value);
+        Assert.Equal(request.TmdbId, limitedSeries.TmdbId?.Value);
+        Assert.Equal(request.RottenTomatoesId, limitedSeries.RottenTomatoesId?.Value);
+        Assert.Equal(request.RottenTomatoesSubId, limitedSeries.RottenTomatoesSubId?.Value);
     }
 
     private LimitedSeriesService CreateLimitedSeriesService(CineasteDbContext dbContext) =>
@@ -393,7 +351,6 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
             dbContext,
             new ListProvider(dbContext),
             this.data.PosterProvider,
-            this.data.PosterUrlProvider,
             this.data.ImdbRatingUpdater,
             this.data.TmdbRatingUpdater,
             this.logger);
@@ -408,8 +365,8 @@ public class LimitedSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
             "Test",
             this.data.SeriesKindId.Value,
             "tt12345678",
-            null,
-            null,
-            null,
+            123,
+            "tv/series",
+            "tv/series/s01",
             null);
 }
