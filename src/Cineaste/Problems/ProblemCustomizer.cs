@@ -195,7 +195,7 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Extensions[Props.RegularSeriesId] = ex.RegularSeriesId;
                 break;
             case SeasonPartNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.RegularSeries, Types.Period);
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.RegularSeries, Types.SeasonPart);
                 problemDetails.Title = "Series period not found";
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.Id] = ex.PartId;
@@ -299,12 +299,12 @@ file static class Types
     public const string NotFound = "not-found";
     public const string NotImplemented = "not-implemented";
 
-    public const string Period = "period";
     public const string Poster = "poster";
 
     public const string RegularSeries = "regular-series";
 
     public const string Season = "season";
+    public const string SeasonPart = "season-part";
     public const string SeriesKind = "series-kind";
     public const string SpecialEpisode = "special-episode";
 

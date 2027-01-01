@@ -171,10 +171,10 @@
   <data name="/problem/not-found/series-kind" xml:space="preserve">
     <value>Series kind not found</value>
   </data>
-  <data name="/problem/not-found/series/period" xml:space="preserve">
-    <value>Series period not found</value>
+  <data name="/problem/not-found/regular-series/season-part" xml:space="preserve">
+    <value>Season part not found</value>
   </data>
-  <data name="/problem/not-found/series/special-episode" xml:space="preserve">
+  <data name="/problem/not-found/regular-series/special-episode" xml:space="preserve">
     <value>Special episode not found</value>
   </data>
   <data name="/problem/not-implemented" xml:space="preserve">

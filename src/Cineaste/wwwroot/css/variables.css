@@ -16,4 +16,16 @@
   --font-header-dialog: 400 1.75rem / var(--default-line-height) var(--body-font);
   /* Dimensions */
   --content-width-narrow: min(500px, 100%);
+  /* Rating colors */
+  --rating-color-9-to-10: #00897B;
+  --rating-color-8-to-9: #43A047;
+  --rating-color-7-to-8: #7CB342;
+  --rating-color-6-to-7: #C0CA33;
+  --rating-color-5-to-6: #FDD835;
+  --rating-color-4-to-5: #FFB300;
+  --rating-color-3-to-4: #FB8C00;
+  --rating-color-2-to-3: #F4511E;
+  --rating-color-1-to-2: #E53935;
+  --rating-color-0-to-1: #6D4C41;
+  --rating-font-weight: 700;
 }

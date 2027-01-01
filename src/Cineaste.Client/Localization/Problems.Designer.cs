@@ -223,29 +223,29 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Series kind not found.
+        ///   Looks up a localized string similar to Season part not found.
         /// </summary>
-        public static string _problem_not_found_series_kind {
+        public static string _problem_not_found_regular_series_season_part {
             get {
-                return ResourceManager.GetString("/problem/not-found/series-kind", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Series period not found.
-        /// </summary>
-        public static string _problem_not_found_series_period {
-            get {
-                return ResourceManager.GetString("/problem/not-found/series/period", resourceCulture);
+                return ResourceManager.GetString("/problem/not-found/regular-series/season-part", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Special episode not found.
         /// </summary>
-        public static string _problem_not_found_series_special_episode {
+        public static string _problem_not_found_regular_series_special_episode {
             get {
-                return ResourceManager.GetString("/problem/not-found/series/special-episode", resourceCulture);
+                return ResourceManager.GetString("/problem/not-found/regular-series/special-episode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Series kind not found.
+        /// </summary>
+        public static string _problem_not_found_series_kind {
+            get {
+                return ResourceManager.GetString("/problem/not-found/series-kind", resourceCulture);
             }
         }
         

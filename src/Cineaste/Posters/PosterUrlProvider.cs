@@ -19,9 +19,9 @@ public sealed class PosterUrlProvider : IPosterUrlProvider
             : null;
 
     [return: NotNullIfNotNull(nameof(posterHash))]
-    public string? GetPosterUrl(Id<RegularSeries> seriesId, Id<SeasonPart> periodId, PosterHash? posterHash) =>
+    public string? GetPosterUrl(Id<RegularSeries> seriesId, Id<SeasonPart> partId, PosterHash? posterHash) =>
         posterHash is not null
-            ? $"/api/regular-series/{seriesId}/seasons/periods/{periodId}/poster?h={posterHash}"
+            ? $"/api/regular-series/{seriesId}/seasons/parts/{partId}/poster?h={posterHash}"
             : null;
 
     [return: NotNullIfNotNull(nameof(posterHash))]
