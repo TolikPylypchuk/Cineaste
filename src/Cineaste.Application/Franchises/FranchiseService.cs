@@ -2,11 +2,13 @@ namespace Cineaste.Application.Franchises;
 
 public sealed partial class FranchiseService(
     CineasteDbContext dbContext,
+    ListProvider listProvider,
     IPosterProvider posterProvider,
     IPosterUrlProvider posterUrlProvider,
     ILogger<FranchiseService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
+    private readonly ListProvider listProvider = listProvider;
     private readonly IPosterProvider posterProvider = posterProvider;
     private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
 
@@ -14,7 +16,7 @@ public sealed partial class FranchiseService(
     {
         this.LogGetFranchise(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var franchise = await this.FindFranchise(list, id, token);
 
         return franchise.ToFranchiseModel(this.posterUrlProvider);
@@ -27,7 +29,7 @@ public sealed partial class FranchiseService(
     {
         this.LogAddFranchise(listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var franchise = await this.MapToFranchise(request, list, token);
         this.EnsureAccessibleInList(franchise);
 
@@ -55,7 +57,7 @@ public sealed partial class FranchiseService(
     {
         this.LogUpdateFranchise(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var franchise = await this.FindFranchise(list, id, token);
 
         var (movies, regularSeries, limitedSeries, franchises) = await this.GetAllItems(request.Value, token);
@@ -77,7 +79,7 @@ public sealed partial class FranchiseService(
     {
         this.LogRemoveFranchise(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var franchise = await this.FindFranchise(list, id, token);
 
         this.dbContext.FranchiseItems.RemoveRange(franchise.Children);
@@ -98,7 +100,7 @@ public sealed partial class FranchiseService(
     {
         this.LogGetFranchisePoster(franchiseId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var franchise = await this.FindFranchise(list, franchiseId, token);
 
         var poster = await this.dbContext.FranchisePosters
@@ -128,7 +130,7 @@ public sealed partial class FranchiseService(
     {
         this.LogRemoveFranchisePoster(franchiseId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var franchise = await this.FindFranchise(list, franchiseId, token);
 
         var poster = await this.dbContext.FranchisePosters
@@ -212,57 +214,6 @@ public sealed partial class FranchiseService(
         {
             await this.LoadChildren(childFranchise, token);
         }
-    }
-
-    private async Task<CineasteList> FindList(Id<CineasteList> listId, CancellationToken token)
-    {
-        var list = await this.dbContext.Lists.SingleOrDefaultAsync(list => list.Id == listId, token)
-            ?? throw new ListNotFoundException(listId);
-
-        await this.dbContext.Entry(list)
-            .Reference(list => list.Configuration)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.MovieKinds)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.SeriesKinds)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.Items)
-            .Query()
-            .Include(item => item.Movie)
-                .ThenInclude(movie => movie!.AllTitles)
-            .Include(item => item.Movie)
-                .ThenInclude(movie => movie!.FranchiseItem)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(series => series!.AllTitles)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(series => series!.FranchiseItem)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(series => series!.Seasons)
-                    .ThenInclude(season => season.Parts)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(series => series!.Seasons)
-                    .ThenInclude(season => season.AllTitles)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(series => series!.SpecialEpisodes)
-                    .ThenInclude(episode => episode.AllTitles)
-            .Include(item => item.LimitedSeries)
-                .ThenInclude(limitedSeries => limitedSeries!.AllTitles)
-            .Include(item => item.LimitedSeries)
-                .ThenInclude(limitedSeries => limitedSeries!.FranchiseItem)
-            .Include(item => item.Franchise)
-                .ThenInclude(franchise => franchise!.AllTitles)
-            .Include(item => item.Franchise)
-                .ThenInclude(franchise => franchise!.FranchiseItem)
-            .AsSplitQuery()
-            .LoadAsync(token);
-
-        return list;
     }
 
     private async Task<Franchise> MapToFranchise(
@@ -407,7 +358,7 @@ public sealed partial class FranchiseService(
     {
         this.LogSetFranchisePoster(franchiseId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var franchise = await this.FindFranchise(list, franchiseId, token);
 
         var content = await getContent();

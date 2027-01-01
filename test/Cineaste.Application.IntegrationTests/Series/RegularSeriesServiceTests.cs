@@ -597,6 +597,7 @@ public class RegularSeriesServiceTests(DbFixture dbFixture, ITestOutputHelper ou
     private RegularSeriesService CreateSeriesService(CineasteDbContext dbContext) =>
         new(
             dbContext,
+            new ListProvider(dbContext),
             this.data.PosterProvider,
             this.data.PosterUrlProvider,
             this.data.ImdbRatingUpdater,

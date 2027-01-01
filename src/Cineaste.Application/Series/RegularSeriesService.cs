@@ -2,6 +2,7 @@ namespace Cineaste.Application.Series;
 
 public sealed partial class RegularSeriesService(
     CineasteDbContext dbContext,
+    ListProvider listProvider,
     IPosterProvider posterProvider,
     IPosterUrlProvider posterUrlProvider,
     IImdbRatingUpdater imdbRatingUpdater,
@@ -9,6 +10,7 @@ public sealed partial class RegularSeriesService(
     ILogger<RegularSeriesService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
+    private readonly ListProvider listProvider = listProvider;
     private readonly IPosterProvider posterProvider = posterProvider;
     private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
     private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
@@ -19,7 +21,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogGetRegularSeries(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, id, token);
 
         return regularSeries.ToRegularSeriesModel(this.posterUrlProvider);
@@ -32,7 +34,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogAddRegularSeries(listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
 
         var regularSeries = request.ToRegularSeries(Id.Create<RegularSeries>(), kind);
@@ -64,7 +66,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogUpdateRegularSeries(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, id, token);
 
         var kind = this.FindKind(list, Id.For<SeriesKind>(request.Value.KindId));
@@ -92,7 +94,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogRemoveRegularSeries(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, id, token);
 
         if (regularSeries.FranchiseItem is { } item)
@@ -115,7 +117,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogConvertRegularSeriesToLimitedSeries(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, id, token);
 
         if (regularSeries.Seasons.Count != 1 ||
@@ -172,7 +174,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogUpdateRegularSeriesTmdbId(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, id, token);
 
         await this.tmdbRatingUpdater.UpdateTmdbRating(regularSeries, token);
@@ -189,7 +191,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogGetRegularSeriesPoster(regularSeriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
 
         var poster = await this.dbContext.RegularSeriesPosters
@@ -220,7 +222,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogRemoveRegularSeriesPoster(seriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, seriesId, token);
 
         var poster = await this.dbContext.RegularSeriesPosters
@@ -244,7 +246,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogGetSeasonPoster(partId, regularSeriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
         var part = this.FindSeasonPart(regularSeries, partId);
 
@@ -281,7 +283,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogRemoveSeasonPoster(partId, regularSeriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
         var part = this.FindSeasonPart(regularSeries, partId);
 
@@ -306,7 +308,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogGetSpecialEpisodePoster(episodeId, regularSeriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
         var episode = this.FindSpecialEpisode(regularSeries, episodeId);
 
@@ -343,7 +345,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogRemoveSpecialEpisodePoster(episodeId, regularSeriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
         var episode = this.FindSpecialEpisode(regularSeries, episodeId);
 
@@ -455,61 +457,6 @@ public sealed partial class RegularSeriesService(
         }
     }
 
-    private async Task<CineasteList> FindList(Id<CineasteList> listId, CancellationToken token)
-    {
-        var list = await this.dbContext.Lists.SingleOrDefaultAsync(list => list.Id == listId, token)
-            ?? throw new ListNotFoundException(listId);
-
-        await this.dbContext.Entry(list)
-            .Reference(list => list.Configuration)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.MovieKinds)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.SeriesKinds)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.Items)
-            .Query()
-            .Include(item => item.Movie)
-                .ThenInclude(movie => movie!.AllTitles)
-            .Include(item => item.Movie)
-                .ThenInclude(movie => movie!.FranchiseItem)
-                    .ThenInclude(item => item!.ParentFranchise)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.AllTitles)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.FranchiseItem)
-                    .ThenInclude(item => item!.ParentFranchise)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.Seasons)
-                    .ThenInclude(season => season.Parts)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.Seasons)
-                    .ThenInclude(season => season.AllTitles)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.SpecialEpisodes)
-                    .ThenInclude(episode => episode.AllTitles)
-            .Include(item => item.LimitedSeries)
-                .ThenInclude(limitedSeries => limitedSeries!.AllTitles)
-            .Include(item => item.LimitedSeries)
-                .ThenInclude(limitedSeries => limitedSeries!.FranchiseItem)
-                    .ThenInclude(item => item!.ParentFranchise)
-            .Include(item => item.Franchise)
-                .ThenInclude(franchise => franchise!.AllTitles)
-            .Include(item => item.Franchise)
-                .ThenInclude(franchise => franchise!.FranchiseItem)
-                    .ThenInclude(item => item!.ParentFranchise)
-            .AsSplitQuery()
-            .LoadAsync(token);
-
-        return list;
-    }
-
     private SeriesKind FindKind(CineasteList list, Id<SeriesKind> id) =>
         list.SeriesKinds
             .FirstOrDefault(kind => kind.Id == id)
@@ -538,7 +485,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogSetRegularSeriesPoster(regularSeriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
 
         var content = await getContent();
@@ -579,7 +526,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogSetSeasonPoster(partId, regularSeriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
         var part = this.FindSeasonPart(regularSeries, partId);
 
@@ -620,7 +567,7 @@ public sealed partial class RegularSeriesService(
     {
         this.LogSetSpecialEpisodePoster(episodeId, regularSeriesId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var regularSeries = await this.FindRegularSeries(list, regularSeriesId, token);
         var episode = this.FindSpecialEpisode(regularSeries, episodeId);
 

@@ -1,7 +1,5 @@
 using System.Security.Cryptography;
 
-using Cineaste.Application.Posters;
-
 namespace Cineaste.Application.Franchises;
 
 public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutputHelper output)
@@ -239,5 +237,5 @@ public sealed class FranchiseServicePosterTests(DbFixture dbFixture, ITestOutput
     }
 
     private FranchiseService CreateFranchiseService(CineasteDbContext dbContext) =>
-        new(dbContext, this.data.PosterProvider, this.data.PosterUrlProvider, this.logger);
+        new(dbContext, new ListProvider(dbContext), this.data.PosterProvider, this.data.PosterUrlProvider, this.logger);
 }

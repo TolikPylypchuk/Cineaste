@@ -247,6 +247,7 @@ public sealed class LimitedSeriesServicePosterTests(DbFixture dbFixture, ITestOu
     private LimitedSeriesService CreateLimitedSeriesService(CineasteDbContext dbContext) =>
         new(
             dbContext,
+            new ListProvider(dbContext),
             this.data.PosterProvider,
             this.data.PosterUrlProvider,
             this.data.ImdbRatingUpdater,

@@ -1,7 +1,5 @@
 using System.Security.Cryptography;
 
-using Cineaste.Application.Posters;
-
 namespace Cineaste.Application.Movies;
 
 public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelper output)
@@ -240,6 +238,7 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
     private MovieService CreateMovieService(CineasteDbContext dbContext) =>
         new(
             dbContext,
+            new ListProvider(dbContext),
             this.data.PosterProvider,
             this.data.PosterUrlProvider,
             this.data.ImdbRatingUpdater,

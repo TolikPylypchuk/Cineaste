@@ -2,6 +2,7 @@ namespace Cineaste.Application.Movies;
 
 public sealed partial class MovieService(
     CineasteDbContext dbContext,
+    ListProvider listProvider,
     IPosterProvider posterProvider,
     IPosterUrlProvider posterUrlProvider,
     IImdbRatingUpdater imdbRatingUpdater,
@@ -9,6 +10,7 @@ public sealed partial class MovieService(
     ILogger<MovieService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
+    private readonly ListProvider listProvider = listProvider;
     private readonly IPosterProvider posterProvider = posterProvider;
     private readonly IPosterUrlProvider posterUrlProvider = posterUrlProvider;
     private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
@@ -18,7 +20,7 @@ public sealed partial class MovieService(
     {
         this.LogGetMovie(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var movie = await this.FindMovie(list, id, token);
 
         return movie.ToMovieModel(this.posterUrlProvider);
@@ -31,7 +33,7 @@ public sealed partial class MovieService(
     {
         this.LogAddMovie(listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
 
         var movie = request.ToMovie(Id.Create<Movie>(), kind);
@@ -63,7 +65,7 @@ public sealed partial class MovieService(
     {
         this.LogUpdateMovie(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var movie = await this.FindMovie(list, id, token);
 
         var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
@@ -91,7 +93,7 @@ public sealed partial class MovieService(
     {
         this.LogRemoveMovie(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var movie = await this.FindMovie(list, id, token);
 
         if (movie.FranchiseItem is { } item)
@@ -111,7 +113,7 @@ public sealed partial class MovieService(
     {
         this.LogUpdateMovieTmdbId(id, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var movie = await this.FindMovie(list, id, token);
 
         await this.tmdbRatingUpdater.UpdateTmdbRating(movie, token);
@@ -125,7 +127,7 @@ public sealed partial class MovieService(
     {
         this.LogGetMoviePoster(movieId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var movie = await this.FindMovie(list, movieId, token);
 
         var poster = await this.dbContext.MoviePosters
@@ -154,7 +156,7 @@ public sealed partial class MovieService(
     {
         this.LogRemoveMoviePoster(movieId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var movie = await this.FindMovie(list, movieId, token);
 
         var poster = await this.dbContext.MoviePosters
@@ -239,61 +241,6 @@ public sealed partial class MovieService(
         }
     }
 
-    private async Task<CineasteList> FindList(Id<CineasteList> listId, CancellationToken token)
-    {
-        var list = await this.dbContext.Lists.SingleOrDefaultAsync(list => list.Id == listId, token)
-            ?? throw new ListNotFoundException(listId);
-
-        await this.dbContext.Entry(list)
-            .Reference(list => list.Configuration)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.MovieKinds)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.SeriesKinds)
-            .LoadAsync(token);
-
-        await this.dbContext.Entry(list)
-            .Collection(list => list.Items)
-            .Query()
-            .Include(item => item.Movie)
-                .ThenInclude(movie => movie!.AllTitles)
-            .Include(item => item.Movie)
-                .ThenInclude(movie => movie!.FranchiseItem)
-                    .ThenInclude(item => item!.ParentFranchise)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.AllTitles)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.FranchiseItem)
-                    .ThenInclude(item => item!.ParentFranchise)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.Seasons)
-                    .ThenInclude(season => season.Parts)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.Seasons)
-                    .ThenInclude(season => season.AllTitles)
-            .Include(item => item.RegularSeries)
-                .ThenInclude(regularSeries => regularSeries!.SpecialEpisodes)
-                    .ThenInclude(episode => episode.AllTitles)
-            .Include(item => item.LimitedSeries)
-                .ThenInclude(limitedSeries => limitedSeries!.AllTitles)
-            .Include(item => item.LimitedSeries)
-                .ThenInclude(limitedSeries => limitedSeries!.FranchiseItem)
-                    .ThenInclude(item => item!.ParentFranchise)
-            .Include(item => item.Franchise)
-                .ThenInclude(franchise => franchise!.AllTitles)
-            .Include(item => item.Franchise)
-                .ThenInclude(franchise => franchise!.FranchiseItem)
-                    .ThenInclude(item => item!.ParentFranchise)
-            .AsSplitQuery()
-            .LoadAsync(token);
-
-        return list;
-    }
-
     private MovieKind FindKind(CineasteList list, Id<MovieKind> id) =>
         list.MovieKinds
             .FirstOrDefault(kind => kind.Id == id)
@@ -321,7 +268,7 @@ public sealed partial class MovieService(
     {
         this.LogSetMoviePoster(movieId, listId);
 
-        var list = await this.FindList(listId, token);
+        var list = await this.listProvider.FindList(listId, token);
         var movie = await this.FindMovie(list, movieId, token);
 
         var content = await getContent();

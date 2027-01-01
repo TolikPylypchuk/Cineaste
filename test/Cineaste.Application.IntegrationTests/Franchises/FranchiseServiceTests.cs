@@ -390,7 +390,7 @@ public sealed class FranchiseServiceTests(DbFixture dbFixture, ITestOutputHelper
     }
 
     private FranchiseService CreateFranchiseService(CineasteDbContext dbContext) =>
-        new(dbContext, this.data.PosterProvider, this.data.PosterUrlProvider, this.logger);
+        new(dbContext, new ListProvider(dbContext), this.data.PosterProvider, this.data.PosterUrlProvider, this.logger);
 
     private FranchiseRequest CreateFranchiseRequest(
         Id<Movie> movieId,

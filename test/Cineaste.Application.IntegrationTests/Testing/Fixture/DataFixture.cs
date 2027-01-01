@@ -2,7 +2,6 @@ using System.Globalization;
 
 using Cineaste.Application.External.Imdb;
 using Cineaste.Application.External.Tmdb;
-using Cineaste.Application.Posters;
 using Cineaste.Core.Domain.External.Imdb;
 using Cineaste.Shared.Models.Posters;
 

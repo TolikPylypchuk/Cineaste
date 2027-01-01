@@ -1,5 +1,7 @@
 global using System.Collections.Immutable;
 
+global using Cineaste.Application.Lists;
+global using Cineaste.Application.Posters;
 global using Cineaste.Application.Testing;
 global using Cineaste.Application.Testing.Fixture;
 global using Cineaste.Application.Testing.Logging;
