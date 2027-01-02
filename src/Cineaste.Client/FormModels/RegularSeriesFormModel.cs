@@ -5,6 +5,8 @@ namespace Cineaste.Client.FormModels;
 public sealed class RegularSeriesFormModel : TitledFormModelBase<RegularSeriesRequest, RegularSeriesModel>
 {
     private readonly ListKindModel defaultKind;
+    private readonly TimeProvider timeProvider;
+
     private readonly ObservableCollection<ISeriesComponentFormModel> components = [];
 
     private readonly string defaultSeasonTitle;
@@ -29,13 +31,16 @@ public sealed class RegularSeriesFormModel : TitledFormModelBase<RegularSeriesRe
     public bool IsLast { get; private set; }
 
     private int YearForNewComponent =>
-        this.components.Count == 0 ? DateTime.Now.Year : this.components.Max(component => component.EndYear) + 1;
+        this.components.Count == 0
+            ? this.timeProvider.GetUtcNow().Year
+            : this.components.Max(component => component.EndYear) + 1;
 
     public RegularSeriesFormModel(
         ListKindModel kind,
         string defaultSeasonTitle,
         string defaultSeasonOriginalTitle,
-        Guid? parentFranchiseId)
+        Guid? parentFranchiseId,
+        TimeProvider timeProvider)
     {
         ArgumentNullException.ThrowIfNull(kind);
         ArgumentNullException.ThrowIfNull(defaultSeasonTitle);
@@ -43,6 +48,7 @@ public sealed class RegularSeriesFormModel : TitledFormModelBase<RegularSeriesRe
 
         this.defaultKind = kind;
         this.Kind = this.defaultKind;
+        this.timeProvider = timeProvider;
 
         this.Components = new(this.components);
         this.ParentFranchiseId = parentFranchiseId;
@@ -62,7 +68,8 @@ public sealed class RegularSeriesFormModel : TitledFormModelBase<RegularSeriesRe
             this.defaultSeasonTitle.Replace(SeasonTitleNumberPlaceholder, seasonNumber),
             this.defaultSeasonOriginalTitle.Replace(SeasonTitleNumberPlaceholder, seasonNumber),
             new DateOnly(this.YearForNewComponent, 1, 1),
-            this.components.Count > 0 ? this.components[^1].Network : String.Empty);
+            this.components.Count > 0 ? this.components[^1].Network : String.Empty,
+            this.timeProvider);
 
         this.components.Add(season);
         season.PropertyChanged += this.OnComponentUpdated;

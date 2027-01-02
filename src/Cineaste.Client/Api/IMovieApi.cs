@@ -16,8 +16,11 @@ public interface IMovieApi
     [Delete("/movies/{id}")]
     Task<IApiResponse> RemoveMovie(Guid id);
 
-    [Put("/movies/{id}/tmdb-id")]
-    Task<IApiResponse<MovieModel>> UpdateMovieTmdbId(Guid id);
+    [Post("/movies/tmdb/import")]
+    Task<IApiResponse<MovieModel>> ImportMovieFromTmdb([Body] TmdbImportRequest request);
+
+    [Post("/movies/{id}/tmdb/update-rating")]
+    Task<IApiResponse<MovieModel>> UpdateMovieTmdbRating(Guid id);
 
     [Multipart]
     [Put("/movies/{id}/poster/file")]
@@ -40,4 +43,5 @@ public interface IMovieApi
 [JsonSerializable(typeof(PosterUrlRequest))]
 [JsonSerializable(typeof(TitleModel))]
 [JsonSerializable(typeof(TitleRequest))]
+[JsonSerializable(typeof(TmdbImportRequest))]
 public sealed partial class MovieApiContext : JsonSerializerContext;

@@ -52,11 +52,11 @@ public static class RegularSeriesEndpoints
                 .WithName(nameof(ConvertToLimitedSeries))
                 .WithSummary("Convert a regular series to a limited series");
 
-            regularSeries.MapPut("/{id}/tmdb-id", UpdateRegularSeriesTmdbId)
+            regularSeries.MapPost("/{id}/tmdb/update-rating", UpdateRegularSeriesTmdbRating)
                 .ProducesRegularSeriesNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(UpdateRegularSeriesTmdbId))
-                .WithSummary("Update a regular series TMDB ID");
+                .WithName(nameof(UpdateRegularSeriesTmdbRating))
+                .WithSummary("Update a regular series TMDB rating");
 
             regularSeries.MapGet("/{id}/poster", GetRegularSeriesPoster)
                 .ProducesPosterContentTypes()
@@ -222,7 +222,7 @@ public static class RegularSeriesEndpoints
         return TypedResults.Ok(limitedSeries.ToLimitedSeriesModel(posterUrlProvider));
     }
 
-    public static async Task<Ok<RegularSeriesModel>> UpdateRegularSeriesTmdbId(
+    public static async Task<Ok<RegularSeriesModel>> UpdateRegularSeriesTmdbRating(
         Guid id,
         RegularSeriesService regularSeriesService,
         IPosterUrlProvider posterUrlProvider,

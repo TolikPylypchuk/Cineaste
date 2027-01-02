@@ -260,7 +260,9 @@ public sealed class MovieServicePosterTests(DbFixture dbFixture, ITestOutputHelp
             dbContext,
             new ListProvider(dbContext),
             this.data.PosterProvider,
+            this.data.TmdbDataProvider,
             this.data.ImdbRatingUpdater,
             this.data.TmdbRatingUpdater,
+            TimeProvider.System,
             this.logger);
 }

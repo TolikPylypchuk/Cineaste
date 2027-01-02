@@ -1,5 +1,3 @@
-using Cineaste.Shared.Models.External;
-
 namespace Cineaste.Client.Store.ListPage;
 
 public sealed record CheckTmdbAvailabilityAction;

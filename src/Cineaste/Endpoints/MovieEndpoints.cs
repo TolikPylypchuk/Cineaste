@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using Cineaste.Application.Movies;
 using Cineaste.Application.Posters;
 using Cineaste.Posters;
+using Cineaste.Shared.Models.External;
 
 namespace Cineaste.Endpoints;
 
@@ -45,11 +46,17 @@ public static class MovieEndpoints
                 .WithName(nameof(RemoveMovie))
                 .WithSummary("Remove a movie from the list");
 
-            movies.MapPut("/{id}/tmdb-id", UpdateMovieTmdbId)
+            movies.MapPost("/tmdb/import", ImportMovieFromTmdb)
                 .ProducesMovieNotFoundProblem()
                 .ProducesListNotFoundProblem()
-                .WithName(nameof(UpdateMovieTmdbId))
-                .WithSummary("Update a movie TMDB ID");
+                .WithName(nameof(ImportMovieFromTmdb))
+                .WithSummary("Import a movie from TMDB");
+
+            movies.MapPost("/{id}/tmdb/update-rating", UpdateMovieTmdbRating)
+                .ProducesMovieNotFoundProblem()
+                .ProducesListNotFoundProblem()
+                .WithName(nameof(UpdateMovieTmdbRating))
+                .WithSummary("Update a movie TMDB rating");
 
             movies.MapGet("/{id}/poster", GetMoviePoster)
                 .ProducesPosterContentTypes()
@@ -132,7 +139,18 @@ public static class MovieEndpoints
         return TypedResults.NoContent();
     }
 
-    public static async Task<Ok<MovieModel>> UpdateMovieTmdbId(
+    public static async Task<Ok<MovieModel>> ImportMovieFromTmdb(
+        TmdbImportRequest request,
+        MovieService movieService,
+        IPosterUrlProvider posterUrlProvider,
+        ClaimsPrincipal principal,
+        CancellationToken token)
+    {
+        var movie = await movieService.ImportMovieFromTmdb(principal.ListId, request.Validated(), token);
+        return TypedResults.Ok(movie.ToMovieModel(posterUrlProvider));
+    }
+
+    public static async Task<Ok<MovieModel>> UpdateMovieTmdbRating(
         Guid id,
         MovieService movieService,
         IPosterUrlProvider posterUrlProvider,

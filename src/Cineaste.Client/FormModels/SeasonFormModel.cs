@@ -4,6 +4,7 @@ namespace Cineaste.Client.FormModels;
 
 public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest, SeasonModel>
 {
+    private readonly TimeProvider timeProvider;
     private readonly ObservableCollection<SeasonPartFormModel> parts;
 
     private readonly string defaultTitle;
@@ -32,8 +33,19 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
     public int SeasonNumber =>
         this.parentModel.GetSeasonNumber(this);
 
-    public SeasonFormModel(RegularSeriesFormModel parentModel, string title, string originalTitle, string network)
-        : this(parentModel, title, originalTitle, DateOnly.FromDateTime(DateTime.Now), network)
+    public SeasonFormModel(
+        RegularSeriesFormModel parentModel,
+        string title,
+        string originalTitle,
+        string network,
+        TimeProvider timeProvider)
+        : this(
+              parentModel,
+              title,
+              originalTitle,
+              DateOnly.FromDateTime(timeProvider.GetUtcNow().DateTime),
+              network,
+              timeProvider)
     { }
 
     public SeasonFormModel(
@@ -41,9 +53,12 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         string title,
         string originalTitle,
         DateOnly date,
-        string network)
+        string network,
+        TimeProvider timeProvider)
         : base(parentModel)
     {
+        this.timeProvider = timeProvider;
+
         var part = new SeasonPartFormModel(date);
         part.PropertyChanged += this.OnPartUpdated;
 
@@ -137,7 +152,7 @@ public sealed class SeasonFormModel : SeriesComponentFormModelBase<SeasonRequest
         {
             foreach (var period in season.Parts)
             {
-                var form = new SeasonPartFormModel();
+                var form = new SeasonPartFormModel(this.timeProvider);
                 form.CopyFrom(period);
                 form.PropertyChanged += this.OnPartUpdated;
                 this.parts.Add(form);

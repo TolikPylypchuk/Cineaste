@@ -4,6 +4,7 @@ using Cineaste.Client.Store.Forms.FranchiseForm;
 using Cineaste.Client.Store.Forms.LimitedSeriesForm;
 using Cineaste.Client.Store.Forms.MovieForm;
 using Cineaste.Client.Store.Forms.RegularSeriesForm;
+using Cineaste.Client.Store.Forms.TmdbImport;
 using Cineaste.Client.Store.ListPage;
 
 using ListItemModelSource = System.Threading.Tasks.TaskCompletionSource<
@@ -53,6 +54,7 @@ public partial class ListComponent
         this.SubsribeToSuccessfulResult<RemoveFranchiseResultAction>(this.ReloadList);
 
         this.SubsribeToSuccessfulResult<GoToListItemResultAction>(this.ReloadList);
+        this.SubsribeToSuccessfulResult<ImportMovieFromTmdbResultAction>(this.ReloadList);
 
         base.OnInitialized();
     }

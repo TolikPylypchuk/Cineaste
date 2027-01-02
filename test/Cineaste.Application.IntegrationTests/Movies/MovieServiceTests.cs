@@ -263,8 +263,10 @@ public class MovieServiceTests(DbFixture dbFixture, ITestOutputHelper output)
             dbContext,
             new ListProvider(dbContext),
             this.data.PosterProvider,
+            this.data.TmdbDataProvider,
             this.data.ImdbRatingUpdater,
             this.data.TmdbRatingUpdater,
+            TimeProvider.System,
             this.logger);
 
     private MovieRequest CreateMovieRequest() =>

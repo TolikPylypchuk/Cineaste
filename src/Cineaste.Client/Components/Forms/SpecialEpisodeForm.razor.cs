@@ -85,7 +85,7 @@ public partial class SpecialEpisodeForm
 
     private void OnMonthYearChanged()
     {
-        var today = DateTime.Now;
+        var today = this.TimeProvider.GetUtcNow();
 
         if (this.FormModel.Year < today.Year ||
             (this.FormModel.Year == today.Year && this.FormModel.Month < today.Month))

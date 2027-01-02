@@ -1,0 +1,98 @@
+@inherits ValidatableComponent
+
+@using static PosterContentTypes
+
+<MudDialog>
+    <DialogContent>
+        <div class="dialog-container">
+            <h6 class="title">@this.Loc[this.Title]</h6>
+
+            <FormParamsProvider For="this">
+                <div class="form-container">
+                    <div>
+                        <MudNumericField
+                            @bind-Value="@this.FormModel.TmdbId"
+                            Label="@this.Loc["TmdbImportDialog.TmdbId"]"
+                            HideSpinButtons="true"
+                            Min="1"
+                            Immediate="true"
+                        />
+
+                        <ErrorPresenter ErrorCode="TmdbImport.TmdbId.*" Trigger="@this.FormModel.TmdbId" />
+                    </div>
+
+                    <MudSelect
+                        @bind-Value="this.FormModel.Kind"
+                        Label="@this.Loc["TmdbImportDialog.Kind"]"
+                        Class="form-field"
+                    >
+                        @foreach (var kind in this.AvailableKinds)
+                        {
+                            <MudSelectItem Value="kind">
+                                @kind.Name
+                            </MudSelectItem>
+                        }
+                    </MudSelect>
+                </div>
+            </FormParamsProvider>
+        </div>
+    </DialogContent>
+
+    <DialogActions>
+        <div class="actions-container">
+            <MudButton Color="Color.Surface" Variant="Variant.Filled" OnClick="this.Cancel">
+                @this.Loc["Button.Cancel"]
+            </MudButton>
+
+            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="this.Save" Disabled="@(!this.CanSave)">
+                @this.Loc["Button.Save"]
+            </MudButton>
+        </div>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    public required IMudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public required string Title { get; set; }
+
+    [Parameter]
+    public Guid? ParentFranchiseId { get; set; }
+
+    [Parameter]
+    public required ImmutableList<ListKindModel> AvailableKinds { get; set; }
+
+    public override IReadOnlySet<string> ValidationErrors =>
+        this.FormModel.ValidationErrors;
+
+    public TmdbImportDialogModel FormModel { get; private set; } = null!;
+
+    private bool CanSave =>
+        this.FormModel.IsValid;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        this.FormModel = new(this.AvailableKinds[0], this.ParentFranchiseId);
+    }
+
+    private void Save()
+    {
+        if (!this.CanSave)
+        {
+            return;
+        }
+
+        var request = this.FormModel.CreateRequest();
+
+        if (request is not null)
+        {
+            this.MudDialog.Close(DialogResult.Ok(request, this.GetType()));
+        }
+    }
+
+    private void Cancel() =>
+        this.MudDialog.Cancel();
+}

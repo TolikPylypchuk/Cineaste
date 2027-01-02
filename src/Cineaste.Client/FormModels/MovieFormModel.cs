@@ -3,6 +3,7 @@ namespace Cineaste.Client.FormModels;
 public sealed class MovieFormModel : TitledFormModelBase<MovieRequest, MovieModel>
 {
     private readonly ListKindModel defaultKind;
+    private readonly TimeProvider timeProvider;
 
     public int Year { get; set; }
 
@@ -22,13 +23,14 @@ public sealed class MovieFormModel : TitledFormModelBase<MovieRequest, MovieMode
     public bool IsFirst { get; private set; }
     public bool IsLast { get; private set; }
 
-    public MovieFormModel(ListKindModel kind, Guid? parentFranchiseId)
+    public MovieFormModel(ListKindModel kind, Guid? parentFranchiseId, TimeProvider timeProvider)
     {
         ArgumentNullException.ThrowIfNull(kind);
 
         this.defaultKind = kind;
         this.Kind = this.defaultKind;
         this.ParentFranchiseId = parentFranchiseId;
+        this.timeProvider = timeProvider;
 
         this.FinishInitialization();
     }
@@ -52,7 +54,7 @@ public sealed class MovieFormModel : TitledFormModelBase<MovieRequest, MovieMode
 
         this.CopyTitles(movie);
 
-        this.Year = movie?.Year ?? DateTime.Now.Year;
+        this.Year = movie?.Year ?? this.timeProvider.GetUtcNow().Year;
         this.IsWatched = movie?.IsWatched ?? false;
         this.IsReleased = movie?.IsReleased ?? true;
         this.Kind = movie?.Kind ?? this.defaultKind;

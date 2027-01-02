@@ -27,8 +27,8 @@ public sealed class SpecialEpisodeFormModel : SeriesComponentFormModelBase<Speci
     public override int EndYear =>
         this.Year;
 
-    public SpecialEpisodeFormModel(RegularSeriesFormModel parentModel, string network)
-        : this(parentModel, DateOnly.FromDateTime(DateTime.Now), network)
+    public SpecialEpisodeFormModel(RegularSeriesFormModel parentModel, string network, TimeProvider timeProvider)
+        : this(parentModel, DateOnly.FromDateTime(timeProvider.GetUtcNow().DateTime), network)
     { }
 
     public SpecialEpisodeFormModel(RegularSeriesFormModel parentModel, DateOnly date, string network)

@@ -134,18 +134,6 @@ internal class ProblemCustomizer(IHostEnvironment env)
     {
         switch (exception)
         {
-            case LimitedSeriesNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.LimitedSeries);
-                problemDetails.Title = "Limited series not found";
-                problemDetails.Status = Status404NotFound;
-                problemDetails.Extensions[Props.Id] = ex.LimitedSeriesId;
-                break;
-            case LimitedSeriesPosterNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Poster, Types.LimitedSeries);
-                problemDetails.Title = "Limited series poster not found";
-                problemDetails.Status = Status404NotFound;
-                problemDetails.Extensions[Props.LimitedSeriesId] = ex.LimitedSeriesId;
-                break;
             case ListNotFoundException ex:
                 problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.List);
                 problemDetails.Title = "List not found";
@@ -164,6 +152,12 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.Id] = ex.MovieId;
                 break;
+            case TmdbMovieNotFoundException ex:
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Tmdb, Types.Movie);
+                problemDetails.Title = "Movie not found in TMDB";
+                problemDetails.Status = Status404NotFound;
+                problemDetails.Extensions[Props.Id] = ex.TmdbId;
+                break;
             case MovieKindNotFoundException ex:
                 problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.MovieKind);
                 problemDetails.Title = "Movie kind not found";
@@ -181,12 +175,6 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Title = "Series not found";
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.Id] = ex.RegularSeriesId;
-                break;
-            case SeriesKindNotFoundException ex:
-                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.SeriesKind);
-                problemDetails.Title = "Series kind not found";
-                problemDetails.Status = Status404NotFound;
-                problemDetails.Extensions[Props.Id] = ex.KindId;
                 break;
             case RegularSeriesPosterNotFoundException ex:
                 problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Poster, Types.RegularSeries);
@@ -217,6 +205,24 @@ internal class ProblemCustomizer(IHostEnvironment env)
                 problemDetails.Title = "Special episode poster not found";
                 problemDetails.Status = Status404NotFound;
                 problemDetails.Extensions[Props.EpisodeId] = ex.EpisodeId;
+                break;
+            case LimitedSeriesNotFoundException ex:
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.LimitedSeries);
+                problemDetails.Title = "Limited series not found";
+                problemDetails.Status = Status404NotFound;
+                problemDetails.Extensions[Props.Id] = ex.LimitedSeriesId;
+                break;
+            case LimitedSeriesPosterNotFoundException ex:
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Poster, Types.LimitedSeries);
+                problemDetails.Title = "Limited series poster not found";
+                problemDetails.Status = Status404NotFound;
+                problemDetails.Extensions[Props.LimitedSeriesId] = ex.LimitedSeriesId;
+                break;
+            case SeriesKindNotFoundException ex:
+                problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.SeriesKind);
+                problemDetails.Title = "Series kind not found";
+                problemDetails.Status = Status404NotFound;
+                problemDetails.Extensions[Props.Id] = ex.KindId;
                 break;
             case FranchiseNotFoundException ex:
                 problemDetails.Type = this.CreateProblemType(Types.NotFound, Types.Franchise);

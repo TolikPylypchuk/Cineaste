@@ -22,8 +22,8 @@ public sealed class ReleasePeriodFormModel : FormModelBase<ReleasePeriodRequest,
     public int EpisodeCount { get; set; }
     public bool IsSingleDayRelease { get; set; }
 
-    public ReleasePeriodFormModel()
-        : this(DateOnly.FromDateTime(DateTime.Now))
+    public ReleasePeriodFormModel(TimeProvider timeProvider)
+        : this(DateOnly.FromDateTime(timeProvider.GetUtcNow().DateTime))
     { }
 
     public ReleasePeriodFormModel(DateOnly date)

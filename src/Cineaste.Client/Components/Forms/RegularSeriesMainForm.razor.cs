@@ -61,7 +61,7 @@ public partial class RegularSeriesMainForm
             this.StateHasChanged();
         });
 
-        this.SubsribeToSuccessfulResult<UpdateRegularSeriesTmdbIdResultAction>(this.UpdateFormModel);
+        this.SubsribeToSuccessfulResult<UpdateRegularSeriesTmdbRatingResultAction>(this.UpdateFormModel);
         this.SubsribeToSuccessfulResult<SetRegularSeriesPosterResultAction>(this.OnPosterUpdated);
         this.SubsribeToSuccessfulResult<RemoveRegularSeriesPosterResultAction>(this.OnPosterUpdated);
 
@@ -148,7 +148,7 @@ public partial class RegularSeriesMainForm
             !this.FormModel.IsNew &&
             !this.FormModel.HasChanges)
         {
-            this.Dispatcher.Dispatch(new UpdateRegularSeriesTmdbIdAction(id));
+            this.Dispatcher.Dispatch(new UpdateRegularSeriesTmdbRatingAction(id));
         }
     }
 

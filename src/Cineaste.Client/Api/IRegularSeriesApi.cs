@@ -21,8 +21,8 @@ public interface IRegularSeriesApi
     [Post("/regular-series/{id}/convert-to-limited-series")]
     Task<IApiResponse<LimitedSeriesModel>> ConvertToLimitedSeries(Guid id);
 
-    [Put("/regular-series/{id}/tmdb-id")]
-    Task<IApiResponse<RegularSeriesModel>> UpdateRegularSeriesTmdbId(Guid id);
+    [Post("/regular-series/{id}/tmdb/update-rating")]
+    Task<IApiResponse<RegularSeriesModel>> UpdateRegularSeriesTmdbRating(Guid id);
 
     [Multipart]
     [Put("/regular-series/{id}/poster/file")]

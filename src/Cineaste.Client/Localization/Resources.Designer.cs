@@ -1213,6 +1213,24 @@ namespace Cineaste.Client.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Import a movie from TMDB.
+        /// </summary>
+        public static string ListActionsPanel_ImportMovieFromTmdb {
+            get {
+                return ResourceManager.GetString("ListActionsPanel.ImportMovieFromTmdb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Importing from TMDB failed.
+        /// </summary>
+        public static string ListActionsPanel_Problem_ImportingFailed {
+            get {
+                return ResourceManager.GetString("ListActionsPanel.Problem.ImportingFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to #.
         /// </summary>
         public static string ListComponent_List_Number {
@@ -3099,6 +3117,33 @@ namespace Cineaste.Client.Localization {
         public static string SpecialEpisodeForm_TmdbSeasonNumber {
             get {
                 return ResourceManager.GetString("SpecialEpisodeForm.TmdbSeasonNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import a movie from TMDB.
+        /// </summary>
+        public static string TmdbImportDialog_ImportMovie {
+            get {
+                return ResourceManager.GetString("TmdbImportDialog.ImportMovie", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kind.
+        /// </summary>
+        public static string TmdbImportDialog_Kind {
+            get {
+                return ResourceManager.GetString("TmdbImportDialog.Kind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TMDB ID.
+        /// </summary>
+        public static string TmdbImportDialog_TmdbId {
+            get {
+                return ResourceManager.GetString("TmdbImportDialog.TmdbId", resourceCulture);
             }
         }
         

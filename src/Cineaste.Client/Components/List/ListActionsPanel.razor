@@ -1,36 +1,62 @@
+@using Cineaste.Client.Store.Forms.TmdbImport
+
 @inherits CineasteComponent
+@inject IDialogService DialogService
+@inject IState<ListPageState> State
 
-<div class="container">
-    <MudButton
-        Color="Color.Primary"
-        Variant="Variant.Filled"
-        Size="Size.Large"
-        Class="add"
-        @onclick="@this.AddMovie"
-    >
-        @this.Loc["ListActionsPanel.AddMovie"]
-    </MudButton>
+@if (this.State.Value.ImportFromTmdb.IsInProgress)
+{
+    <div class="loading-circle-container">
+        <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+    </div>
+} else
+{
+    if (this.State.Value.ImportFromTmdb.Problem is not null)
+    {
+        <ApiProblemAlert
+            Problem="@this.State.Value.ImportFromTmdb.Problem"
+            Text="ListActionsPanel.Problem.ImportingFailed"
+            ShowButton="false"
+            Class="problem-alert main"
+        />
+    }
 
-    <MudButton
-        Color="Color.Primary"
-        Variant="Variant.Filled"
-        Size="Size.Large"
-        Class="add"
-        @onclick="@this.AddRegularSeries"
-    >
-        @this.Loc["ListActionsPanel.AddRegularSeries"]
-    </MudButton>
+    <div class="container">
+        <MudSplitButton
+            Label="@this.Loc["ListActionsPanel.AddMovie"]"
+            Color="Color.Primary"
+            Variant="Variant.Filled"
+            Size="Size.Large"
+            Class="add"
+            @onclick="@this.AddMovie"
+        >
+            <MudMenuItem
+                Label="@this.Loc["ListActionsPanel.ImportMovieFromTmdb"]"
+                OnClick="@this.ImportMovieFromTmdb"
+            />
+        </MudSplitButton>
 
-    <MudButton
-        Color="Color.Primary"
-        Variant="Variant.Filled"
-        Size="Size.Large"
-        Class="add"
-        @onclick="@this.AddLimitedSeries"
-    >
-        @this.Loc["ListActionsPanel.AddLimitedSeries"]
-    </MudButton>
-</div>
+        <MudButton
+            Color="Color.Primary"
+            Variant="Variant.Filled"
+            Size="Size.Large"
+            Class="add"
+            @onclick="@this.AddRegularSeries"
+        >
+            @this.Loc["ListActionsPanel.AddRegularSeries"]
+        </MudButton>
+
+        <MudButton
+            Color="Color.Primary"
+            Variant="Variant.Filled"
+            Size="Size.Large"
+            Class="add"
+            @onclick="@this.AddLimitedSeries"
+        >
+            @this.Loc["ListActionsPanel.AddLimitedSeries"]
+        </MudButton>
+    </div>
+}
 
 @code {
     private void AddMovie() =>
@@ -41,4 +67,28 @@
 
     private void AddLimitedSeries() =>
         this.Dispatcher.Dispatch(new StartAddingLimitedSeriesAction());
+
+    private async Task ImportMovieFromTmdb()
+    {
+        var parameters = new DialogParameters
+        {
+            [nameof(TmdbImportDialog.Title)] = "TmdbImportDialog.ImportMovie",
+            [nameof(TmdbImportDialog.AvailableKinds)] = this.State.Value.AvailableMovieKinds
+        };
+
+        var options = new DialogOptions
+        {
+            CloseOnEscapeKey = true,
+            BackdropClick = false,
+            NoHeader = true
+        };
+
+        var dialog = await this.DialogService.ShowAsync<TmdbImportDialog>(null, parameters, options);
+        var result = await dialog.Result;
+
+        if (result is not null && !result.Canceled && result.Data is TmdbImportRequest request)
+        {
+            this.Dispatcher.Dispatch(new ImportMovieFromTmdbAction(request));
+        }
+    }
 }

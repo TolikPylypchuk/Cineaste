@@ -27,6 +27,8 @@ public sealed record ListPageState
     public ProblemDetails? Problem { get; init; }
 
     public bool IsTmdbAvailable { get; init; }
+
+    public ApiCall ImportFromTmdb { get; init; } = ApiCall.NotStarted();
 }
 
 public static class Extensions

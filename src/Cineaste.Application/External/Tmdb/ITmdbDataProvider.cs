@@ -1,4 +1,5 @@
 using TMDbLib.Objects.Collections;
+using TMDbLib.Objects.Movies;
 using TMDbLib.Objects.TvShows;
 
 using Movie = TMDbLib.Objects.Movies.Movie;
@@ -9,7 +10,10 @@ public interface ITmdbDataProvider
 {
     bool IsAvailable { get; }
 
-    Task<Movie?> GetMovie(TmdbId tmdbId, CancellationToken token = default);
+    Task<Movie?> GetMovie(
+        TmdbId tmdbId,
+        CancellationToken token,
+        MovieMethods movieMethods = MovieMethods.Undefined);
 
     Task<TvShow?> GetTvShow(TmdbId tmdbId, CancellationToken token = default);
 

@@ -1,5 +1,6 @@
 using TMDbLib.Client;
 using TMDbLib.Objects.Collections;
+using TMDbLib.Objects.Movies;
 using TMDbLib.Objects.TvShows;
 
 using Movie = TMDbLib.Objects.Movies.Movie;
@@ -25,10 +26,13 @@ internal sealed partial class TmdbDataProvider : ITmdbDataProvider
         }
     }
 
-    public async Task<Movie?> GetMovie(TmdbId tmdbId, CancellationToken token = default)
+    public async Task<Movie?> GetMovie(
+        TmdbId tmdbId,
+        CancellationToken token,
+        MovieMethods movieMethods = MovieMethods.Undefined)
     {
         var tmdbClient = await this.InitTmdbClient();
-        return await tmdbClient.GetMovieAsync(tmdbId.Value, cancellationToken: token);
+        return await tmdbClient.GetMovieAsync(tmdbId.Value, movieMethods, cancellationToken: token);
     }
 
     public async Task<TvShow?> GetTvShow(TmdbId tmdbId, CancellationToken token = default)

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Options;
 
 using TMDbLib.Objects.Collections;
+using TMDbLib.Objects.Movies;
 using TMDbLib.Objects.TvShows;
 using TMDbLib.Utilities.Serializer;
 
@@ -29,8 +30,11 @@ internal sealed class CachingTmdbDataProvider(
     public bool IsAvailable =>
         this.provider.IsAvailable;
 
-    public Task<Movie?> GetMovie(TmdbId tmdbId, CancellationToken token = default) =>
-        this.Get(tmdbId, this.provider.GetMovie, token);
+    public Task<Movie?> GetMovie(
+        TmdbId tmdbId,
+        CancellationToken token,
+        MovieMethods movieMethods = MovieMethods.Undefined) =>
+        this.Get(tmdbId, (tmdbId, token) => this.provider.GetMovie(tmdbId, token, movieMethods), token);
 
     public Task<TvShow?> GetTvShow(TmdbId tmdbId, CancellationToken token = default) =>
         this.Get(tmdbId, this.provider.GetTvShow, token);

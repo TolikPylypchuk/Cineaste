@@ -4,7 +4,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
 {
     private readonly ListKindModel defaultKind;
 
-    public ReleasePeriodFormModel Period { get; } = new();
+    public ReleasePeriodFormModel Period { get; }
 
     public SeriesWatchStatus WatchStatus { get; set; }
     public SeriesReleaseStatus ReleaseStatus { get; set; }
@@ -25,7 +25,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
     public bool IsFirst { get; private set; }
     public bool IsLast { get; private set; }
 
-    public LimitedSeriesFormModel(ListKindModel kind, Guid? parentFranchiseId)
+    public LimitedSeriesFormModel(ListKindModel kind, Guid? parentFranchiseId, TimeProvider timeProvider)
     {
         ArgumentNullException.ThrowIfNull(kind);
 
@@ -33,6 +33,7 @@ public sealed class LimitedSeriesFormModel : TitledFormModelBase<LimitedSeriesRe
         this.Kind = this.defaultKind;
         this.ParentFranchiseId = parentFranchiseId;
 
+        this.Period = new(timeProvider);
         this.Period.PropertyChanged += (_, _) => this.OnPropertyChanged(nameof(this.Period));
 
         this.FinishInitialization();

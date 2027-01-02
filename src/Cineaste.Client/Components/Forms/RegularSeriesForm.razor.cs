@@ -45,7 +45,8 @@ public partial class RegularSeriesForm
             this.AvailableKinds.First(),
             config.DefaultSeasonTitle,
             config.DefaultSeasonOriginalTitle,
-            this.State.Value.InitialParentFranchiseId);
+            this.State.Value.InitialParentFranchiseId,
+            this.TimeProvider);
 
         this.FormModel.CopyFrom(this.State.Value.Model);
 

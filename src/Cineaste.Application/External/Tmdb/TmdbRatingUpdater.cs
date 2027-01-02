@@ -1,5 +1,7 @@
 using TMDbLib.Objects.TvShows;
 
+using TmdbMovie = TMDbLib.Objects.Movies.Movie;
+
 namespace Cineaste.Application.External.Tmdb;
 
 internal sealed partial class TmdbRatingUpdater(
@@ -8,7 +10,7 @@ internal sealed partial class TmdbRatingUpdater(
 {
     private readonly ITmdbDataProvider tmdbDataProvider = tmdbDataProvider;
 
-    public async Task UpdateTmdbRating(Movie movie, CancellationToken token = default)
+    public async Task UpdateTmdbRating(Movie movie, CancellationToken token)
     {
         try
         {
@@ -16,16 +18,14 @@ internal sealed partial class TmdbRatingUpdater(
                 ? await tmdbDataProvider.GetMovie(tmdbId, token)
                 : null;
 
-            movie.TmdbRating = tmdbMovie is { VoteCount: > 0, VoteAverage: double rating }
-                ? new((decimal)rating)
-                : null;
+            this.SetTmdbRating(movie, tmdbMovie);
         } catch (Exception e)
         {
             this.LogMovieException(e);
         }
     }
 
-    public async Task UpdateTmdbRating(RegularSeries regularSeries, CancellationToken token = default)
+    public async Task UpdateTmdbRating(RegularSeries regularSeries, CancellationToken token)
     {
         try
         {
@@ -61,7 +61,7 @@ internal sealed partial class TmdbRatingUpdater(
         }
     }
 
-    public async Task UpdateTmdbRating(LimitedSeries limitedSeries, CancellationToken token = default)
+    public async Task UpdateTmdbRating(LimitedSeries limitedSeries, CancellationToken token)
     {
         try
         {
@@ -84,6 +84,11 @@ internal sealed partial class TmdbRatingUpdater(
 
         return tmdbTvShow;
     }
+
+    public void SetTmdbRating(Movie movie, TmdbMovie? tmdbMovie) =>
+        movie.TmdbRating = tmdbMovie is { VoteCount: > 0, VoteAverage: double rating }
+            ? new((decimal)rating)
+            : null;
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Exception when getting a movie from TMDB")]
     private partial void LogMovieException(Exception e);

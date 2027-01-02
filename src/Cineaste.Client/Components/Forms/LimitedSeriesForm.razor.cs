@@ -70,7 +70,7 @@ public partial class LimitedSeriesForm
             this.FormModel.OriginalTitlesUpdated -= this.OnOriginalTitlesUpdated;
         }
 
-        this.FormModel = new(this.AvailableKinds.First(), this.State.Value.InitialParentFranchiseId);
+        this.FormModel = new(this.AvailableKinds.First(), this.State.Value.InitialParentFranchiseId, this.TimeProvider);
 
         this.FormModel.CopyFrom(this.State.Value.Model);
 
@@ -145,7 +145,7 @@ public partial class LimitedSeriesForm
             !this.FormModel.IsNew &&
             !this.FormModel.HasChanges)
         {
-            this.Dispatcher.Dispatch(new UpdateLimitedSeriesTmdbIdAction(id));
+            this.Dispatcher.Dispatch(new UpdateLimitedSeriesTmdbRatingAction(id));
         }
     }
 

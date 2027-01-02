@@ -1,18 +1,29 @@
+using Cineaste.Shared.Models.External;
+
+using static Cineaste.Common.Constants;
+
+using TmdbMovie = TMDbLib.Objects.Movies.Movie;
+using MovieMethods = TMDbLib.Objects.Movies.MovieMethods;
+
 namespace Cineaste.Application.Movies;
 
 public sealed partial class MovieService(
     CineasteDbContext dbContext,
     ListProvider listProvider,
     IPosterProvider posterProvider,
+    ITmdbDataProvider tmdbDataProvider,
     IImdbRatingUpdater imdbRatingUpdater,
     ITmdbRatingUpdater tmdbRatingUpdater,
+    TimeProvider timeProvider,
     ILogger<MovieService> logger)
 {
     private readonly CineasteDbContext dbContext = dbContext;
     private readonly ListProvider listProvider = listProvider;
     private readonly IPosterProvider posterProvider = posterProvider;
+    private readonly ITmdbDataProvider tmdbDataProvider = tmdbDataProvider;
     private readonly IImdbRatingUpdater imdbRatingUpdater = imdbRatingUpdater;
     private readonly ITmdbRatingUpdater tmdbRatingUpdater = tmdbRatingUpdater;
+    private readonly TimeProvider timeProvider = timeProvider;
 
     public async Task<Movie> GetMovie(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
     {
@@ -103,6 +114,38 @@ public sealed partial class MovieService(
         this.dbContext.ListItems.Remove(movie.ListItem!);
         this.dbContext.Movies.Remove(movie);
         await this.dbContext.SaveChangesAsync(token);
+    }
+
+    public async Task<Movie> ImportMovieFromTmdb(
+        Id<CineasteList> listId,
+        Validated<TmdbImportRequest> request,
+        CancellationToken token)
+    {
+        this.LogImportMovieFromTmdbId(listId);
+
+        var list = await this.listProvider.FindList(listId, token);
+        var kind = this.FindKind(list, Id.For<MovieKind>(request.Value.KindId));
+
+        var tmdbMovie = await this.FetchMovieFromTmdb(new TmdbId(request.Value.TmdbId), token);
+
+        var movie = this.MapToMovie(tmdbMovie, list, kind);
+
+        if (request.Value.ParentFranchiseId is Guid franchiseId)
+        {
+            var franchise = this.FindFranchise(list, Id.For<Franchise>(franchiseId));
+            var franchiseItem = franchise.AttachMovie(movie, true);
+            this.dbContext.FranchiseItems.Add(franchiseItem);
+        }
+
+        await this.imdbRatingUpdater.UpdateImdbRating(movie, token);
+
+        list.AddMovie(movie);
+        list.SortItems();
+
+        this.dbContext.Movies.Add(movie);
+        await this.dbContext.SaveChangesAsync(token);
+
+        return movie;
     }
 
     public async Task<Movie> UpdateMovieTmdbRating(Id<CineasteList> listId, Id<Movie> id, CancellationToken token)
@@ -247,6 +290,54 @@ public sealed partial class MovieService(
             .FirstOrDefault(franchise => franchise.Id == id)
             ?? throw new FranchiseNotFoundException(id);
 
+    private async Task<TmdbMovie> FetchMovieFromTmdb(TmdbId tmdbId, CancellationToken token) =>
+        (await this.tmdbDataProvider.GetMovie(tmdbId, token, MovieMethods.AlternativeTitles))
+            ?? throw new TmdbMovieNotFoundException(tmdbId);
+
+    private Movie MapToMovie(TmdbMovie tmdbMovie, CineasteList list, MovieKind kind)
+    {
+        var today = this.timeProvider.GetUtcNow().DateTime;
+
+        var releaseDate = tmdbMovie.ReleaseDate
+            ?? tmdbMovie.ReleaseDates
+                ?.Results
+                ?.Select(result => result.ReleaseDates)
+                .WhereNotNull()
+                .SelectMany(dates => dates)
+                .Min(date => date.ReleaseDate)
+            ?? today;
+
+        var titleLanguage = list.Configuration.Culture.TwoLetterISOLanguageName;
+
+        var originalTitle = tmdbMovie.OriginalTitle ?? tmdbMovie.Title ?? "Movie";
+
+        var title = tmdbMovie.AlternativeTitles
+            ?.Titles
+            ?.FirstOrDefault(title => title.Iso_3166_1 == titleLanguage)
+            ?.Title
+            ?? tmdbMovie.Title
+            ?? originalTitle;
+
+        var movie = new Movie(
+            Id.Create<Movie>(),
+            [
+                new(title, FirstSequenceNumber, isOriginal: false),
+                new(originalTitle, FirstSequenceNumber, isOriginal: true)
+            ],
+            releaseDate.Year,
+            false,
+            releaseDate <= today,
+            kind)
+        {
+            ImdbId = ImdbId.Nullable(tmdbMovie.ImdbId),
+            TmdbId = new TmdbId(tmdbMovie.Id),
+            RottenTomatoesId = null
+        };
+
+        this.tmdbRatingUpdater.SetTmdbRating(movie, tmdbMovie);
+        return movie;
+    }
+
     private Task<PosterHash> SetMoviePoster(
         Id<CineasteList> listId,
         Id<Movie> movieId,
@@ -295,6 +386,9 @@ public sealed partial class MovieService(
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Removing movie {MovieId} from list {ListId}")]
     private partial void LogRemoveMovie(Id<Movie> movieId, Id<CineasteList> listId);
+
+    [LoggerMessage(Level = LogLevel.Debug, Message = "Importing a movie from TMDB in list {ListId}")]
+    private partial void LogImportMovieFromTmdbId(Id<CineasteList> listId);
 
     [LoggerMessage(Level = LogLevel.Debug, Message = "Updating the TMDB rating for movie {MovieId} in list {ListId}")]
     private partial void LogUpdateMovieTmdbId(Id<Movie> movieId, Id<CineasteList> listId);

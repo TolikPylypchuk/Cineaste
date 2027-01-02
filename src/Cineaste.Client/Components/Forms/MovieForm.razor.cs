@@ -61,7 +61,7 @@ public partial class MovieForm
             this.FormModel.OriginalTitlesUpdated -= this.OnOriginalTitlesUpdated;
         }
 
-        this.FormModel = new(this.AvailableKinds.First(), this.State.Value.InitialParentFranchiseId);
+        this.FormModel = new(this.AvailableKinds.First(), this.State.Value.InitialParentFranchiseId, this.TimeProvider);
 
         this.FormModel.CopyFrom(this.State.Value.Model);
 
@@ -83,7 +83,7 @@ public partial class MovieForm
     {
         this.FormModel.CopyFrom(this.State.Value.Model);
         this.UpdateFormTitle();
-        this.OnYearChanged(this.State.Value.Model?.Year ?? DateTime.Now.Year);
+        this.OnYearChanged(this.State.Value.Model?.Year ?? this.TimeProvider.GetUtcNow().Year);
     }
 
     private void OnTitlesUpdated(object? sender, EventArgs e) =>
@@ -101,7 +101,7 @@ public partial class MovieForm
     private void OnYearChanged(int year)
     {
         this.FormModel.Year = year;
-        int currentYear = DateTime.Now.Year;
+        int currentYear = this.TimeProvider.GetUtcNow().Year;
 
         if (this.FormModel.Year < currentYear)
         {
@@ -178,7 +178,7 @@ public partial class MovieForm
             !this.FormModel.IsNew &&
             !this.FormModel.HasChanges)
         {
-            this.Dispatcher.Dispatch(new UpdateMovieTmdbIdAction(id));
+            this.Dispatcher.Dispatch(new UpdateMovieTmdbRatingAction(id));
         }
     }
 

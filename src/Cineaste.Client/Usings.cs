@@ -14,6 +14,7 @@ global using Cineaste.Common;
 global using Cineaste.Shared.Collections;
 global using Cineaste.Shared.Mapping;
 global using Cineaste.Shared.Models;
+global using Cineaste.Shared.Models.External;
 global using Cineaste.Shared.Models.Franchise;
 global using Cineaste.Shared.Models.Lists;
 global using Cineaste.Shared.Models.Movies;

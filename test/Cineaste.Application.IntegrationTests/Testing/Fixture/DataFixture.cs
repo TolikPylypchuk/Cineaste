@@ -33,6 +33,7 @@ public sealed class DataFixture : IAsyncLifetime
         this.seriesKind = this.CreateSeriesKind(this.list);
 
         this.PosterProvider = Substitute.For<IPosterProvider>();
+        this.TmdbDataProvider = Substitute.For<ITmdbDataProvider>();
         this.ImdbRatingUpdater = Substitute.For<IImdbRatingUpdater>();
         this.TmdbRatingUpdater = Substitute.For<ITmdbRatingUpdater>();
 
@@ -50,6 +51,7 @@ public sealed class DataFixture : IAsyncLifetime
     }
 
     public IPosterProvider PosterProvider { get; private set; }
+    public ITmdbDataProvider TmdbDataProvider { get; private set; }
     public IImdbRatingUpdater ImdbRatingUpdater { get; private set; }
     public ITmdbRatingUpdater TmdbRatingUpdater { get; private set; }
 

@@ -8,8 +8,8 @@ public sealed class SeasonPartFormModel : IdentifyableFormModelBase<SeasonPartRe
 
     public string RottenTomatoesId { get; set; }
 
-    public SeasonPartFormModel()
-        : this(DateOnly.FromDateTime(DateTime.Now))
+    public SeasonPartFormModel(TimeProvider timeProvider)
+        : this(DateOnly.FromDateTime(timeProvider.GetUtcNow().DateTime))
     { }
 
     public SeasonPartFormModel(DateOnly date)
